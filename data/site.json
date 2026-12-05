@@ -1,0 +1,186 @@
+{
+  "updated": "2026-12-05",
+  "base": "https://dimastar07.github.io/poehali",
+  "cities": [
+    {
+      "slug": "tula",
+      "name": "Тула",
+      "region": "Тульская область",
+      "url": "https://dimastar07.github.io/poehali/gorod/tula/",
+      "travelTime": "2 ч 18 мин",
+      "priceFrom": 795,
+      "dayCost": 2250,
+      "routes": [
+        {
+          "slug": "tula-1d",
+          "title": "Тула за один день",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/tula-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "kaluga",
+      "name": "Калуга",
+      "region": "Калужская область",
+      "url": "https://dimastar07.github.io/poehali/gorod/kaluga/",
+      "travelTime": "2 ч 35 мин",
+      "priceFrom": 790,
+      "dayCost": 2260,
+      "routes": [
+        {
+          "slug": "kaluga-1d",
+          "title": "Калуга за один день",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/kaluga-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "tver",
+      "name": "Тверь",
+      "region": "Тверская область",
+      "url": "https://dimastar07.github.io/poehali/gorod/tver/",
+      "travelTime": "1 ч 47 мин",
+      "priceFrom": 668,
+      "dayCost": 2570,
+      "routes": [
+        {
+          "slug": "tver-1d",
+          "title": "Тверь за один день",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/tver-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "ryazan",
+      "name": "Рязань",
+      "region": "Рязанская область",
+      "url": "https://dimastar07.github.io/poehali/gorod/ryazan/",
+      "travelTime": "2 ч 7 мин",
+      "priceFrom": 774,
+      "dayCost": 2040,
+      "routes": [
+        {
+          "slug": "ryazan-1d",
+          "title": "Рязань за один день",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/ryazan-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "vladimir",
+      "name": "Владимир",
+      "region": "Владимирская область",
+      "url": "https://dimastar07.github.io/poehali/gorod/vladimir/",
+      "travelTime": "1 ч 41 мин",
+      "priceFrom": 834,
+      "dayCost": 2700,
+      "routes": [
+        {
+          "slug": "vladimir-1d",
+          "title": "Владимир за один день",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/vladimir-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "yaroslavl",
+      "name": "Ярославль",
+      "region": "Ярославская область",
+      "url": "https://dimastar07.github.io/poehali/gorod/yaroslavl/",
+      "travelTime": "2 ч 53 мин",
+      "priceFrom": 1028,
+      "dayCost": 2910,
+      "routes": [
+        {
+          "slug": "yaroslavl-1d",
+          "title": "Ярославль за один день",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/yaroslavl-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "suzdal",
+      "name": "Суздаль",
+      "region": "Владимирская область",
+      "url": "https://dimastar07.github.io/poehali/gorod/suzdal/",
+      "travelTime": "2 ч 43 мин",
+      "priceFrom": 1055,
+      "dayCost": 2180,
+      "routes": [
+        {
+          "slug": "suzdal-1d",
+          "title": "Суздаль за один день",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/suzdal-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "kostroma",
+      "name": "Кострома",
+      "region": "Костромская область",
+      "url": "https://dimastar07.github.io/poehali/gorod/kostroma/",
+      "travelTime": "4 ч 7 мин",
+      "priceFrom": 1806,
+      "dayCost": 3625,
+      "routes": [
+        {
+          "slug": "kostroma-1d",
+          "title": "Кострома за один день",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/kostroma-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "nizhny",
+      "name": "Нижний Новгород",
+      "region": "Нижегородская область",
+      "url": "https://dimastar07.github.io/poehali/gorod/nizhny/",
+      "travelTime": "3 ч 50 мин",
+      "priceFrom": 1000,
+      "dayCost": 4000,
+      "routes": [
+        {
+          "slug": "nizhny-2d",
+          "title": "Нижний Новгород за два дня",
+          "days": 2,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/nizhny-2d/"
+        }
+      ]
+    },
+    {
+      "slug": "kazan",
+      "name": "Казань",
+      "region": "Республика Татарстан",
+      "url": "https://dimastar07.github.io/poehali/gorod/kazan/",
+      "travelTime": "12 ч 34 мин",
+      "priceFrom": 1666,
+      "dayCost": 4210,
+      "routes": [
+        {
+          "slug": "kazan-2d",
+          "title": "Казань за два дня",
+          "days": 2,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/kazan-2d/"
+        }
+      ]
+    }
+  ]
+}

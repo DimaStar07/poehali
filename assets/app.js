@@ -50,9 +50,35 @@
 
   var SITE = 'https://dimastar07.github.io/poehali/';
 
+  // Красивые адреса: /gorod/tula/ и /marshrut/tula-1d/.
+  // Строим от корня сайта, чтобы работать и в корне, и в подпапке /poehali/.
+  function cityUrl(slug) { return siteRoot() + 'gorod/' + encodeURIComponent(slug) + '/'; }
+  function routeUrl(slug) { return siteRoot() + 'marshrut/' + encodeURIComponent(slug) + '/'; }
+  function homeUrl() { return siteRoot(); }
+
+  function canonicalFor() {
+    var p = location.pathname.replace(/index\.html$/, '');
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      return SITE + p.replace(/^\/+/, '');
+    }
+    return location.origin + p;
+  }
+
+  // Что открыто: старый адрес с ?slug= или новый /gorod/... и /marshrut/...
+  function routeInfo() {
+    var m = location.pathname.match(/\/(gorod|marshrut)\/([^/]+)\/?$/);
+    if (m) {
+      return {
+        page: m[1] === 'gorod' ? 'city' : 'route',
+        slug: decodeURIComponent(m[2])
+      };
+    }
+    return { page: null, slug: new URLSearchParams(location.search).get('slug') || '' };
+  }
+
   // Канонические адреса и OG — от фактического URL, а не от шаблона страницы.
   function setMeta(opts) {
-    var url = SITE + opts.path;
+    var url = canonicalFor();
     var link = document.querySelector('link[rel="canonical"]');
     if (!link) {
       link = document.createElement('link');
@@ -75,8 +101,17 @@
     if (opts.description) og('og:description', opts.description);
   }
 
+  // Страницы лежат во вложенных папках (/gorod/tula/), поэтому все пути
+  // считаем от корня сайта, а не от текущей папки.
+  function siteRoot() {
+    var m = location.pathname.match(/^(.*?)\/(gorod|marshrut)\/[^/]+\/?$/);
+    if (m) return m[1] + '/';
+    var m2 = location.pathname.match(/^(.*\/)[^/]*$/);
+    return m2 ? m2[1] : '/';
+  }
+
   function getJSON(url) {
-    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+    return fetch(siteRoot() + url, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status + ' для ' + url);
       return r.json();
     });
@@ -426,7 +461,7 @@
           ? '<span class="cc-badge">' + (ready === 1 ? 'готовый маршрут' : ready + ' готовых') + '</span>'
           : '<span class="cc-badge draft">в разработке</span>';
         var route = c.routes.filter(function (r) { return r.days === 1; })[0] || c.routes[0];
-        return '<a class="city-card" href="city.html?slug=' + encodeURIComponent(c.slug) + '">' +
+        return '<a class="city-card" href="' + cityUrl(c.slug) + '">' +
           '<div class="cc-top cc-photo" style="background:' + esc(c.gradient) + '">' +
           (c.photo ? '<img class="cc-img" src="assets/img/' + esc(c.photo) + '" alt="' + esc(c.name) + ' — ' + esc(c.oneDay) + '" loading="lazy" width="640" height="400">' : '') +
           '<span class="cc-idx">' + String(data.cities.indexOf(c) + 1).padStart(2, '0') + '</span>' +
@@ -471,14 +506,14 @@
     var side = document.getElementById('citySide');
     if (side) {
       side.innerHTML = cities.map(function (c) {
-        return '<a href="city.html?slug=' + encodeURIComponent(c.slug) + '">' +
+        return '<a href="' + cityUrl(c.slug) + '">' +
           '<span>' + esc(c.name) + '</span>' +
           '<span class="n">' + (c.routes.some(function (r) { return r.status === 'ready'; }) ? '✓' : '—') + '</span></a>';
       }).join('');
     }
     var chips = document.getElementById('cityChips');
     if (chips) chips.innerHTML = cities.map(function (c) {
-      return '<a href="city.html?slug=' + encodeURIComponent(c.slug) + '">' + esc(c.name) + '</a>';
+      return '<a href="' + cityUrl(c.slug) + '">' + esc(c.name) + '</a>';
     }).join('');
 
     window.__paintHome = function () { paintFilters(); paintGrid(); };
@@ -503,12 +538,12 @@
     document.title = cityTitle;
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', cityDesc);
-    setMeta({ path: 'city.html?slug=' + encodeURIComponent(c.slug), title: cityTitle, description: cityDesc });
+    setMeta({ title: cityTitle, description: cityDesc });
 
     var ready = c.routes.filter(function (r) { return r.status === 'ready'; });
     var durRows = c.routes.map(function (r) {
       var isReady = r.status === 'ready';
-      var url = isReady ? 'route.html?slug=' + encodeURIComponent(r.slug) : 'route.html?slug=' + encodeURIComponent(slug) + '&draft=' + r.days;
+      var url = isReady ? routeUrl(r.slug) : routeUrl(slug).replace(/\/$/, '') + '?draft=' + r.days;
       return '<a class="dur-card" href="' + url + '">' +
         '<div class="dur-days"><b>' + r.days + '</b><span>' + plural(r.days, 'день', 'дня', 'дней') + '</span></div>' +
         '<div class="dur-main"><h3>' + esc(r.title) +
@@ -518,7 +553,7 @@
     }).join('');
 
     app.innerHTML =
-      '<nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a>' + ICONS.arrow + '<span class="now">' + esc(c.name) + '</span></nav>' +
+      '<nav class="crumbs" aria-label="Хлебные крошки"><a href="' + homeUrl() + '">Главная</a>' + ICONS.arrow + '<span class="now">' + esc(c.name) + '</span></nav>' +
       '<header class="cp-hero">' +
       '<div><span class="eyebrow">' + esc(c.region) + '<span class="dot"></span>' + esc(c.travelTime) + ' от Москвы</span>' +
       '<h1>' + esc(c.name) + '</h1>' +
@@ -542,8 +577,8 @@
         return '<div class="spot"><b>' + esc(s.name) + '</b><span>' + esc(s.note) + '</span></div>';
       }).join('') + '</div></section>' +
 
-      '<div class="btn-row"><a class="btn ghost" href="index.html">Все города</a>' +
-      '<a class="btn" href="route.html?slug=' + encodeURIComponent((ready[0] || {}).slug || slug) + '">' +
+      '<div class="btn-row"><a class="btn ghost" href="' + homeUrl() + '">Все города</a>' +
+      '<a class="btn" href="' + routeUrl((ready[0] || {}).slug || slug) + '">' +
       (ready.length ? 'Открыть готовый маршрут' : 'Посмотреть заготовку') + ICONS.arrow + '</a></div>';
   }
 
@@ -574,7 +609,7 @@
       var routeDesc = r.title + ' из Москвы по часам: транспорт с номерами, смета от ' + r.totalFrom + ' ₽, карта и совет, что вычеркнуть, если отстаёте.';
       var md = document.querySelector('meta[name="description"]');
       if (md) md.setAttribute('content', routeDesc);
-      setMeta({ path: 'route.html?slug=' + encodeURIComponent(slug), title: r.title + ' из Москвы', description: routeDesc });
+      setMeta({ title: r.title + ' из Москвы', description: routeDesc });
       injectTripLD(r, city);
 
       citySidebar(data, city.slug);
@@ -693,8 +728,8 @@
       return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>';
     }).join('<br>');
 
-    return '<nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a>' +
-      ICONS.arrow + '<a href="city.html?slug=' + encodeURIComponent(city.slug) + '">' + esc(city.name) + '</a>' +
+    return '<nav class="crumbs" aria-label="Хлебные крошки"><a href="' + homeUrl() + '">Главная</a>' +
+      ICONS.arrow + '<a href="' + cityUrl(city.slug) + '">' + esc(city.name) + '</a>' +
       ICONS.arrow + '<span class="now">' + esc(r.title) + '</span></nav>' +
 
       '<header class="rt-hero">' +
@@ -715,7 +750,7 @@
       }).join('') + '</div>' +
       '<div class="rt-actions">' +
       '<button class="btn" type="button" id="pdfBtn">' + ICONS.print + 'Скачать PDF</button>' +
-      '<a class="btn ghost" href="city.html?slug=' + encodeURIComponent(city.slug) + '">Другие длительности</a>' +
+      '<a class="btn ghost" href="' + cityUrl(city.slug) + '">Другие длительности</a>' +
       '<span class="hint">PDF открывается через «Печать» → «Сохранить как PDF»</span>' +
       '</div></header>' +
 
@@ -786,12 +821,12 @@
     var draftDesc = 'Маршрут по ' + city.name + ' на ' + days + ' дн. в разработке: ключевые точки уже собраны, время и цены уточняются.';
     var draftMd = document.querySelector('meta[name="description"]');
     if (draftMd) draftMd.setAttribute('content', draftDesc);
-    setMeta({ path: 'city.html?slug=' + encodeURIComponent(city.slug), title: city.name + ' — маршрут в разработке', description: draftDesc });
+    setMeta({ title: city.name + ' — маршрут в разработке', description: draftDesc });
     citySidebar(data, city.slug);
 
     app.innerHTML =
-      '<nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a>' +
-      ICONS.arrow + '<a href="city.html?slug=' + encodeURIComponent(city.slug) + '">' + esc(city.name) + '</a>' +
+      '<nav class="crumbs" aria-label="Хлебные крошки"><a href="' + homeUrl() + '">Главная</a>' +
+      ICONS.arrow + '<a href="' + cityUrl(city.slug) + '">' + esc(city.name) + '</a>' +
       ICONS.arrow + '<span class="now">' + esc(variant.title) + '</span></nav>' +
 
       '<header class="rt-hero"><span class="eyebrow">' + esc(city.region) + '<span class="dot"></span>' + esc(city.travelTime) + ' от Москвы</span>' +
@@ -822,8 +857,8 @@
           '<div class="map-cap"><span>Обзорная карта города. Точки появятся вместе с таймлайном.</span></div>';
       })() + '</section>' +
 
-      '<div class="btn-row"><a class="btn" href="city.html?slug=' + encodeURIComponent(city.slug) + '">Все варианты по ' + esc(city.nameDat || city.name) + '</a>' +
-      '<a class="btn ghost" href="route.html?slug=tula-1d">Посмотреть готовый пример: Тула за день</a></div>' +
+      '<div class="btn-row"><a class="btn" href="' + cityUrl(city.slug) + '">Все варианты по ' + esc(city.nameDat || city.name) + '</a>' +
+      '<a class="btn ghost" href="' + routeUrl('tula-1d') + '">Посмотреть готовый пример: Тула за день</a></div>' +
       '</div>' +
       '<aside class="rt-aside no-print">' +
       '<div class="panel"><div class="panel-h">Статус</div>' +
@@ -831,7 +866,7 @@
       '<div class="mini-fact"><span>Точек</span><b>' + city.spots.length + '</b></div>' +
       '<div class="mini-fact"><span>Дорога</span><b>' + esc(city.travelTime) + '</b></div>' +
       '<div class="mini-fact"><span>Бюджет дня</span><b>от ' + rub(city.dayCost) + '</b></div></div>' +
-      '<a class="btn light" href="route.html?slug=tula-1d" style="margin-top:14px">Готовый маршрут</a></div>' +
+      '<a class="btn light" href="' + routeUrl('tula-1d') + '" style="margin-top:14px">Готовый маршрут</a></div>' +
       '<div class="side-note"><strong>Почему так.</strong> Лучше честная заготовка, чем красивый таймлайн с выдуманными поездами. Готовые маршруты проверены по расписаниям.</div>' +
       '</aside></div>' +
       '<p class="print-only" style="margin-top:18px;font-size:9pt;color:#333">Распечатано с сайта «Поехали». Данные на ' + fmtDate(data.updated) + '. Цены — информация, не оферта.</p>';
@@ -843,7 +878,7 @@
     if (!side) return;
     side.innerHTML = data.cities.map(function (c) {
       var current = c.slug === active;
-      return '<a href="city.html?slug=' + encodeURIComponent(c.slug) + '"' + (current ? ' aria-current="page"' : '') + '>' +
+      return '<a href="' + cityUrl(c.slug) + '"' + (current ? ' aria-current="page"' : '') + '>' +
         '<span>' + esc(c.name) + '</span>' +
         '<span class="n">' + (c.routes.some(function (r) { return r.status === 'ready'; }) ? '✓' : '—') + '</span></a>';
     }).join('');
@@ -851,7 +886,7 @@
     if (chips) {
       chips.innerHTML = data.cities.map(function (c) {
         var current = c.slug === active;
-        return '<a href="city.html?slug=' + encodeURIComponent(c.slug) + '"' + (current ? ' aria-current="page"' : '') + '>' + esc(c.name) + '</a>';
+        return '<a href="' + cityUrl(c.slug) + '"' + (current ? ' aria-current="page"' : '') + '>' + esc(c.name) + '</a>';
       }).join('');
     }
   }
@@ -865,13 +900,16 @@
     setMeta({ path: '', title: msg + ' — Поехали', description: nd });
     app.innerHTML = '<div class="empty"><h1>' + esc(msg) + '</h1>' +
       '<p>' + (detail ? esc(detail) : 'Проверьте адрес или вернитесь на главную — там все 10 направлений.') + '</p>' +
-      '<div class="btn-row" style="justify-content:center"><a class="btn" href="index.html">На главную</a></div></div>';
+      '<div class="btn-row" style="justify-content:center"><a class="btn" href="' + homeUrl() + '">На главную</a></div></div>';
   }
 
   /* ---------- Boot ---------- */
   function boot() {
     var page = document.body.getAttribute('data-page');
     var app = document.getElementById('app');
+    // Вложенные адреса (/gorod/tula/) отдают ту же страницу, но slug берём из пути.
+    var info = routeInfo();
+    if (info.page) page = info.page;
     getJSON('data/cities.json').then(function (data) {
       if (page === 'home') {
         renderHome(app, data);
@@ -887,8 +925,8 @@
           window.TripsBuild.bind(tbSlot);
         }
       }
-      else if (page === 'city') renderCity(app, data, new URLSearchParams(location.search).get('slug') || '');
-      else if (page === 'route') renderRoute(app, data, new URLSearchParams(location.search).get('slug') || '');
+      else if (page === 'city') renderCity(app, data, info.slug);
+      else if (page === 'route') renderRoute(app, data, info.slug);
       else if (page === 'how') { citySidebar(data, ''); }
       else if (page) { citySidebar(data, ''); paintNotFound(app, 'Страница не найдена'); }
       var y = document.getElementById('year');

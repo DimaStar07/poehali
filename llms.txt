@@ -1,0 +1,45 @@
+# Поехали — маршруты выходного дня из Москвы
+
+> 10 готовых маршрутов по часам: какой поезд, во сколько выйти, что успеваете,
+> сколько стоит. Данные собраны с tutu.ru и внутренних JSON Яндекс.Расписаний.
+> Сайт бесплатный, без регистрации, без бронирования.
+
+Обновлено: 2026-12-05
+
+## Маршруты
+
+- [Тула за один день — по часам и со сметой](https://dimastar07.github.io/poehali/marshrut/tula-1d/) — 2 ч 18 мин от Москвы, от 4020 ₽ на человека
+- [Калуга за один день — по часам и со сметой](https://dimastar07.github.io/poehali/marshrut/kaluga-1d/) — 2 ч 35 мин от Москвы, от 3840 ₽ на человека
+- [Тверь за один день — по часам и со сметой](https://dimastar07.github.io/poehali/marshrut/tver-1d/) — 1 ч 47 мин от Москвы, от 3906 ₽ на человека
+- [Рязань за один день — по часам и со сметой](https://dimastar07.github.io/poehali/marshrut/ryazan-1d/) — 2 ч 7 мин от Москвы, от 3588 ₽ на человека
+- [Владимир за один день — по часам и со сметой](https://dimastar07.github.io/poehali/marshrut/vladimir-1d/) — 1 ч 41 мин от Москвы, от 4368 ₽ на человека
+- [Ярославль за один день — по часам и со сметой](https://dimastar07.github.io/poehali/marshrut/yaroslavl-1d/) — 2 ч 53 мин от Москвы, от 4966 ₽ на человека
+- [Суздаль за один день — по часам и со сметой](https://dimastar07.github.io/poehali/marshrut/suzdal-1d/) — 2 ч 43 мин от Москвы, от 4290 ₽ на человека
+- [Кострома за один день — по часам и со сметой](https://dimastar07.github.io/poehali/marshrut/kostroma-1d/) — 4 ч 7 мин от Москвы, от 7237 ₽ на человека
+- [Нижний Новгород за два дня — по часам и со сметой](https://dimastar07.github.io/poehali/marshrut/nizhny-2d/) — 3 ч 50 мин от Москвы, от 10270 ₽ на человека
+- [Казань за два дня — по часам и со сметой](https://dimastar07.github.io/poehali/marshrut/kazan-2d/) — 12 ч 34 мин от Москвы, от 11820 ₽ на человека
+
+## Города
+
+- [Тула](https://dimastar07.github.io/poehali/gorod/tula/) — Тульская область, 2 ч 18 мин от Москвы, билет от 795 ₽
+- [Калуга](https://dimastar07.github.io/poehali/gorod/kaluga/) — Калужская область, 2 ч 35 мин от Москвы, билет от 790 ₽
+- [Тверь](https://dimastar07.github.io/poehali/gorod/tver/) — Тверская область, 1 ч 47 мин от Москвы, билет от 668 ₽
+- [Рязань](https://dimastar07.github.io/poehali/gorod/ryazan/) — Рязанская область, 2 ч 7 мин от Москвы, билет от 774 ₽
+- [Владимир](https://dimastar07.github.io/poehali/gorod/vladimir/) — Владимирская область, 1 ч 41 мин от Москвы, билет от 834 ₽
+- [Ярославль](https://dimastar07.github.io/poehali/gorod/yaroslavl/) — Ярославская область, 2 ч 53 мин от Москвы, билет от 1028 ₽
+- [Суздаль](https://dimastar07.github.io/poehali/gorod/suzdal/) — Владимирская область, 2 ч 43 мин от Москвы, билет от 1055 ₽
+- [Кострома](https://dimastar07.github.io/poehali/gorod/kostroma/) — Костромская область, 4 ч 7 мин от Москвы, билет от 1806 ₽
+- [Нижний Новгород](https://dimastar07.github.io/poehali/gorod/nizhny/) — Нижегородская область, 3 ч 50 мин от Москвы, билет от 1000 ₽
+- [Казань](https://dimastar07.github.io/poehali/gorod/kazan/) — Республика Татарстан, 12 ч 34 мин от Москвы, билет от 1666 ₽
+
+## О данных
+
+- Расписание и цены на билеты: tutu.ru и внутренние JSON Яндекс.Расписаний, проверка при сборке.
+- Цены — нижняя граница (сидячий/платформенный класс), не оферта.
+- Карты: static-maps.yandex.ru.
+- Ответы нейросети на сайте помечены как черновик: точное расписание всегда в таблице выше.
+
+## Служебное
+
+- Карта сайта: https://dimastar07.github.io/poehali/sitemap.xml
+- Полные данные в машинном виде: https://dimastar07.github.io/poehali/data/site.json
