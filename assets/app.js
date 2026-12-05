@@ -58,10 +58,11 @@
 
   function canonicalFor() {
     var p = location.pathname.replace(/index\.html$/, '');
-    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
-      return SITE + p.replace(/^\/+/, '');
-    }
-    return location.origin + p;
+    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return location.origin + p;
+    // Локально сайт открыт по адресу с подпапкой — убираем её, чтобы не удвоить.
+    var sitePath = new URL(SITE).pathname;
+    if (p.indexOf(sitePath) === 0) p = '/' + p.slice(sitePath.length);
+    return SITE.replace(/\/$/, '') + p;
   }
 
   // Что открыто: старый адрес с ?slug= или новый /gorod/... и /marshrut/...
