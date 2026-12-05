@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Куда на выходные из Москвы — маршруты по часам и сметой | Поехали</title>
+<meta name="description" content="10 городов из Москвы с маршрутами по часам: во сколько выйти, на каком поезде, что делать в 14:20 и сколько это стоит. Без регистрации.">
+<link rel="canonical" href="https://dimastar07.github.io/poehali/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Поехали">
+<meta property="og:title" content="Куда на выходные из Москвы — маршруты по часам">
+<meta property="og:description" content="10 городов, 1–2 дня, расписание по часам, номера поездов и смета от 3 588 ₽. Открыл — прочитал — поехал.">
+<meta property="og:url" content="https://dimastar07.github.io/poehali/">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E6E5C'/%3E%3Cpath d='M9 22L23 10M23 10h-8M23 10v8' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="home">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="Поехали — на главную">
+      <span class="brand-mark"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4M16 4H8M16 4v8"/></svg></span>
+      <span>Поехали<span class="brand-sub">маршруты по часам</span></span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация">
+      <a href="index.html" aria-current="page">Города</a>
+      <a href="how.html">Как мы считали</a>
+      <a class="top-cta" href="#cities">Маршруты
+        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<div class="chipbar">
+  <div class="chipbar-in" id="cityChips" role="navigation" aria-label="Города"></div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Города">
+    <p class="side-title">Направления</p>
+    <nav class="side-nav" id="citySide"></nav>
+    <div class="side-sep"></div>
+    <nav class="side-nav" aria-label="О сайте">
+      <a href="how.html"><span>Как мы считали</span></a>
+      <a href="index.html#cities"><span>Все маршруты</span></a>
+    </nav>
+    <div class="side-note">
+      <strong>Без регистрации.</strong> Ничего не надо сохранять: открыли, прочитали, поехали. PDF — по кнопке на странице маршрута.
+    </div>
+  </aside>
+
+  <main class="main" id="app">
+
+    <section id="hero">
+      <span class="eyebrow" id="heroEyebrow">10 направлений из Москвы<span class="dot"></span>1–2 дня</span>
+      <h1 id="heroTitle">Куда на выходные<br>из Москвы</h1>
+
+      <div class="dep-pick" id="depPick">
+        <p class="dep-q">Откуда едете?</p>
+        <div class="dep-opts">
+          <button class="dep-btn" type="button" data-dep="msk">
+            <span class="dep-city">Из Москвы</span>
+            <span class="dep-sub">поезда с Курского, Киевского, Ленинградского</span>
+          </button>
+          <button class="dep-btn" type="button" data-dep="spb">
+            <span class="dep-city">Из Петербурга</span>
+            <span class="dep-sub">поезда с Московского вокзала</span>
+          </button>
+        </div>
+        <p class="dep-note" id="depNote"></p>
+      </div>
+      <button class="dep-switch" type="button" id="depSwitch" hidden>← Сменить город отправления</button>
+      <p class="hero-llm">Своего города нет в списке? <a href="#ownCity">Спросите нейросеть</a> — она предложит черновик маршрута.</p>
+
+      <p class="lead" id="heroLead">Не «ТОП-10 достопримечательностей», а расписание: <b>во сколько выйти из дома</b>, на каком поезде, что делать в 14:20, сколько это стоит и когда обратный рейс. Коротко — на вопрос «я успею?» здесь есть ответ.</p>
+      <div class="hero-stats">
+        <div class="stat"><b data-stat-cities>10</b><span>городов</span></div>
+        <div class="stat"><b data-stat-ready>10</b><span>готовых маршрутов</span></div>
+        <div class="stat"><b data-stat-price>от 668 ₽</b><span>билет в одну сторону</span></div>
+        <div class="stat"><b>0 ₽</b><span>за пользование</span></div>
+      </div>
+    </section>
+
+    <div class="ribbon" id="ribbon" aria-label="Самое быстрое направление">
+      <div class="ribbon-track">
+        <div class="rb-item"><b>1 ч 41 мин</b><span>до Владимира</span></div>
+        <div class="rb-line"></div>
+        <div class="rb-item"><b>от 834 ₽</b><span>билет в одну сторону</span></div>
+        <div class="rb-line"></div>
+        <div class="rb-item"><b>от 2 700 ₽</b><span>день на человека</span></div>
+        <div class="rb-line"></div>
+        <div class="rb-item"><b>0 ₽</b><span>за вход на сайт</span></div>
+      </div>
+      <div class="ribbon-cap"><span>Считаем по реальному расписанию РЖД, а не «в среднем».</span><b>10 направлений, дальше расширяем</b></div>
+    </div>
+
+    <section id="cities" style="margin-top:38px">
+      <h2 class="section" id="citiesTitle">Выберите город</h2>
+      <p class="section-lead" id="citiesLead">Время в пути, цена билета и бюджет дня — по нижней границе. Цифры проверены 4–5 декабря 2026 года. Фильтр по длительности показывает только те варианты, для которых есть готовый маршрут; бюджет считается по смете маршрута.</p>
+
+      <div id="spbBlock" hidden></div>
+
+      <div class="filters" id="filters">
+        <div class="filter-row"><span class="filter-label">Длительность</span>
+          <button class="chip" type="button" aria-pressed="true">Все</button>
+        </div>
+        <div class="filter-row"><span class="filter-label">Бюджет</span>
+          <button class="chip" type="button" aria-pressed="true">Любой</button>
+        </div>
+      </div>
+
+      <p class="found" id="found" role="status" aria-live="polite">Загружаем города…</p>
+      <div class="city-grid" id="cityGrid"></div>
+    </section>
+
+    <div id="ownCitySlot"></div>
+
+    <section style="margin-top:44px">
+      <h2 class="section">Почему это работает</h2>
+      <p class="section-lead">Три вещи, которых нет в подборках «куда поехать».</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-num">1</div>
+          <b>Время, а не места</b>
+          <p>Каждый шаг привязан к часам: 08:46 поезд, 11:04 на месте, 12:55 обед. Видно, сколько реально остаётся на город.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-num">2</div>
+          <b>Транспорт с номерами</b>
+          <p>Ласточка № 725Щ, 2 ч 18 мин, от 534 ₽. Номера поездов, время и цены — из собранного расписания tutu.ru, а не «примерно».</p>
+        </div>
+        <div class="info-card">
+          <div class="info-num">3</div>
+          <b>Смета и «план Б»</b>
+          <p>Итог «от 4 020 ₽» с разбивкой и блок «если не успеваете»: что вычеркнуть первым, если отстали на час.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="tripBuildSlot"></div>
+
+    <section style="margin-top:44px">
+      <div class="callout green">
+        <b>Честно о готовности.</b> У всех десяти городов есть полный маршрут с таймлайном, сметой и картой. У Тулы, Калуги, Твери, Рязани, Владимира, Ярославля, Суздаля и Костромы — на один день, у Нижнего Новгорода и Казани — на два. Расписание и цены собраны с tutu.ru 4–5 декабря 2026 года.
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="route.html?slug=tula-1d">Посмотреть пример: Тула за день</a>
+        <a class="btn ghost" href="how.html">Как мы считали</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4M16 4H8M16 4v8"/></svg></span>
+          Поехали
+        </div>
+        <p>Планировщик поездок по городам из Москвы. Расписание по часам, транспорт с номерами, смета и карта — без регистрации и рекламы.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <b>Примеры маршрутов</b>
+          <a href="route.html?slug=tula-1d">Тула за 1 день</a>
+          <a href="route.html?slug=nizhny-2d">Нижний Новгород за 2 дня</a>
+          <a href="route.html?slug=kazan-2d">Казань за 2 дня</a>
+          <a href="route.html?slug=tver-1d">Тверь за 1 день</a>
+        </div>
+        <div class="footer-col">
+          <b>Сайт</b>
+          <a href="index.html#cities">Все города</a>
+          <a href="how.html">Как мы считали</a>
+          <a href="sitemap.xml">Карта сайта</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Сделал Дмитрий, Москва. Данные обновлены <span data-updated>05.12.2026</span>.</span>
+      <span>Цены — информация, не оферта. Перед поездкой сверьтесь с расписанием.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/llm-client.js"></script>
+<script src="assets/own-city.js"></script>
+<script src="assets/planner.js"></script>
+<script src="assets/trip-build.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

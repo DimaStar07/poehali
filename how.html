@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как мы считали цены и время — методика | Поехали</title>
+<meta name="description" content="Откуда взяты цены на билеты и музеи, на какую дату проверены расписания, что мы гарантируем и что нет. Честно о методике.">
+<link rel="canonical" href="https://dimastar07.github.io/poehali/how.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Поехали">
+<meta property="og:title" content="Как мы считали цены и время">
+<meta property="og:description" content="Источники, дата проверки и границы точности — без обещаний «лучших цен».">
+<meta property="og:url" content="https://dimastar07.github.io/poehali/how.html">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E6E5C'/%3E%3Cpath d='M9 22L23 10M23 10h-8M23 10v8' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="how">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="Поехали — на главную">
+      <span class="brand-mark"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4M16 4H8M16 4v8"/></svg></span>
+      <span>Поехали<span class="brand-sub">маршруты по часам</span></span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация">
+      <a href="index.html">Города</a>
+      <a href="how.html" aria-current="page">Как мы считали</a>
+      <a class="top-cta" href="index.html#cities">Маршруты
+        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<div class="chipbar">
+  <div class="chipbar-in" id="cityChips" role="navigation" aria-label="Города"></div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Города">
+    <p class="side-title">Направления</p>
+    <nav class="side-nav" id="citySide"></nav>
+    <div class="side-sep"></div>
+    <nav class="side-nav" aria-label="О сайте">
+      <a href="how.html" aria-current="page"><span>Как мы считали</span></a>
+      <a href="index.html#cities"><span>Все маршруты</span></a>
+    </nav>
+    <div class="side-note">
+      <strong>Без регистрации.</strong> Ничего не надо сохранять: открыли, прочитали, поехали.
+    </div>
+  </aside>
+
+  <main class="main" id="app">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+      <span class="now">Как мы считали</span>
+    </nav>
+
+    <span class="eyebrow">Методика<span class="dot"></span>проверено 05.12.2026</span>
+    <h1 style="font-size:clamp(32px,4.6vw,46px);margin:12px 0 18px;letter-spacing:-.035em">Как мы считали время и деньги</h1>
+    <p class="lead" style="font-size:18px;color:var(--muted);max-width:680px;line-height:1.6">Это не рекламный сайт с «лучшими ценами». Здесь написано, откуда взяты цифры и где они могут разойтись с жизнью.</p>
+
+    <div class="prose" style="margin-top:30px">
+      <h2>Транспорт</h2>
+      <p>Время отправления, прибытия и время в пути — из расписания tutu.ru, проверка 4–5 декабря 2026 года. Номера поездов и электричек взяты оттуда же, все они настоящие: 7924 и 7947 до Твери, 725Щ и 726Щ до Тулы, 733Я и 7079 до Владимира, 740Ж и 739Ж до Рязани, 726Я и 725М до Ярославля, 742Я и 745Я до Костромы, 711М и 711Г до Нижнего, 128М и 002Й до Казани. Ни одного «выдуманного» рейса в маршрутах нет.</p>
+      <p>Цена билета — нижняя граница сидячего или плацкартного класса на дату проверки: от 668 ₽ до Твери до 1 806 ₽ до Костромы. В кассе и на конкретную дату она может быть выше в 1,5–2 раза: это нормально, поезда РЖД считают динамически.</p>
+
+      <h2>Жильё</h2>
+      <p>В смете стоит одна ночь в гостинице в центре по нижней границе — от 3 500 ₽. Это номер эконом в трёхзвёздочной гостинице или апартаменты; в высокий сезон и на праздники цена вырастет. Мы не показываем конкретные отели и не берём комиссию за бронирование.</p>
+
+      <h2>Еда</h2>
+      <p>В однодневных маршрутах — 850–1 700 ₽ на человека за день: обед 550–600 ₽, кофе 250–300 ₽, ужин 700 ₽. Тверь дороже остальных, потому что там день длиннее и есть второй перекус перед поездом. Это уровень столовой и недорогого кафе, не ресторана. Названия конкретных заведений мы не пишем, если не можем проверить, что они работают.</p>
+
+      <h2>Билеты в музеи</h2>
+      <p>Цены — с официальных страниц музеев или из открытых источников на дату проверки. Округляем до 100 ₽ в большую сторону, чтобы смета не выглядела точнее, чем есть. Вход на территорию кремля в Туле, Нижнем Новгороде и Казани — бесплатный, это указано отдельно.</p>
+
+      <h2>Что мы не гарантируем</h2>
+      <ul class="bullets">
+        <li>Что поезд не отменят и не перенесут. Перед поездкой всегда сверяйтесь с расписанием на сайте перевозчика.</li>
+        <li>Что музей работает: у многих понедельник — выходной, а в праздники график меняется.</li>
+        <li>Что цены совпадут. Смета — это нижняя граница, а не точный счёт.</li>
+        <li>Что маршрут подойдёт именно вам: темп рассчитан на человека, который ходит пешком 10–15 км в день.</li>
+      </ul>
+
+      <h2>Почему у всех десяти городов есть таймлайн</h2>
+      <p>Потому что все десять направлений мы проверили одинаково: расписание — по собранным рейсам tutu.ru на 4–5 декабря 2026 года, номера поездов — оттуда же, цены билетов — по нижней границе на ту же дату. Таймлайн собран так, чтобы успеть главное без беготни, а не «галопом по европам».</p>
+      <p>Где номер рейса или цену проверить не удалось, этого в маршруте нет. Никаких усреднённых «от 2 000 ₽» и выдуманных кафе: если в маршруте стоит сумма, она собрана из конкретных шагов.</p>
+
+      <h2>Методика в цифрах</h2>
+      <p>Тула, один день, на человека:</p>
+      <table>
+        <thead><tr><th>Статья</th><th>Сумма</th></tr></thead>
+        <tbody>
+          <tr><td>Дорога туда-обратно (Ласточка, сидячий)</td><td>1 770 ₽</td></tr>
+          <tr><td>Еда: обед, кофе, пряники</td><td>950 ₽</td></tr>
+          <tr><td>Билеты: музей оружия и самовары</td><td>800 ₽</td></tr>
+          <tr><td>Сувениры и вода</td><td>500 ₽</td></tr>
+          <tr><td><b>Итого от</b></td><td><b>4 020 ₽</b></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Кто это сделал</h2>
+      <p>Сайт собрал Дмитрий, Москва. Это личный проект, не сервис с бронированием: здесь нельзя купить билет или номер. Задача была одна — ответить на вопрос «я успею, во сколько выезжать и сколько это стоит», а не продать тур.</p>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn" href="index.html#cities">Выбрать город</a>
+      <a class="btn ghost" href="route.html?slug=tula-1d">Пример маршрута: Тула</a>
+    </div>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4M16 4H8M16 4v8"/></svg></span>
+          Поехали
+        </div>
+        <p>Планировщик поездок по городам из Москвы. Расписание по часам, транспорт с номерами, смета и карта.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <b>Примеры маршрутов</b>
+          <a href="route.html?slug=tula-1d">Тула за 1 день</a>
+          <a href="route.html?slug=nizhny-2d">Нижний Новгород за 2 дня</a>
+          <a href="route.html?slug=kazan-2d">Казань за 2 дня</a>
+          <a href="route.html?slug=tver-1d">Тверь за 1 день</a>
+        </div>
+        <div class="footer-col">
+          <b>Сайт</b>
+          <a href="index.html#cities">Все города</a>
+          <a href="how.html">Как мы считали</a>
+          <a href="sitemap.xml">Карта сайта</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Сделал Дмитрий, Москва. Данные обновлены <span data-updated>05.12.2026</span>.</span>
+      <span>Цены — информация, не оферта. Перед поездкой сверьтесь с расписанием.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

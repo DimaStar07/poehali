@@ -1,0 +1,96 @@
+{
+  "collected": "2026-12-05",
+  "source": "tutu.ru",
+  "routes": [
+    {
+      "file": "msk-tula.json",
+      "trains": 29,
+      "dateMin": "2026-12-04",
+      "dateMax": "2027-03-03"
+    },
+    {
+      "file": "msk-kaluga.json",
+      "trains": 14,
+      "dateMin": "2026-12-05",
+      "dateMax": "2027-03-04"
+    },
+    {
+      "file": "msk-tver.json",
+      "trains": 51,
+      "dateMin": "2026-12-04",
+      "dateMax": "2027-03-03"
+    },
+    {
+      "file": "msk-ryazan.json",
+      "trains": 47,
+      "dateMin": "2026-12-04",
+      "dateMax": "2027-03-03"
+    },
+    {
+      "file": "msk-vladimir.json",
+      "trains": 31,
+      "dateMin": "2026-12-04",
+      "dateMax": "2027-03-03"
+    },
+    {
+      "file": "msk-suzdal.json",
+      "trains": 31,
+      "dateMin": "2026-12-04",
+      "dateMax": "2027-03-03"
+    },
+    {
+      "file": "msk-yaroslavl.json",
+      "trains": 26,
+      "dateMin": "2026-12-05",
+      "dateMax": "2027-03-04"
+    },
+    {
+      "file": "msk-kostroma.json",
+      "trains": 5,
+      "dateMin": "2026-12-04",
+      "dateMax": "2027-03-03"
+    },
+    {
+      "file": "msk-nizhny.json",
+      "trains": 28,
+      "dateMin": "2026-12-05",
+      "dateMax": "2027-03-04"
+    },
+    {
+      "file": "msk-kazan.json",
+      "trains": 19,
+      "dateMin": "2026-12-05",
+      "dateMax": "2027-03-04"
+    },
+    {
+      "file": "spb-vyborg.json",
+      "trains": 9,
+      "dateMin": "2026-12-05",
+      "dateMax": "2027-03-04"
+    },
+    {
+      "file": "spb-pskov.json",
+      "trains": 8,
+      "dateMin": "2026-12-04",
+      "dateMax": "2027-03-03"
+    },
+    {
+      "file": "spb-petrozavodsk.json",
+      "trains": 9,
+      "dateMin": "2026-12-05",
+      "dateMax": "2027-03-04"
+    },
+    {
+      "file": "spb-tver.json",
+      "trains": 55,
+      "dateMin": "2026-12-04",
+      "dateMax": "2027-03-03"
+    },
+    {
+      "file": "spb-moscow.json",
+      "trains": 62,
+      "dateMin": "2026-12-05",
+      "dateMax": "2027-04-03"
+    }
+  ]
+}
