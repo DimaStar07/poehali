@@ -134,14 +134,27 @@
   // нельзя, это не маршрут, а двое суток в поезде.
   var MAX_ONE_DAY_MIN = 420; // 7 часов в одну сторону — уже не однодневная поездка
 
+  // Если модель сама предложила ночёвку, ругать её «не хватает ночёвки»
+  // неправильно: надо сказать, что это честно двухдневный вариант.
+  // Но «План на два дня» при дороге 5 часов — сомнительно: чаще это
+  // перестраховка модели, а не необходимость. Меняем заголовок только
+  // когда дорога действительно не для одного дня.
+  function saysTwoDays(data) {
+    var all = [data.honest || '', (data.plan || []).join(' '), data.travelNote || ''].join(' ');
+    return /ночёвк|ночевк|два дня|2 дня|на два дня|день 2|день второй/i.test(all);
+  }
+
   function honestyWarning(data) {
     var tm = Number(data.travelMinutes);
     if (!tm) return '';
     if (tm >= MAX_ONE_DAY_MIN) {
       var h = Math.round(tm / 60);
+      if (saysTwoDays(data)) {
+        return 'Дорога в одну сторону — около ' + h + ' ч. Это не поездка на один день, ' +
+          'и модель честно предлагает ночёвку. План ниже — на два дня, а не расписание одного дня.';
+      }
       return 'Дорога в одну сторону — около ' + h + ' ч. Одним днём так не съездить: ' +
-        'вы проведёте в поезде больше времени, чем в городе. Плану ниже не хватает ночёвки — ' +
-        'считайте его списком мест, а не расписанием дня.';
+        'вы проведёте в поезде больше времени, чем в городе. Нужна ночёвка.';
     }
     return '';
   }
@@ -158,6 +171,10 @@
     if (d) facts.push({ k: 'день', v: d });
 
     var warn = honestyWarning(data);
+    // «План дня» при ночёвке — неправда: это уже два дня. Но только когда
+    // дорога сама по себе не однодневная — иначе это перестраховка модели.
+    var planTitle = (Number(data.travelMinutes) >= MAX_ONE_DAY_MIN && saysTwoDays(data))
+      ? 'План на два дня' : 'План дня';
     if (warn) out.className = 'oc-out warn';
     else out.className = 'oc-out ok';
 
@@ -188,7 +205,7 @@
         : '') +
       (data.travelNote ? '<p class="oc-way">' + esc(data.travelNote) + '</p>' : '') +
       '<h4  class="oc-h4">Что успеете</h4>' + spots +
-      (plan ? '<h4 class="oc-h4">План дня</h4>' + plan : '') +
+      (plan ? '<h4 class="oc-h4">' + planTitle + '</h4>' + plan : '') +
       (data.coords
         ? '<div class="oc-map-wrap"><img class="oc-map" loading="lazy" width="650" height="320" alt="Карта: ' + esc(data.city) + '"' +
           ' src="https://static-maps.yandex.ru/1.x/?ll=' + encodeURIComponent(data.coords) + '&z=11&size=650,320&l=map&pt=' +
