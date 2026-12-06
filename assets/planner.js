@@ -358,9 +358,11 @@
         time: addMinutes('00:00', cursorAbs), type: 'place',
         title: s.name,
         note: (s.note || '') +
-          (s.hours
-            ? ' Часы: ' + s.hours + '.'
-            : ' Часы работы уточните перед поездкой — по датам они меняются.') +
+          (s.openAir
+            ? ' Гулять можно в любое время: это открытая территория, режима работы нет.'
+            : s.hours
+              ? ' Часы: ' + s.hours + '.'
+              : ' Часы работы уточните перед поездкой — по датам они меняются.') +
           (s.ticket ? ' Билет: ' + s.ticket + '.' : ''),
         duration: dur, price: s.price || 0,
         hours: s.hours || null
