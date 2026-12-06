@@ -641,16 +641,38 @@
     });
   }
 
+  // Разметка для поиска. Раньше каждый шаг был TouristAttraction — включая
+  // «Поезд 713Г домой» и «Обед». По схеме itinerary — это упорядоченный
+  // список пунктов, и у каждого свой тип: транспорт, еда, место.
   function injectTripLD(r, city) {
+    var LD_TYPE = {
+      transport: 'TaxiService',
+      food: 'FoodEstablishment',
+      place: 'TouristAttraction',
+      walk: 'TouristAttraction',
+      checkin: 'LodgingBusiness'
+    };
     var ld = {
       '@context': 'https://schema.org',
       '@type': 'TouristTrip',
       name: r.title + ' из Москвы',
       description: r.lead,
       touristType: 'самостоятельная поездка',
-      itinerary: r.steps.map(function (s) {
-        return { '@type': 'TouristAttraction', name: s.title, description: s.note };
-      }),
+      itinerary: {
+        '@type': 'ItemList',
+        numberOfItems: r.steps.length,
+        itemListElement: r.steps.map(function (s, i) {
+          return {
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': LD_TYPE[s.type] || 'TouristAttraction',
+              name: s.title,
+              description: s.note
+            }
+          };
+        })
+      },
       offers: { '@type': 'Offer', price: r.totalFrom, priceCurrency: 'RUB' },
       provider: { '@type': 'Organization', name: 'Поехали' }
     };
