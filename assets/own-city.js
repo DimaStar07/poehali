@@ -204,7 +204,7 @@
         ? '<p class="oc-way">Цену модель не назвала — не буду выдумывать. Смотрите билеты в tutu по ссылке ниже.</p>'
         : '') +
       (data.travelNote ? '<p class="oc-way">' + esc(data.travelNote) + '</p>' : '') +
-      '<h4  class="oc-h4">Что успеете</h4>' + spots +
+      '<h4 class="oc-h4">Что успеете</h4>' + spots +
       (plan ? '<h4 class="oc-h4">' + planTitle + '</h4>' + plan : '') +
       (data.coords
         ? '<div class="oc-map-wrap"><img class="oc-map" loading="lazy" width="650" height="320" alt="Карта: ' + esc(data.city) + '"' +
