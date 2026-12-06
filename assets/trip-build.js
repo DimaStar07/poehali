@@ -95,10 +95,19 @@
     }
   }
 
-  // Загрузка собранного расписания.
+  // Загрузка собранного расписания. Туда и обратно — разные файлы:
+  // `msk-tula.json` (Москва → Тула) и `tula-msk.json` (Тула → Москва).
   function loadSchedule(from, to) {
-    return fetch('data/schedule/' + from + '-' + to + '.json', { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw new Error('нет файла расписания'); return r.json(); });
+    function get(name) {
+      return fetch('data/schedule/' + name + '.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return Promise.all([get(from + '-' + to), get(to + '-' + from)]).then(function (pair) {
+      var out = pair[0];
+      if (!out) throw new Error('нет расписания «' + from + ' → ' + to + '»');
+      return { out: out, back: pair[1] };
+    });
   }
 
   // Пешеходный маршрут по Яндекс.Картам: список точек через ~, режим пешком (pd).
@@ -198,9 +207,11 @@
       '<a href="' + esc(links.hotels2) + '" target="_blank" rel="noopener">Отели на tutu →</a>' +
       '<a href="' + esc(links.afisha) + '" target="_blank" rel="noopener">События в городе →</a>' +
       '</div>' +
-      '<p class="tb-src">Расписание: tutu.ru, собрано ' + esc(sched.collected) + '. Поездов на дату: ' +
-      esc((sched.trains || []).filter(function (t) { return (t.dates || []).indexOf(date) >= 0; }).length) + '. ' +
-      'Часы музеев не проверял — уточните на сайтах.</p>';
+      '<p class="tb-src">Расписание: tutu.ru, собрано ' + esc(sched.collected) + '. Поездов туда: ' +
+      esc((sched.trains || []).filter(function (t) { return (t.dates || []).indexOf(date) >= 0; }).length) +
+      (pack.back ? ', обратно: ' + esc((pack.back.trains || []).filter(function (t) { return (t.dates || []).indexOf(date) >= 0; }).length) : '') +
+      '. Обратный рейс — из отдельного расписания «' + esc(pack.toName || sched.to) + ' → ' +
+      esc(sched.from === 'spb' ? 'Петербург' : 'Москва') + '». Часы музеев не проверял — уточните на сайтах.</p>';
   }
 
   function bind(root) {
@@ -235,25 +246,31 @@
       var key = from + '-' + to;
       var load = state.key === key && state.schedule
         ? Promise.resolve(state.schedule)
-        : loadSchedule(from, to).then(function (j) {
+        : loadSchedule(from, to).then(function (pair) {
             state.key = key;
-            state.schedule = j;
+            state.schedule = pair;
             // Границы собранных данных — прямо в поле выбора, чтобы не ловить «рейсов нет» на пустом месте.
             var inp = document.getElementById('tbDate');
-            if (inp && j.dateMin && j.dateMax) {
-              inp.min = j.dateMin;
-              inp.max = j.dateMax;
+            if (inp && pair.out.dateMin && pair.out.dateMax) {
+              inp.min = pair.out.dateMin;
+              inp.max = pair.out.dateMax;
               var hint = document.getElementById('tbHint');
-              if (hint) hint.textContent = 'Расписание собрано на ' + fmtDateRu(j.dateMin) + ' — ' + fmtDateRu(j.dateMax) + '. Выберите день из этого промежутка.';
+              if (hint) {
+                hint.textContent = 'Расписание собрано на ' + fmtDateRu(pair.out.dateMin) + ' — ' + fmtDateRu(pair.out.dateMax) +
+                  (pair.back ? '' : '. Обратных рейсов в собранных данных нет — поездка может оказаться невозможной.') +
+                  '. Выберите день из этого промежутка.';
+              }
             }
-            return j;
+            return pair;
           });
 
       Promise.all([
         load,
         fetch('data/places.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return { cities: {} }; })
       ]).then(function (res) {
-        var sched = res[0];
+        var pair = res[0];
+        var sched = pair.out;
+        var back = pair.back;
         var cities = (res[1] && res[1].cities) || {};
         var place = cities[to] || { cityName: sched.to, spots: [] };
 
@@ -277,16 +294,44 @@
           return;
         }
 
-        var outbound = global.TripsPlan.pickOutbound(trains, date);
-        var inbound = global.TripsPlan.pickInbound(trains, date);
+        // Обратный рейс — из отдельного файла. Если его нет, планировщик
+        // честно скажет, что поездки нет, а не поставит поезд «в город».
+        var pairPick = global.TripsPlan.pickPair(trains, back ? back.trains : [], date, place, sched.via);
+        if (!pairPick) {
+          out.className = 'tb-out err';
+          out.innerHTML = '<p>На ' + esc(fmtDateRu(date)) + ' обратных рейсов ' +
+            esc(sched.from === 'spb' ? 'в Петербург' : 'в Москву') + ' в собранных данных нет.</p>' +
+            '<p class="tb-note">Без обратного поезда план построить нельзя: я не буду придумывать рейс. ' +
+            'Выберите другой день.</p>';
+          return;
+        }
+
+        if (pairPick.impossible) {
+          out.className = 'tb-out warn';
+          out.innerHTML = '<div class="tb-head"><h3>' + esc(place.cityName || sched.to) + ' · ' +
+            esc(fmtDateRu(date)) + '</h3></div>' +
+            (pairPick.overnightOnly
+              ? '<p>На ' + esc(fmtDateRu(date)) + ' по этому направлению ходят только ночные поезда: выезд вечером, ' +
+                'прибытие утром следующего дня. Однодневной поездки из этого не получится.</p>' +
+                '<p class="tb-note">Такой план был бы обманом: в городе вы окажетесь, когда все музеи закрыты, ' +
+                'и сразу поедете назад. Нужна поездка с ночёвкой — тогда я соберу два дня.</p>'
+              : '<p>На ' + esc(fmtDateRu(date)) + ' есть поезда туда и обратно, но ни одна пара не оставляет ' +
+                'в городе хотя бы ' + esc(global.TripsPlan.MIN_HOURS_IN_CITY) + ' часов.</p>' +
+                '<p class="tb-note">Показывать «маршрут», в котором вы выходите из поезда и сразу садитесь обратно, ' +
+                'я не стану. Выберите другую дату.</p>');
+          return;
+        }
+
+        var outbound = pairPick.outbound;
+        var inbound = pairPick.inbound;
         // «Любое время» — берём тот же умный подбор, но не ограничиваем утро.
         if (mode === 'any') outbound = outbound || trains[0];
 
         var plan = global.TripsPlan.buildPlan({
-          city: to, place: place, outbound: outbound, inbound: inbound, date: date
+          city: to, place: place, outbound: outbound, inbound: inbound, date: date, via: sched.via
         });
 
-        render(out, { plan: plan, place: place, schedule: sched, date: date, toName: place.cityName, toSlug: to });
+        render(out, { plan: plan, place: place, schedule: sched, back: back, date: date, toName: place.cityName, toSlug: to });
       }).catch(function (err) {
         out.className = 'tb-out err';
         out.innerHTML = '<p>Не получилось собрать план: ' + esc(err.message) + '.</p>' +

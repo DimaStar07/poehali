@@ -27,8 +27,13 @@
     '1) Отвечай ТОЛЬКО валидным JSON, без markdown и пояснений.',
     '2) Если про город или место ты не знаешь — ставь null. Не выдумывай названия, адреса и цены.',
     '3) Цены указывай только как ориентир, если уверен; иначе null.',
-    '4) Время в пути — реальная оценка по железной дороге или автобусу, в минутах.',
+    '4) Время в пути — реальная оценка по железной дороге или автобусу, в минутах, ДО города, не считая дороги по городу.',
     '5) Координаты центра города — десятичные градусы, если знаешь; иначе null.',
+    '6) Если дорога в одну сторону дольше 6 часов, это НЕ поездка на один день. Всё равно верни JSON,',
+    '   но в travelMinutes поставь настоящее время, а в honest прямо напиши: «одним днём не успеть, нужна ночёвка»',
+    '   и предложи план на два дня.',
+    '7) Не придумывай номера поездов, названия музеев и кафе, если не уверен. Лучше назвать только то, что точно есть.',
+    '8) Время работы: если не знаешь точно — пиши «уточните», а не «музей открыт до 20:00».',
     'Формат:',
     '{"city":"название как попросили","region":"область/регион или null",',
     '"travelMinutes":число_или_null,"travelNote":"поезд/автобус, коротко, или null",',
@@ -124,6 +129,23 @@
     }
   }
 
+  // Проверка ответа модели перед показом. Модель может сама написать
+  // «в пути 24 часа» и всё равно выдать «маршрут на один день» — так делать
+  // нельзя, это не маршрут, а двое суток в поезде.
+  var MAX_ONE_DAY_MIN = 420; // 7 часов в одну сторону — уже не однодневная поездка
+
+  function honestyWarning(data) {
+    var tm = Number(data.travelMinutes);
+    if (!tm) return '';
+    if (tm >= MAX_ONE_DAY_MIN) {
+      var h = Math.round(tm / 60);
+      return 'Дорога в одну сторону — около ' + h + ' ч. Одним днём так не съездить: ' +
+        'вы проведёте в поезде больше времени, чем в городе. Плану ниже не хватает ночёвки — ' +
+        'считайте его списком мест, а не расписанием дня.';
+    }
+    return '';
+  }
+
   function render(out, data) {
     var facts = [];
     if (data.travelMinutes) {
@@ -134,6 +156,10 @@
     if (p) facts.push({ k: 'билет от', v: p });
     var d = rub(data.dayCost);
     if (d) facts.push({ k: 'день', v: d });
+
+    var warn = honestyWarning(data);
+    if (warn) out.className = 'oc-out warn';
+    else out.className = 'oc-out ok';
 
     var spots = data.spots.length
       ? '<ol class="oc-spots">' + data.spots.map(function (s) {
@@ -148,8 +174,8 @@
       : '';
 
     out.hidden = false;
-    out.className = 'oc-out ok';
     out.innerHTML =
+      (warn ? '<p class="oc-warn">' + esc(warn) + '</p>' : '') +
       '<div class="oc-result-head">' +
       '<h3>' + esc(data.city || 'Город') + '</h3>' +
       (data.region ? '<span class="oc-region">' + esc(data.region) + '</span>' : '') +
@@ -157,8 +183,11 @@
       (facts.length ? '<div class="oc-facts">' + facts.map(function (f) {
         return '<div class="oc-fact"><b>' + esc(f.v) + '</b><span>' + esc(f.k) + '</span></div>';
       }).join('') + '</div>' : '') +
+      (!p && !d
+        ? '<p class="oc-way">Цену модель не назвала — не буду выдумывать. Смотрите билеты в tutu по ссылке ниже.</p>'
+        : '') +
       (data.travelNote ? '<p class="oc-way">' + esc(data.travelNote) + '</p>' : '') +
-      '<h4 class="oc-h4">Что успеете</h4>' + spots +
+      '<h4  class="oc-h4">Что успеете</h4>' + spots +
       (plan ? '<h4 class="oc-h4">План дня</h4>' + plan : '') +
       (data.coords
         ? '<div class="oc-map-wrap"><img class="oc-map" loading="lazy" width="650" height="320" alt="Карта: ' + esc(data.city) + '"' +
@@ -249,7 +278,7 @@
       global.TripsLlm.ask([
         { role: 'system', content: SYSTEM },
         { role: 'user', content: buildPrompt(from.value.trim() || 'Москва', city) }
-      ], { json: true, maxTokens: 900, temperature: 0.5 })
+      ], { json: true, maxTokens: 1200, temperature: 0.5 })
         .then(function (res) {
           var obj = parseLoose(res.text);
           var data = normalize(obj);

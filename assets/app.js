@@ -35,6 +35,17 @@
     var p = iso.split('-');
     return p[2] + '.' + p[1] + '.' + p[0];
   }
+  // Сколько в маршруте стоит на билеты и входы — сумма строк сметы про
+  // билеты/музеи. Раньше тут было жёстко написано «вход бесплатный»,
+  // хотя билетов в маршруте на 800–1200 ₽.
+  function ticketTotal(r) {
+    var sum = 0;
+    for (var i = 0; i < (r.budget || []).length; i++) {
+      var b = r.budget[i];
+      if (/билет|вход|музе/i.test(b.label || '')) sum += Number(b.value) || 0;
+    }
+    return sum;
+  }
   function hm(m) {
     if (!m) return '';
     var h = Math.floor(m / 60), min = m % 60;
@@ -132,8 +143,8 @@
     moscow: {
       name: 'Москва', region: 'Московская область',
       nameIn: 'Москве', nameAcc: 'Москву', nameGen: 'Москвы', nameDat: 'Москве',
-      travelTime: '3 ч 50 мин', travelMinutes: 230,
-      priceFrom: 1290, dayCost: 3200,
+      travelTime: '3 ч 52 мин', travelMinutes: 232,
+      priceFrom: 614, dayCost: 3200,
       oneDay: 'Красная площадь, Третьяковка и ВДНХ — с запасом на дорогу',
       tag: 'Столица, метро и музеи',
       spots: ['Красная площадь и Кремль', 'Третьяковская галерея', 'Парк Горького', 'ВДНХ', 'Метро как достопримечательность'],
@@ -154,8 +165,8 @@
     tver: {
       name: 'Тверь', region: 'Тверская область',
       nameIn: 'Твери', nameAcc: 'Тверь', nameGen: 'Твери', nameDat: 'Твери',
-      travelTime: '4 ч 30 мин', travelMinutes: 270,
-      priceFrom: 1150, dayCost: 2700,
+      travelTime: '2 ч 51 мин', travelMinutes: 171,
+      priceFrom: 563, dayCost: 2700,
       oneDay: 'Набережная Волги, Путевой дворец и Морозовский городок',
       tag: 'Волга и губернский центр',
       spots: ['Набережная Степана Разина', 'Путевой дворец', 'Старый Волжский мост', 'Морозовский городок', 'Городской сад'],
@@ -165,8 +176,8 @@
     pskov: {
       name: 'Псков', region: 'Псковская область',
       nameIn: 'Пскове', nameAcc: 'Псков', nameGen: 'Пскова', nameDat: 'Пскову',
-      travelTime: '5 ч 20 мин', travelMinutes: 320,
-      priceFrom: 1350, dayCost: 3000,
+      travelTime: '3 ч 30 мин', travelMinutes: 210,
+      priceFrom: 1677, dayCost: 3000,
       oneDay: 'Кром, Троицкий собор и Довмонтов город',
       tag: 'Кром и фрески XII века',
       spots: ['Псковский кром', 'Троицкий собор', 'Довмонтов город', 'Поганкины палаты', 'Набережная Великой'],
@@ -176,8 +187,8 @@
     vyborg: {
       name: 'Выборг', region: 'Ленинградская область',
       nameIn: 'Выборге', nameAcc: 'Выборг', nameGen: 'Выборга', nameDat: 'Выборгу',
-      travelTime: '2 ч 20 мин', travelMinutes: 140,
-      priceFrom: 690, dayCost: 2600,
+      travelTime: '1 ч 2 мин', travelMinutes: 62,
+      priceFrom: 358, dayCost: 2600,
       oneDay: 'Выборгский замок, Старый город и набережная',
       tag: 'Замок и шведский след',
       spots: ['Выборгский замок', 'Старый город', 'Набережная 30-го Гвардейского', 'Библиотека Алвара Аалто', 'Монрепо'],
@@ -187,8 +198,8 @@
     petrozavodsk: {
       name: 'Петрозаводск', region: 'Республика Карелия',
       nameIn: 'Петрозаводске', nameAcc: 'Петрозаводск', nameGen: 'Петрозаводска', nameDat: 'Петрозаводску',
-      travelTime: '7 ч 00 мин', travelMinutes: 420,
-      priceFrom: 1590, dayCost: 3300,
+      travelTime: '5 ч 11 мин', travelMinutes: 311,
+      priceFrom: 1877, dayCost: 3300,
       oneDay: 'Набережная Онего и Кивач — если успеете',
       tag: 'Карелия и Онего',
       spots: ['Онежская набережная', 'Железнодорожный вокзал', 'Кивач', 'Национальный музей', 'Парк культуры и отдыха'],
@@ -257,8 +268,6 @@
         '<div class="rb-item"><b>от ' + rub(pick.priceFrom) + '</b><span>билет в одну сторону</span></div>' +
         '<div class="rb-line"></div>' +
         '<div class="rb-item"><b>от ' + rub(pick.dayCost) + '</b><span>день на человека</span></div>' +
-        '<div class="rb-line"></div>' +
-        '<div class="rb-item"><b>0 ₽</b><span>за вход на сайт</span></div>' +
       '</div>' +
       '<div class="ribbon-cap"><span>' + esc(caption) + '</span><b>' + total +
       ' ' + plural(total, 'направление', 'направления', 'направлений') +
@@ -797,7 +806,7 @@
       '<div class="mini-fact"><span>Шагов</span><b>' + r.steps.length + '</b></div>' +
       '<div class="mini-fact"><span>Дорога</span><b>' + esc(city.travelTime) + '</b></div>' +
       '<div class="mini-fact"><span>Проверено</span><b>' + fmtDate(r.verified) + '</b></div>' +
-      '<div class="mini-fact"><span>Вход</span><b>бесплатный</b></div>' +
+      '<div class="mini-fact"><span>Билеты</span><b>' + (ticketTotal(r) > 0 ? rub(ticketTotal(r)) : 'бесплатно') + '</b></div>' +
       '</div></div>' +
       '<div class="side-note no-print"><strong>Без регистрации.</strong> Открыли, прочитали, поехали. Ничего сохранять не нужно — распечатайте PDF или оставьте вкладку открытой.</div>' +
       '</aside></div>';

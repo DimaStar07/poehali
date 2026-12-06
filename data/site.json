@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "base": "https://dimastar07.github.io/poehali",
   "cities": [
     {
@@ -7,8 +7,8 @@
       "name": "Тула",
       "region": "Тульская область",
       "url": "https://dimastar07.github.io/poehali/gorod/tula/",
-      "travelTime": "2 ч 18 мин",
-      "priceFrom": 795,
+      "travelTime": "2 ч 11 мин",
+      "priceFrom": 399,
       "dayCost": 2250,
       "routes": [
         {
@@ -25,8 +25,8 @@
       "name": "Калуга",
       "region": "Калужская область",
       "url": "https://dimastar07.github.io/poehali/gorod/kaluga/",
-      "travelTime": "2 ч 35 мин",
-      "priceFrom": 790,
+      "travelTime": "1 ч 59 мин",
+      "priceFrom": 558,
       "dayCost": 2260,
       "routes": [
         {
@@ -43,8 +43,8 @@
       "name": "Тверь",
       "region": "Тверская область",
       "url": "https://dimastar07.github.io/poehali/gorod/tver/",
-      "travelTime": "1 ч 47 мин",
-      "priceFrom": 668,
+      "travelTime": "1 ч 5 мин",
+      "priceFrom": 429,
       "dayCost": 2570,
       "routes": [
         {
@@ -61,8 +61,8 @@
       "name": "Рязань",
       "region": "Рязанская область",
       "url": "https://dimastar07.github.io/poehali/gorod/ryazan/",
-      "travelTime": "2 ч 7 мин",
-      "priceFrom": 774,
+      "travelTime": "2 ч 5 мин",
+      "priceFrom": 940,
       "dayCost": 2040,
       "routes": [
         {
@@ -80,7 +80,7 @@
       "region": "Владимирская область",
       "url": "https://dimastar07.github.io/poehali/gorod/vladimir/",
       "travelTime": "1 ч 41 мин",
-      "priceFrom": 834,
+      "priceFrom": 412,
       "dayCost": 2700,
       "routes": [
         {
@@ -98,7 +98,7 @@
       "region": "Ярославская область",
       "url": "https://dimastar07.github.io/poehali/gorod/yaroslavl/",
       "travelTime": "2 ч 53 мин",
-      "priceFrom": 1028,
+      "priceFrom": 649,
       "dayCost": 2910,
       "routes": [
         {
@@ -115,8 +115,8 @@
       "name": "Суздаль",
       "region": "Владимирская область",
       "url": "https://dimastar07.github.io/poehali/gorod/suzdal/",
-      "travelTime": "2 ч 43 мин",
-      "priceFrom": 1055,
+      "travelTime": "2 ч 31 мин",
+      "priceFrom": 633,
       "dayCost": 2180,
       "routes": [
         {
@@ -134,7 +134,7 @@
       "region": "Костромская область",
       "url": "https://dimastar07.github.io/poehali/gorod/kostroma/",
       "travelTime": "4 ч 7 мин",
-      "priceFrom": 1806,
+      "priceFrom": 797,
       "dayCost": 3625,
       "routes": [
         {
@@ -152,7 +152,7 @@
       "region": "Нижегородская область",
       "url": "https://dimastar07.github.io/poehali/gorod/nizhny/",
       "travelTime": "3 ч 50 мин",
-      "priceFrom": 1000,
+      "priceFrom": 627,
       "dayCost": 4000,
       "routes": [
         {
@@ -169,8 +169,8 @@
       "name": "Казань",
       "region": "Республика Татарстан",
       "url": "https://dimastar07.github.io/poehali/gorod/kazan/",
-      "travelTime": "12 ч 34 мин",
-      "priceFrom": 1666,
+      "travelTime": "12 ч 27 мин",
+      "priceFrom": 3273,
       "dayCost": 4210,
       "routes": [
         {

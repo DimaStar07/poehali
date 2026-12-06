@@ -1,11 +1,12 @@
 {
   "from": "msk",
   "to": "ryazan",
+  "via": null,
   "note": null,
   "source": "tutu.ru",
-  "collected": "2026-12-05",
-  "dateMin": "2026-12-04",
-  "dateMax": "2027-03-03",
+  "collected": "2026-12-06",
+  "dateMin": "2026-12-06",
+  "dateMax": "2027-03-05",
   "trains": [
     {
       "number": "126Э",
@@ -17,8 +18,6 @@
       "price": 840,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=126Э&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -104,27 +103,6 @@
         "2027-02-26",
         "2027-02-27",
         "2027-02-28"
-      ]
-    },
-    {
-      "number": "230М",
-      "train": "",
-      "dep": "01:10",
-      "arr": "03:59",
-      "arrNextDay": false,
-      "durationMin": 169,
-      "price": 1009,
-      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=230М&from=calendar",
-      "dates": [
-        "2026-12-25",
-        "2026-12-29",
-        "2026-12-30",
-        "2027-01-03",
-        "2027-01-04",
-        "2027-01-07",
-        "2027-01-08",
-        "2027-01-11",
-        "2027-01-12"
       ]
     },
     {
@@ -144,17 +122,36 @@
       ]
     },
     {
+      "number": "230М",
+      "train": "",
+      "dep": "01:10",
+      "arr": "03:59",
+      "arrNextDay": false,
+      "durationMin": 169,
+      "price": 838,
+      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=230М&from=calendar",
+      "dates": [
+        "2026-12-25",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-11",
+        "2027-01-12"
+      ]
+    },
+    {
       "number": "037Г",
       "train": "",
       "dep": "01:48",
       "arr": "04:15",
       "arrNextDay": false,
       "durationMin": 147,
-      "price": 862,
+      "price": 1309,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=037Г&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -243,6 +240,45 @@
       ]
     },
     {
+      "number": "237Е",
+      "train": "",
+      "dep": "04:00",
+      "arr": "08:26",
+      "arrNextDay": false,
+      "durationMin": 266,
+      "price": 1801,
+      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000005&arr_st=2000120&tn=237Е&from=calendar",
+      "dates": [
+        "2026-12-30"
+      ]
+    },
+    {
+      "number": "189М",
+      "train": "",
+      "dep": "04:55",
+      "arr": "09:15",
+      "arrNextDay": false,
+      "durationMin": 260,
+      "price": 1786,
+      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000005&arr_st=2000120&tn=189М&from=calendar",
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10",
+        "2027-01-11"
+      ]
+    },
+    {
       "number": "740Ж",
       "train": "Двухэтажный (сидячий)",
       "dep": "08:14",
@@ -252,8 +288,6 @@
       "price": 940,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=740Ж&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -351,8 +385,6 @@
       "price": 1886,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=004М&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -450,8 +482,6 @@
       "price": 4389,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=028М&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -563,11 +593,9 @@
       "arr": "12:50",
       "arrNextDay": false,
       "durationMin": 155,
-      "price": 1330,
+      "price": 1426,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=158Х&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -646,7 +674,13 @@
         "2027-02-24",
         "2027-02-25",
         "2027-02-26",
-        "2027-02-27"
+        "2027-02-27",
+        "2027-02-28",
+        "2027-03-01",
+        "2027-03-02",
+        "2027-03-03",
+        "2027-03-04",
+        "2027-03-05"
       ]
     },
     {
@@ -656,11 +690,9 @@
       "arr": "12:58",
       "arrNextDay": false,
       "durationMin": 138,
-      "price": 1599,
+      "price": 2373,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=104В&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -758,8 +790,6 @@
       "price": 1455,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=012М&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -857,8 +887,6 @@
       "price": 1606,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=266М&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -985,8 +1013,6 @@
       "price": 1137,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=302М&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -1084,8 +1110,6 @@
       "price": 1988,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=030С&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -1179,11 +1203,9 @@
       "arr": "16:56",
       "arrNextDay": false,
       "durationMin": 144,
-      "price": 2260,
+      "price": 2950,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=102М&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -1280,8 +1302,6 @@
       "price": 1426,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=170Щ&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -1369,7 +1389,9 @@
         "2027-02-28",
         "2027-03-01",
         "2027-03-02",
-        "2027-03-03"
+        "2027-03-03",
+        "2027-03-04",
+        "2027-03-05"
       ]
     },
     {
@@ -1382,8 +1404,6 @@
       "price": 823,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=070М&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -1481,8 +1501,6 @@
       "price": 864,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000005&arr_st=2000080&tn=131М&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -1580,8 +1598,6 @@
       "price": 842,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=120М&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -1679,7 +1695,6 @@
       "price": 842,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=136Й&from=calendar",
       "dates": [
-        "2026-12-04",
         "2026-12-06",
         "2026-12-08",
         "2026-12-10",
@@ -1734,7 +1749,6 @@
       "price": 842,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=050Й&from=calendar",
       "dates": [
-        "2026-12-05",
         "2026-12-07",
         "2026-12-09",
         "2026-12-11",
@@ -1779,6 +1793,28 @@
       ]
     },
     {
+      "number": "542М",
+      "train": "",
+      "dep": "15:34",
+      "arr": "18:40",
+      "arrNextDay": false,
+      "durationMin": 186,
+      "price": 1333,
+      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=542М&from=calendar",
+      "dates": [
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02",
+        "2027-01-04",
+        "2027-01-06",
+        "2027-01-08",
+        "2027-01-10",
+        "2027-01-12",
+        "2027-01-14",
+        "2027-01-16"
+      ]
+    },
+    {
       "number": "382Я",
       "train": "",
       "dep": "15:34",
@@ -1788,7 +1824,6 @@
       "price": 1333,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=382Я&from=calendar",
       "dates": [
-        "2026-12-04",
         "2026-12-06",
         "2026-12-08",
         "2026-12-10",
@@ -1835,28 +1870,6 @@
       ]
     },
     {
-      "number": "542М",
-      "train": "",
-      "dep": "15:34",
-      "arr": "18:40",
-      "arrNextDay": false,
-      "durationMin": 186,
-      "price": 1333,
-      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=542М&from=calendar",
-      "dates": [
-        "2026-12-29",
-        "2026-12-31",
-        "2027-01-02",
-        "2027-01-04",
-        "2027-01-06",
-        "2027-01-08",
-        "2027-01-10",
-        "2027-01-12",
-        "2027-01-14",
-        "2027-01-16"
-      ]
-    },
-    {
       "number": "738Ж",
       "train": "Двухэтажный (сидячий)",
       "dep": "16:49",
@@ -1866,8 +1879,6 @@
       "price": 1025,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=738Ж&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -1965,8 +1976,6 @@
       "price": 841,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=066Й&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -2054,7 +2063,9 @@
         "2027-02-28",
         "2027-03-01",
         "2027-03-02",
-        "2027-03-03"
+        "2027-03-03",
+        "2027-03-04",
+        "2027-03-05"
       ]
     },
     {
@@ -2067,8 +2078,6 @@
       "price": 906,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=032У&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -2166,7 +2175,6 @@
       "price": 2498,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=196Х&from=calendar",
       "dates": [
-        "2026-12-04",
         "2026-12-06",
         "2026-12-08",
         "2026-12-10",
@@ -2210,7 +2218,8 @@
         "2027-02-24",
         "2027-02-26",
         "2027-02-28",
-        "2027-03-02"
+        "2027-03-02",
+        "2027-03-04"
       ]
     },
     {
@@ -2223,7 +2232,6 @@
       "price": 3991,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=108Т&from=calendar",
       "dates": [
-        "2026-12-05",
         "2026-12-07",
         "2026-12-09",
         "2026-12-11",
@@ -2278,8 +2286,6 @@
       "price": 1129,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=016Й&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -2377,8 +2383,6 @@
       "price": 841,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=022Й&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -2476,8 +2480,6 @@
       "price": 1322,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=020С&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -2575,8 +2577,6 @@
       "price": 896,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000005&arr_st=2000080&tn=085В&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -2665,61 +2665,6 @@
       ]
     },
     {
-      "number": "304М",
-      "train": "",
-      "dep": "19:50",
-      "arr": "22:52",
-      "arrNextDay": false,
-      "durationMin": 182,
-      "price": 1333,
-      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=304М&from=calendar",
-      "dates": [
-        "2026-12-04",
-        "2026-12-06",
-        "2026-12-08",
-        "2026-12-10",
-        "2026-12-12",
-        "2026-12-14",
-        "2026-12-16",
-        "2026-12-18",
-        "2026-12-20",
-        "2026-12-22",
-        "2026-12-24",
-        "2026-12-26",
-        "2026-12-28",
-        "2026-12-30",
-        "2027-01-01",
-        "2027-01-03",
-        "2027-01-05",
-        "2027-01-07",
-        "2027-01-09",
-        "2027-01-11",
-        "2027-01-13",
-        "2027-01-15",
-        "2027-01-17",
-        "2027-01-19",
-        "2027-01-21",
-        "2027-01-23",
-        "2027-01-25",
-        "2027-01-27",
-        "2027-01-29",
-        "2027-01-31",
-        "2027-02-02",
-        "2027-02-04",
-        "2027-02-06",
-        "2027-02-08",
-        "2027-02-10",
-        "2027-02-12",
-        "2027-02-14",
-        "2027-02-16",
-        "2027-02-18",
-        "2027-02-20",
-        "2027-02-22",
-        "2027-02-24",
-        "2027-02-26"
-      ]
-    },
-    {
       "number": "214М",
       "train": "",
       "dep": "19:50",
@@ -2729,7 +2674,6 @@
       "price": 1745,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=214М&from=calendar",
       "dates": [
-        "2026-12-05",
         "2026-12-07",
         "2026-12-09",
         "2026-12-11",
@@ -2775,6 +2719,60 @@
       ]
     },
     {
+      "number": "304М",
+      "train": "",
+      "dep": "19:50",
+      "arr": "22:52",
+      "arrNextDay": false,
+      "durationMin": 182,
+      "price": 1333,
+      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=304М&from=calendar",
+      "dates": [
+        "2026-12-06",
+        "2026-12-08",
+        "2026-12-10",
+        "2026-12-12",
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-18",
+        "2026-12-20",
+        "2026-12-22",
+        "2026-12-24",
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-30",
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-05",
+        "2027-01-07",
+        "2027-01-09",
+        "2027-01-11",
+        "2027-01-13",
+        "2027-01-15",
+        "2027-01-17",
+        "2027-01-19",
+        "2027-01-21",
+        "2027-01-23",
+        "2027-01-25",
+        "2027-01-27",
+        "2027-01-29",
+        "2027-01-31",
+        "2027-02-02",
+        "2027-02-04",
+        "2027-02-06",
+        "2027-02-08",
+        "2027-02-10",
+        "2027-02-12",
+        "2027-02-14",
+        "2027-02-16",
+        "2027-02-18",
+        "2027-02-20",
+        "2027-02-22",
+        "2027-02-24",
+        "2027-02-26"
+      ]
+    },
+    {
       "number": "010Й",
       "train": "Жигули",
       "dep": "20:09",
@@ -2784,8 +2782,6 @@
       "price": 1600,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=010Й&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -2883,8 +2879,6 @@
       "price": 1061,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=052Й&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -2982,8 +2976,6 @@
       "price": 896,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000005&arr_st=2000080&tn=093М&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -3100,8 +3092,6 @@
       "price": 1421,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=014Е&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -3199,8 +3189,6 @@
       "price": 1988,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=042Й&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -3289,30 +3277,13 @@
       ]
     },
     {
-      "number": "298М",
-      "train": "",
-      "dep": "22:15",
-      "arr": "01:28",
-      "arrNextDay": true,
-      "durationMin": 193,
-      "price": 1710,
-      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=298М&from=calendar",
-      "dates": [
-        "2026-12-25",
-        "2026-12-28",
-        "2027-01-04",
-        "2027-01-07",
-        "2027-01-10"
-      ]
-    },
-    {
       "number": "224Щ",
       "train": "",
       "dep": "22:15",
       "arr": "01:28",
       "arrNextDay": true,
       "durationMin": 193,
-      "price": 1497,
+      "price": 1052,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=224Щ&from=calendar",
       "dates": [
         "2026-12-24",
@@ -3327,6 +3298,23 @@
         "2027-01-08",
         "2027-01-09",
         "2027-01-11"
+      ]
+    },
+    {
+      "number": "298М",
+      "train": "",
+      "dep": "22:15",
+      "arr": "01:28",
+      "arrNextDay": true,
+      "durationMin": 193,
+      "price": 1710,
+      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000120&tn=298М&from=calendar",
+      "dates": [
+        "2026-12-25",
+        "2026-12-28",
+        "2027-01-04",
+        "2027-01-07",
+        "2027-01-10"
       ]
     },
     {
@@ -3358,61 +3346,6 @@
       ]
     },
     {
-      "number": "146Э",
-      "train": "Ингушетия",
-      "dep": "23:46",
-      "arr": "02:29",
-      "arrNextDay": true,
-      "durationMin": 163,
-      "price": 905,
-      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=146Э&from=calendar",
-      "dates": [
-        "2026-12-05",
-        "2026-12-07",
-        "2026-12-09",
-        "2026-12-11",
-        "2026-12-13",
-        "2026-12-15",
-        "2026-12-17",
-        "2026-12-19",
-        "2026-12-21",
-        "2026-12-23",
-        "2026-12-25",
-        "2026-12-27",
-        "2026-12-29",
-        "2026-12-31",
-        "2027-01-02",
-        "2027-01-04",
-        "2027-01-06",
-        "2027-01-08",
-        "2027-01-10",
-        "2027-01-12",
-        "2027-01-14",
-        "2027-01-16",
-        "2027-01-18",
-        "2027-01-20",
-        "2027-01-22",
-        "2027-01-24",
-        "2027-01-26",
-        "2027-01-28",
-        "2027-01-30",
-        "2027-02-01",
-        "2027-02-03",
-        "2027-02-05",
-        "2027-02-07",
-        "2027-02-09",
-        "2027-02-11",
-        "2027-02-13",
-        "2027-02-15",
-        "2027-02-17",
-        "2027-02-19",
-        "2027-02-21",
-        "2027-02-23",
-        "2027-02-25",
-        "2027-02-27"
-      ]
-    },
-    {
       "number": "044М",
       "train": "",
       "dep": "23:46",
@@ -3422,7 +3355,6 @@
       "price": 914,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=044М&from=calendar",
       "dates": [
-        "2026-12-04",
         "2026-12-06",
         "2026-12-08",
         "2026-12-10",
@@ -3468,6 +3400,60 @@
       ]
     },
     {
+      "number": "146Э",
+      "train": "Ингушетия",
+      "dep": "23:46",
+      "arr": "02:29",
+      "arrNextDay": true,
+      "durationMin": 163,
+      "price": 905,
+      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=146Э&from=calendar",
+      "dates": [
+        "2026-12-07",
+        "2026-12-09",
+        "2026-12-11",
+        "2026-12-13",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19",
+        "2026-12-21",
+        "2026-12-23",
+        "2026-12-25",
+        "2026-12-27",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02",
+        "2027-01-04",
+        "2027-01-06",
+        "2027-01-08",
+        "2027-01-10",
+        "2027-01-12",
+        "2027-01-14",
+        "2027-01-16",
+        "2027-01-18",
+        "2027-01-20",
+        "2027-01-22",
+        "2027-01-24",
+        "2027-01-26",
+        "2027-01-28",
+        "2027-01-30",
+        "2027-02-01",
+        "2027-02-03",
+        "2027-02-05",
+        "2027-02-07",
+        "2027-02-09",
+        "2027-02-11",
+        "2027-02-13",
+        "2027-02-15",
+        "2027-02-17",
+        "2027-02-19",
+        "2027-02-21",
+        "2027-02-23",
+        "2027-02-25",
+        "2027-02-27"
+      ]
+    },
+    {
       "number": "092М",
       "train": "Таврия",
       "dep": "23:55",
@@ -3477,8 +3463,6 @@
       "price": 1426,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000125&dep_st=2000003&arr_st=2000080&tn=092М&from=calendar",
       "dates": [
-        "2026-12-04",
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",

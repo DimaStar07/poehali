@@ -1,11 +1,12 @@
 {
   "from": "msk",
   "to": "kaluga",
+  "via": null,
   "note": null,
   "source": "tutu.ru",
-  "collected": "2026-12-05",
-  "dateMin": "2026-12-05",
-  "dateMax": "2027-03-04",
+  "collected": "2026-12-06",
+  "dateMin": "2026-12-06",
+  "dateMax": "2027-03-05",
   "trains": [
     {
       "number": "203М",
@@ -32,7 +33,6 @@
       "price": 558,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000351&dep_st=2000007&arr_st=2000350&tn=737А&from=calendar",
       "dates": [
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -121,7 +121,8 @@
         "2027-03-01",
         "2027-03-02",
         "2027-03-03",
-        "2027-03-04"
+        "2027-03-04",
+        "2027-03-05"
       ]
     },
     {
@@ -147,7 +148,6 @@
       "price": 558,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000351&dep_st=2000007&arr_st=2000350&tn=739А&from=calendar",
       "dates": [
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -236,7 +236,8 @@
         "2027-03-01",
         "2027-03-02",
         "2027-03-03",
-        "2027-03-04"
+        "2027-03-04",
+        "2027-03-05"
       ]
     },
     {
@@ -249,7 +250,6 @@
       "price": 1405,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000351&dep_st=2000007&arr_st=2000345&tn=109В&from=calendar",
       "dates": [
-        "2026-12-05",
         "2026-12-07",
         "2026-12-09",
         "2026-12-11",
@@ -326,7 +326,8 @@
         "2027-01-22",
         "2027-01-29",
         "2027-02-05",
-        "2027-02-12"
+        "2027-02-12",
+        "2027-03-05"
       ]
     },
     {
@@ -349,6 +350,22 @@
       ]
     },
     {
+      "number": "263М",
+      "train": "",
+      "dep": "17:40",
+      "arr": "20:40",
+      "arrNextDay": false,
+      "durationMin": 180,
+      "price": 1683,
+      "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000351&dep_st=2000007&arr_st=2000345&tn=263М&from=calendar",
+      "dates": [
+        "2027-01-03",
+        "2027-01-05",
+        "2027-01-07",
+        "2027-01-09"
+      ]
+    },
+    {
       "number": "741В",
       "train": "Иван Паристый (двухэтажный)",
       "dep": "19:22",
@@ -358,7 +375,6 @@
       "price": 558,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000351&dep_st=2000007&arr_st=2000350&tn=741В&from=calendar",
       "dates": [
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -447,7 +463,8 @@
         "2027-03-01",
         "2027-03-02",
         "2027-03-03",
-        "2027-03-04"
+        "2027-03-04",
+        "2027-03-05"
       ]
     },
     {
@@ -460,7 +477,6 @@
       "price": 679,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000351&dep_st=2000007&arr_st=2000345&tn=083М&from=calendar",
       "dates": [
-        "2026-12-05",
         "2026-12-07",
         "2026-12-09",
         "2026-12-11",
@@ -605,7 +621,6 @@
       "price": 829,
       "seatsUrl": "https://www.tutu.ru/poezda/order/?departure_st=2000000&arrival_st=2000351&dep_st=2000007&arr_st=2000350&tn=085Щ&from=calendar",
       "dates": [
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -693,7 +708,8 @@
         "2027-03-01",
         "2027-03-02",
         "2027-03-03",
-        "2027-03-04"
+        "2027-03-04",
+        "2027-03-05"
       ]
     }
   ]

@@ -1,96 +1,186 @@
 {
-  "collected": "2026-12-05",
+  "collected": "2026-12-06",
   "source": "tutu.ru",
   "routes": [
     {
       "file": "msk-tula.json",
-      "trains": 29,
-      "dateMin": "2026-12-04",
-      "dateMax": "2027-03-03"
+      "trains": 30,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "tula-msk.json",
+      "trains": 31,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "msk-kaluga.json",
+      "trains": 15,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "kaluga-msk.json",
       "trains": 14,
-      "dateMin": "2026-12-05",
-      "dateMax": "2027-03-04"
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "msk-tver.json",
-      "trains": 51,
-      "dateMin": "2026-12-04",
-      "dateMax": "2027-03-03"
+      "trains": 52,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "tver-msk.json",
+      "trains": 55,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "msk-ryazan.json",
-      "trains": 47,
-      "dateMin": "2026-12-04",
-      "dateMax": "2027-03-03"
+      "trains": 49,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "ryazan-msk.json",
+      "trains": 49,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "msk-vladimir.json",
-      "trains": 31,
-      "dateMin": "2026-12-04",
-      "dateMax": "2027-03-03"
+      "trains": 32,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "vladimir-msk.json",
+      "trains": 32,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "msk-suzdal.json",
-      "trains": 31,
-      "dateMin": "2026-12-04",
-      "dateMax": "2027-03-03"
+      "trains": 32,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "suzdal-msk.json",
+      "trains": 32,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "msk-yaroslavl.json",
       "trains": 26,
-      "dateMin": "2026-12-05",
-      "dateMax": "2027-03-04"
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "yaroslavl-msk.json",
+      "trains": 24,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "msk-kostroma.json",
       "trains": 5,
-      "dateMin": "2026-12-04",
-      "dateMax": "2027-03-03"
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "kostroma-msk.json",
+      "trains": 5,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "msk-nizhny.json",
       "trains": 28,
-      "dateMin": "2026-12-05",
-      "dateMax": "2027-03-04"
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "nizhny-msk.json",
+      "trains": 28,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "msk-kazan.json",
       "trains": 19,
-      "dateMin": "2026-12-05",
-      "dateMax": "2027-03-04"
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "kazan-msk.json",
+      "trains": 16,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "spb-vyborg.json",
       "trains": 9,
-      "dateMin": "2026-12-05",
-      "dateMax": "2027-03-04"
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "vyborg-spb.json",
+      "trains": 9,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "spb-pskov.json",
       "trains": 8,
-      "dateMin": "2026-12-04",
-      "dateMax": "2027-03-03"
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "pskov-spb.json",
+      "trains": 8,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "spb-petrozavodsk.json",
       "trains": 9,
-      "dateMin": "2026-12-05",
-      "dateMax": "2027-03-04"
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "petrozavodsk-spb.json",
+      "trains": 9,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "spb-tver.json",
-      "trains": 55,
-      "dateMin": "2026-12-04",
-      "dateMax": "2027-03-03"
+      "trains": 56,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
+    },
+    {
+      "file": "tver-spb.json",
+      "trains": 54,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-03-05"
     },
     {
       "file": "spb-moscow.json",
       "trains": 62,
-      "dateMin": "2026-12-05",
-      "dateMax": "2027-04-03"
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-04-04"
+    },
+    {
+      "file": "moscow-spb.json",
+      "trains": 64,
+      "dateMin": "2026-12-06",
+      "dateMax": "2027-04-04"
     }
   ]
 }
