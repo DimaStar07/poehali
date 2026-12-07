@@ -77,6 +77,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .layout{max-width:var(--max);margin:0 auto;padding:40px 24px 72px;display:grid;grid-template-columns:236px minmax(0,1fr);gap:48px;align-items:start}
 .sidebar{position:sticky;top:88px}
 .side-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650;margin:0 0 12px 12px}
+.side-group{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9AA4AE;font-weight:650;margin:14px 0 6px 12px}
+.side-group:first-child{margin-top:0}
 .side-nav{display:flex;flex-direction:column;gap:2px}
 .side-nav a,.side-nav span{
   display:flex;align-items:center;justify-content:space-between;gap:10px;

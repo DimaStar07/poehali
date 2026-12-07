@@ -136,109 +136,58 @@
   }
 
   /* ---------- Город отправления ---------- */
-  // Подписанные фотографии направлений из Петербурга. Города, которых здесь нет,
-  // не показываем как готовые — за них нечем отвечать.
-  // Падежи нужны, чтобы текст не выдавал «до Выборг» и «в Тула».
-  var SPB = {
-    moscow: {
-      name: 'Москва', region: 'Московская область',
-      nameIn: 'Москве', nameAcc: 'Москву', nameGen: 'Москвы', nameDat: 'Москве',
-      travelTime: '3 ч 52 мин', travelMinutes: 232,
-      priceFrom: 614, dayCost: 3200,
-      oneDay: 'Красная площадь, Третьяковка и ВДНХ — с запасом на дорогу',
-      tag: 'Столица, метро и музеи',
-      spots: ['Красная площадь и Кремль', 'Третьяковская галерея', 'Парк Горького', 'ВДНХ', 'Метро как достопримечательность'],
-      station: 'Московский вокзал → Ленинградский (Москва)',
-      gradient: 'linear-gradient(135deg,#E9EDF4 0%,#D8DFEC 55%,#CBD4E4 100%)'
-    },
-    veliky: {
-      name: 'Великий Новгород', region: 'Новгородская область',
-      nameIn: 'Великом Новгороде', nameAcc: 'Великий Новгород', nameGen: 'Великого Новгорода', nameDat: 'Великому Новгороду',
-      travelTime: '2 ч 51 мин', travelMinutes: 171,
-      priceFrom: 717, dayCost: 2900,
-      oneDay: 'Кремль, Софийский собор и Ярославово дворище',
-      tag: 'Древнейший кремль России',
-      spots: ['Новгородский кремль', 'Софийский собор', 'Ярославово дворище', 'Витославлицы', 'Кремлёвский парк'],
-      station: 'Ладожский вокзал → Великий Новгород',
-      gradient: 'linear-gradient(135deg,#E8EFE9 0%,#D6E3DC 55%,#C9D8D0 100%)'
-    },
-    tver: {
-      name: 'Тверь', region: 'Тверская область',
-      nameIn: 'Твери', nameAcc: 'Тверь', nameGen: 'Твери', nameDat: 'Твери',
-      travelTime: '2 ч 51 мин', travelMinutes: 171,
-      priceFrom: 563, dayCost: 2700,
-      oneDay: 'Набережная Волги, Путевой дворец и Морозовский городок',
-      tag: 'Волга и губернский центр',
-      spots: ['Набережная Степана Разина', 'Путевой дворец', 'Старый Волжский мост', 'Морозовский городок', 'Городской сад'],
-      station: 'Московский вокзал → Тверь',
-      gradient: 'linear-gradient(135deg,#EDEAE4 0%,#DFD9CE 55%,#D2CBBE 100%)'
-    },
-    pskov: {
-      name: 'Псков', region: 'Псковская область',
-      nameIn: 'Пскове', nameAcc: 'Псков', nameGen: 'Пскова', nameDat: 'Пскову',
-      travelTime: '3 ч 30 мин', travelMinutes: 210,
-      priceFrom: 1677, dayCost: 3000,
-      oneDay: 'Кром, Троицкий собор и Довмонтов город',
-      tag: 'Кром и фрески XII века',
-      spots: ['Псковский кром', 'Троицкий собор', 'Довмонтов город', 'Поганкины палаты', 'Набережная Великой'],
-      station: 'Московский вокзал → Псков-Пассажирский',
-      gradient: 'linear-gradient(135deg,#EFE9E2 0%,#E2D9CE 55%,#D6CCBF 100%)'
-    },
-    vyborg: {
-      name: 'Выборг', region: 'Ленинградская область',
-      nameIn: 'Выборге', nameAcc: 'Выборг', nameGen: 'Выборга', nameDat: 'Выборгу',
-      travelTime: '1 ч 2 мин', travelMinutes: 62,
-      priceFrom: 358, dayCost: 2600,
-      oneDay: 'Выборгский замок, Старый город и набережная',
-      tag: 'Замок и шведский след',
-      spots: ['Выборгский замок', 'Старый город', 'Набережная 30-го Гвардейского', 'Библиотека Алвара Аалто', 'Монрепо'],
-      station: 'Финляндский вокзал → Выборг',
-      gradient: 'linear-gradient(135deg,#E6EDF2 0%,#D4DFE8 55%,#C6D4DF 100%)'
-    },
-    petrozavodsk: {
-      name: 'Петрозаводск', region: 'Республика Карелия',
-      nameIn: 'Петрозаводске', nameAcc: 'Петрозаводск', nameGen: 'Петрозаводска', nameDat: 'Петрозаводску',
-      travelTime: '5 ч 11 мин', travelMinutes: 311,
-      priceFrom: 1877, dayCost: 3300,
-      oneDay: 'Набережная Онего и Кивач — если успеете',
-      tag: 'Карелия и Онего',
-      spots: ['Онежская набережная', 'Железнодорожный вокзал', 'Кивач', 'Национальный музей', 'Парк культуры и отдыха'],
-      station: 'Ладожский вокзал → Петрозаводск',
-      gradient: 'linear-gradient(135deg,#E7F0F3 0%,#D5E4E9 55%,#C7D9E0 100%)'
-    }
-  };
+  // Раньше здесь был объект `var SPB` с ценами, вписанными руками. Именно
+  // из-за него в карточке Великого Новгорода стояло «3 ч 40 мин, 1 090 ₽,
+  // Московский вокзал» при реальных 2 ч 51 мин, 717 ₽ и Ладожском вокзале.
+  // Теперь города из Петербурга — обычные записи cities.json с полем `from`,
+  // и всё считается из расписания теми же скриптами, что и московские.
+  var FROM_MSK = 'Москва';
+  var FROM_SPB = 'Санкт-Петербург';
 
-  function spbCard(slug, c) {
-    return '<a class="city-card" href="#ownCity" data-seed-city="' + esc(c.name) + '">' +
+  function citiesFrom(all, from) {
+    return all.filter(function (c) { return (c.from || FROM_MSK) === from; });
+  }
+
+  function fromWord(from) {
+    return from === FROM_SPB ? 'из Петербурга' : 'из Москвы';
+  }
+
+  // Карточка города в блоке «из Петербурга» — та же, что на главной,
+  // только без фильтров: у Петербурга их пока нет.
+  function spbCard(c) {
+    var ready = c.routes.filter(function (r) { return r.status === 'ready'; });
+    return '<a class="city-card" href="' + cityUrl(c.slug) + '">' +
       '<div class="cc-top cc-photo cc-top-tall" style="background:' + esc(c.gradient) + '">' +
-      '<img class="cc-img" src="assets/img/' + esc(slug) + '.jpg" alt="' + esc(c.name) + ' — ' + esc(c.oneDay) + '" loading="lazy" width="640" height="400">' +
+      (c.photo ? '<img class="cc-img" src="assets/img/' + esc(c.photo) + '" alt="' + esc(c.name) + ' — ' + esc(c.oneDay) + '" loading="lazy" width="640" height="400">' : '') +
       '<span class="cc-tag">' + esc(c.tag || '') + '</span>' +
       '<span class="cc-time">' + esc(c.travelTime) + ' в пути</span>' +
-      '<span class="cc-badge">из Петербурга · черновик</span>' +
+      '<span class="cc-badge">' + (ready.length ? 'готовый маршрут' : 'в разработке') + '</span>' +
       '</div>' +
       '<div class="cc-body">' +
       '<span class="cc-region">' + esc(c.region) + '</span>' +
-      '<h2 class="cc-name">' + esc(c.name) + '</h2>' +
+      '<h2 class="cc-name">' + esc(c.name) + ICONS.arrow + '</h2>' +
       '<p class="cc-what">' + esc(c.oneDay) + '</p>' +
       '<div class="cc-facts">' +
       '<div class="cc-fact"><b>от ' + rub(c.priceFrom) + '</b><span>билет</span></div>' +
       '<div class="cc-fact"><b>от ' + rub(c.dayCost) + '</b><span>день</span></div>' +
-      '<div class="cc-fact"><b>' + esc(c.travelMinutes ? (Math.floor(c.travelMinutes / 60) + ' ч' + (c.travelMinutes % 60 ? ' ' + (c.travelMinutes % 60) + ' мин' : '')) : '—') + '</b><span>в пути</span></div>' +
+      '<div class="cc-fact"><b>' + esc(c.travelTime) + '</b><span>в пути</span></div>' +
       '</div>' +
-      '<span class="cc-soft">Модель предложит план — за 15 секунд</span>' +
       '</div></a>';
   }
 
   function resetDeparture() {
+    // Возврат к выбору города отправления. Раньше здесь только прятался блок
+    // Петербурга — и главная оставалась с пустой сеткой, потому что сетку
+    // рисовал selectDeparture, а не этот сброс. Сначала показываем московские
+    // города, потом возвращаем кнопки выбора.
+    selectDeparture('msk');
+    // Выбор запоминается в localStorage: без этой строки после F5 главная
+    // снова открывалась на Петербурге, хотя человек только что выбрал Москву.
+    try { localStorage.setItem('trips:dep', 'msk'); } catch (e) { /* приватный режим */ }
     var pick = document.getElementById('depPick');
     if (pick) pick.hidden = false;
     var sw = document.getElementById('depSwitch');
     if (sw) sw.hidden = true;
-    var spb = document.getElementById('spbBlock');
-    if (spb) { spb.hidden = true; spb.innerHTML = ''; }
-    var cities = document.getElementById('cities');
-    if (cities) cities.style.marginTop = '38px';
-    paintRibbon('msk', window.__cities || []);
   }
 
   // Риббон главной. Считаем из данных, а не хардкодим: у Москвы и Петербурга
@@ -247,31 +196,32 @@
     var ribbon = document.getElementById('ribbon');
     if (!ribbon) return;
 
-    var pick, total, caption;
-    if (dep === 'spb') {
-      var spbList = Object.keys(SPB).map(function (k) { return SPB[k]; });
-      pick = spbList.slice().sort(function (a, b) { return a.travelMinutes - b.travelMinutes; })[0];
-      total = spbList.length;
-      caption = 'Время и цены — ориентир: по этим направлениям данные помечены «черновик».';
-    } else {
-      pick = (cities && cities.length ? cities : []).slice()
-        .sort(function (a, b) { return a.travelMinutes - b.travelMinutes; })[0];
-      total = cities ? cities.length : 0;
-      caption = 'Считаем по реальному расписанию РЖД, а не «в среднем».';
-    }
-    if (!pick) return;
+    // Фильтруем всегда, а не только для Петербурга: сюда приходит общий список
+    // из 16 городов, и без фильтра «из Москвы» показывал 1 ч 2 мин до Выборга
+    // и «16 направлений».
+    var list = citiesFrom(cities || [], dep === 'spb' ? FROM_SPB : FROM_MSK);
+    if (!list.length) return;
+    var pick = list.slice().sort(function (a, b) { return a.travelMinutes - b.travelMinutes; })[0];
+    var total = list.length;
+    // «От» — это минимум по всем направлениям группы, а не цифры самого
+    // быстрого города: иначе стояло «день от 2 700 ₽», хотя в Рязани 2 040 ₽.
+    var minPrice = Math.min.apply(null, list.map(function (c) { return c.priceFrom; }));
+    var minDay = Math.min.apply(null, list.map(function (c) { return c.dayCost; }));
+    var caption = dep === 'spb'
+      ? 'Считаем по реальному расписанию РЖД: это плановые рейсы Ласточки.'
+      : 'Считаем по реальному расписанию РЖД, а не «в среднем».';
 
     ribbon.innerHTML =
       '<div class="ribbon-track">' +
         '<div class="rb-item"><b>' + esc(pick.travelTime) + '</b><span>до ' + esc(pick.nameGen || pick.name) + '</span></div>' +
         '<div class="rb-line"></div>' +
-        '<div class="rb-item"><b>от ' + rub(pick.priceFrom) + '</b><span>билет в одну сторону</span></div>' +
+        '<div class="rb-item"><b>от ' + rub(minPrice) + '</b><span>билет в одну сторону</span></div>' +
         '<div class="rb-line"></div>' +
-        '<div class="rb-item"><b>от ' + rub(pick.dayCost) + '</b><span>день на человека</span></div>' +
+        '<div class="rb-item"><b>от ' + rub(minDay) + '</b><span>день на человека</span></div>' +
       '</div>' +
       '<div class="ribbon-cap"><span>' + esc(caption) + '</span><b>' + total +
       ' ' + plural(total, 'направление', 'направления', 'направлений') +
-      (dep === 'spb' ? ' из Петербурга' : ', дальше расширяем') + '</b></div>';
+      (dep === 'spb' ? ' из Петербурга' : ' из Москвы') + '</b></div>';
   }
 
   function selectDeparture(dep) {
@@ -284,13 +234,15 @@
     paintRibbon(dep, window.__cities || []);
 
     // Заголовок документа и описание — тоже под выбранный город.
+    var spbCount = citiesFrom(window.__cities || [], FROM_SPB).length;
+    var mskCount = citiesFrom(window.__cities || [], FROM_MSK).length;
     document.title = dep === 'spb'
       ? 'Куда на выходные из Петербурга — маршруты по часам и сметой | Поехали'
       : 'Куда на выходные из Москвы — маршруты по часам и сметой | Поехали';
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', dep === 'spb'
-      ? '6 ближайших городов из Петербурга с маршрутами по часам: во сколько выйти, на каком поезде и сколько это стоит. Остальные — через нейросеть.'
-      : '10 городов из Москвы с маршрутами по часам: во сколько выйти, на каком поезде, что делать в 14:20 и сколько это стоит. Без регистрации.');
+      ? spbCount + ' ' + plural(spbCount, 'город', 'города', 'городов') + ' из Петербурга с маршрутами по часам: во сколько выйти, на каком поезде и сколько это стоит. Остальные — через нейросеть.'
+      : mskCount + ' ' + plural(mskCount, 'город', 'города', 'городов') + ' из Москвы с маршрутами по часам: во сколько выйти, на каком поезде, что делать в 14:20 и сколько это стоит. Без регистрации.');
 
     var eyebrow = document.getElementById('heroEyebrow');
     var title = document.getElementById('heroTitle');
@@ -301,29 +253,32 @@
     if (window.TripsOwnCity) window.TripsOwnCity.setFrom(dep);
 
     if (dep === 'spb') {
-      if (eyebrow) eyebrow.innerHTML = '6 направлений из Петербурга<span class="dot"></span>1–2 дня';
+      var spbCities = citiesFrom(window.__cities || [], FROM_SPB);
+      var n = spbCities.length || 6;
+      if (eyebrow) eyebrow.innerHTML = n + ' направлений из Петербурга<span class="dot"></span>1–2 дня';
       if (title) title.innerHTML = 'Куда на выходные<br>из Петербурга';
-      if (lead) lead.innerHTML = 'Быстрые поездки с Московского и Финляндского: <b>во сколько выйти из дома</b>, что успеете и когда обратно. Шесть ближайших направлений собраны вручную. Любой другой город — через нейросеть: она предложит черновик и покажет его на карте.';
+      if (lead) lead.innerHTML = 'Быстрые поездки с Московского, Финляндского и Ладожского: <b>во сколько выйти из дома</b>, что успеете и когда обратно. Всё по настоящему расписанию Ласточки. Любой другой город — через нейросеть: она предложит черновик и покажет его на карте.';
       if (citiesTitle) citiesTitle.textContent = 'Куда поехать из Петербурга';
-      if (citiesLead) citiesLead.textContent = 'Это короткие поездки с одного вокзала: Выборг, Новгород, Тверь, Псков, Москва, Петрозаводск. Время и цены — ориентир, помечено «черновик»: модель проверит план под ваш город, а расписание смотрите на вокзале.';
+      if (citiesLead) citiesLead.textContent = 'Шесть направлений с готовыми маршрутами по часам: Выборг, Великий Новгород, Тверь, Псков, Москва, Петрозаводск. Время и цены — по расписанию tutu.ru. Обратный рейс в будни и на выходных может быть другим поездом и другой ценой — это написано в шаге.';
 
       var spb = document.getElementById('spbBlock');
       if (spb) {
         spb.hidden = false;
-        spb.innerHTML = '<div class="city-grid">' +
-          ['vyborg', 'veliky', 'tver', 'pskov', 'moscow', 'petrozavodsk'].map(function (k) { return spbCard(k, SPB[k]); }).join('') +
-          '</div>';
+        spb.innerHTML = spbCities.length
+          ? '<div class="city-grid">' + spbCities.map(spbCard).join('') + '</div>'
+          : '';
       }
       var grid = document.getElementById('cityGrid');
       if (grid) grid.innerHTML = '';
       var found = document.getElementById('found');
-      if (found) found.innerHTML = 'Найдено <b>6</b> направлений из Петербурга. Остальные города — через нейросеть ниже: назовите город, она предложит черновик.';
+      if (found) found.innerHTML = 'Найдено <b>' + n + '</b> ' + plural(n, 'направление', 'направления', 'направлений') + ' из Петербурга. Остальные города — через нейросеть ниже: назовите город, она предложит черновик.';
       var filters = document.getElementById('filters');
       if (filters) filters.hidden = true;
       var cities = document.getElementById('cities');
       if (cities) cities.style.marginTop = '26px';
     } else {
-      if (eyebrow) eyebrow.innerHTML = '10 направлений из Москвы<span class="dot"></span>1–2 дня';
+      var mskCities = citiesFrom(window.__cities || [], FROM_MSK);
+      if (eyebrow) eyebrow.innerHTML = mskCities.length + ' направлений из Москвы<span class="dot"></span>1–2 дня';
       if (title) title.innerHTML = 'Куда на выходные<br>из Москвы';
       if (lead) lead.innerHTML = 'Не «ТОП-10 достопримечательностей», а расписание: <b>во сколько выйти из дома</b>, на каком поезде, что делать в 14:20, сколько это стоит и когда обратный рейс. Коротко — на вопрос «я успею?» здесь есть ответ.';
       if (citiesTitle) citiesTitle.textContent = 'Выберите город';
@@ -370,8 +325,10 @@
 
   /* ---------- Главная ---------- */
   function renderHome(root, data) {
-    var cities = data.cities;
-    window.__cities = cities;
+    // На главной по умолчанию — города из Москвы. Петербургские показываются
+    // отдельным блоком при выборе «Из Петербурга», а не в общей сетке.
+    var cities = citiesFrom(data.cities, FROM_MSK);
+    window.__cities = data.cities;
     var daysFilter = 0;   // 0 = все
     var priceFilter = 0;  // 0 = все
     var query = '';
@@ -474,7 +431,7 @@
         return '<a class="city-card" href="' + cityUrl(c.slug) + '">' +
           '<div class="cc-top cc-photo" style="background:' + esc(c.gradient) + '">' +
           (c.photo ? '<img class="cc-img" src="assets/img/' + esc(c.photo) + '" alt="' + esc(c.name) + ' — ' + esc(c.oneDay) + '" loading="lazy" width="640" height="400">' : '') +
-          '<span class="cc-idx">' + String(data.cities.indexOf(c) + 1).padStart(2, '0') + '</span>' +
+          '<span class="cc-idx">' + String(cities.indexOf(c) + 1).padStart(2, '0') + '</span>' +
           '<span class="cc-time">' + esc(c.travelTime) + ' в пути</span>' + badge +
           '</div>' +
           '<div class="cc-body">' +
@@ -525,7 +482,6 @@
     if (chips) chips.innerHTML = cities.map(function (c) {
       return '<a href="' + cityUrl(c.slug) + '">' + esc(c.name) + '</a>';
     }).join('');
-
     window.__paintHome = function () { paintFilters(); paintGrid(); };
     paintFilters();
     paintGrid();
@@ -543,8 +499,10 @@
     var daysText = daysList.length > 1
       ? daysList.slice(0, -1).join(', ') + ' и ' + daysList[daysList.length - 1]
       : String(daysList[0] || 1);
-    var cityTitle = c.name + ' — маршрут на ' + daysText + ' ' + plural(daysList[daysList.length - 1] || 1, 'день', 'дня', 'дней') + ' из Москвы | Поехали';
-    var cityDesc = 'Маршрут по ' + c.name + ' из Москвы: сколько ехать, во сколько выходить, что успеваете за ' + daysText + ' ' + plural(daysList[daysList.length - 1] || 1, 'день', 'дня', 'дней') + ' и сколько это стоит.';
+    var from = c.from || FROM_MSK;
+    var fromWhere = from === FROM_SPB ? 'из Петербурга' : 'из Москвы';
+    var cityTitle = c.name + ' — маршрут на ' + daysText + ' ' + plural(daysList[daysList.length - 1] || 1, 'день', 'дня', 'дней') + ' ' + fromWhere + ' | Поехали';
+    var cityDesc = 'Маршрут по ' + (c.nameDat || c.name) + ' ' + fromWhere + ': сколько ехать, во сколько выходить, что успеваете за ' + daysText + ' ' + plural(daysList[daysList.length - 1] || 1, 'день', 'дня', 'дней') + ' и сколько это стоит.';
     document.title = cityTitle;
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', cityDesc);
@@ -565,7 +523,7 @@
     app.innerHTML =
       '<nav class="crumbs" aria-label="Хлебные крошки"><a href="' + homeUrl() + '">Главная</a>' + ICONS.arrow + '<span class="now">' + esc(c.name) + '</span></nav>' +
       '<header class="cp-hero">' +
-      '<div><span class="eyebrow">' + esc(c.region) + '<span class="dot"></span>' + esc(c.travelTime) + ' от Москвы</span>' +
+      '<div><span class="eyebrow">' + esc(c.region) + '<span class="dot"></span>' + esc(c.travelTime) + ' ' + fromWhere + '</span>' +
       '<h1>' + esc(c.name) + '</h1>' +
       '<p class="lead">' + esc(c.intro) + '</p></div>' +
       '<aside class="cp-facts">' +      '<div class="cp-fact"><span>Дорога</span><b>' + esc(c.travelTime) + '</b></div>' +
@@ -615,11 +573,13 @@
     }
 
     getJSON('data/routes/' + slug + '.json').then(function (r) {
-      document.title = r.title + ' из Москвы: расписание по часам и смета | Поехали';
-      var routeDesc = r.title + ' из Москвы по часам: транспорт с номерами, смета от ' + r.totalFrom + ' ₽, карта и совет, что вычеркнуть, если отстаёте.';
+      var rFrom = r.from || FROM_MSK;
+      var rWhere = rFrom === FROM_SPB ? 'из Петербурга' : 'из Москвы';
+      document.title = r.title + ': расписание по часам и смета | Поехали';
+      var routeDesc = r.title + ' по часам: транспорт с номерами, смета от ' + r.totalFrom + ' ₽, карта и совет, что вычеркнуть, если отстаёте.';
       var md = document.querySelector('meta[name="description"]');
       if (md) md.setAttribute('content', routeDesc);
-      setMeta({ title: r.title + ' из Москвы', description: routeDesc });
+      setMeta({ title: r.title, description: routeDesc });
       injectTripLD(r, city);
 
       citySidebar(data, city.slug);
@@ -632,7 +592,7 @@
         if (extra && !extra.querySelector('#tripBuildSlot')) {
           var host = extra.querySelector('.ask-block') || extra.firstChild;
           extra.insertBefore(tb, host);
-          tb.innerHTML = window.TripsBuild.html({ to: city.slug, from: 'msk' });
+          tb.innerHTML = window.TripsBuild.html({ to: city.slug, from: rFrom === FROM_SPB ? 'spb' : 'msk' });
           window.TripsBuild.bind(tb);
         }
       }
@@ -655,7 +615,7 @@
     var ld = {
       '@context': 'https://schema.org',
       '@type': 'TouristTrip',
-      name: r.title + ' из Москвы',
+      name: r.title,
       description: r.lead,
       touristType: 'самостоятельная поездка',
       itinerary: {
@@ -856,14 +816,19 @@
     setMeta({ title: city.name + ' — маршрут в разработке', description: draftDesc });
     citySidebar(data, city.slug);
 
+    // Из Петербурга — это другой город отправления, и врать про «из Москвы» нельзя.
+    var draftFrom = city.from || FROM_MSK;
+    var draftWhere = draftFrom === FROM_SPB ? 'из Петербурга' : 'из Москвы';
+    var draftWhereGen = draftFrom === FROM_SPB ? 'Петербурга' : 'Москвы';
+
     app.innerHTML =
       '<nav class="crumbs" aria-label="Хлебные крошки"><a href="' + homeUrl() + '">Главная</a>' +
       ICONS.arrow + '<a href="' + cityUrl(city.slug) + '">' + esc(city.name) + '</a>' +
       ICONS.arrow + '<span class="now">' + esc(variant.title) + '</span></nav>' +
 
-      '<header class="rt-hero"><span class="eyebrow">' + esc(city.region) + '<span class="dot"></span>' + esc(city.travelTime) + ' от Москвы</span>' +
+      '<header class="rt-hero"><span class="eyebrow">' + esc(city.region) + '<span class="dot"></span>' + esc(city.travelTime) + ' ' + draftWhere + '</span>' +
       '<h1>' + esc(variant.title) + '</h1>' +
-      '<p class="lead">Ключевые точки этого маршрута уже собраны, но почасовой таймлайн и смета ещё проверяются. Ниже — честный список того, что стоит успеть. Готовые маршруты с расписанием по часам есть у всех десяти городов — откройте страницу города.</p>' +
+      '<p class="lead">Ключевые точки этого маршрута уже собраны, но почасовой таймлайн и смета ещё проверяются. Ниже — честный список того, что стоит успеть. Готовые маршруты с расписанием по часам есть на странице города.</p>' +
       '<div class="draft-banner" style="margin-top:18px">' + ICONS.warn +
       '<div><b>Маршрут в разработке: время и цены уточняются</b>' +
       '<p>Мы не выдумываем номера поездов и цены. Как только проверим расписание и билеты по этому направлению — добавим таймлайн и смету.</p></div></div></header>' +
@@ -875,7 +840,7 @@
       }).join('') + '</div></section>' +
 
       '<section class="block"><h2>Как добраться</h2>' +
-      '<div class="transport-note">Из Москвы до ' + esc(city.nameAcc || city.name) + ' — ' + esc(city.travelTime) + ', билет от ' + rub(city.priceFrom) + '. ' +
+      '<div class="transport-note">Из ' + esc(draftWhereGen) + ' до ' + esc(city.nameAcc || city.name) + ' — ' + esc(city.travelTime) + ', билет от ' + rub(city.priceFrom) + '. ' +
       'Точный вокзал и номер рейса уточним перед публикацией: ' + esc(city.station) + ' — проверьте на tutu.ru.</div></section>' +
 
       '<section class="block"><h2>Ориентир по бюджету</h2>' +
@@ -908,12 +873,21 @@
   function citySidebar(data, active) {
     var side = document.getElementById('citySide');
     if (!side) return;
-    side.innerHTML = data.cities.map(function (c) {
+    // Два города отправления — два блока. Иначе в списке смешаются
+    // «Тверь из Москвы» и «Тверь из Петербурга» с одинаковым названием.
+    function link(c) {
       var current = c.slug === active;
       return '<a href="' + cityUrl(c.slug) + '"' + (current ? ' aria-current="page"' : '') + '>' +
         '<span>' + esc(c.name) + '</span>' +
         '<span class="n">' + (c.routes.some(function (r) { return r.status === 'ready'; }) ? '✓' : '—') + '</span></a>';
-    }).join('');
+    }
+    var msk = citiesFrom(data.cities, FROM_MSK);
+    var spb = citiesFrom(data.cities, FROM_SPB);
+    var html = '';
+    if (msk.length) html += '<p class="side-group">Из Москвы</p>' + msk.map(link).join('');
+    if (spb.length) html += '<p class="side-group">Из Петербурга</p>' + spb.map(link).join('');
+    side.innerHTML = html;
+
     var chips = document.getElementById('cityChips');
     if (chips) {
       chips.innerHTML = data.cities.map(function (c) {
@@ -926,12 +900,12 @@
   function paintNotFound(app, msg, detail) {
     if (!app) return;
     document.title = msg + ' — Поехали';
-    var nd = 'Страница не найдена. Все 10 направлений из Москвы — на главной.';
+    var nd = 'Страница не найдена. Все маршруты по часам — на главной.';
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', nd);
     setMeta({ path: '', title: msg + ' — Поехали', description: nd });
     app.innerHTML = '<div class="empty"><h1>' + esc(msg) + '</h1>' +
-      '<p>' + (detail ? esc(detail) : 'Проверьте адрес или вернитесь на главную — там все 10 направлений.') + '</p>' +
+      '<p>' + (detail ? esc(detail) : 'Проверьте адрес или вернитесь на главную — там все маршруты.') + '</p>' +
       '<div class="btn-row" style="justify-content:center"><a class="btn" href="' + homeUrl() + '">На главную</a></div></div>';
   }
 

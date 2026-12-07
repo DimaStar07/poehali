@@ -1,11 +1,12 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "base": "https://dimastar07.github.io/poehali",
   "cities": [
     {
       "slug": "tula",
       "name": "Тула",
       "region": "Тульская область",
+      "from": "Москва",
       "url": "https://dimastar07.github.io/poehali/gorod/tula/",
       "travelTime": "2 ч 11 мин",
       "priceFrom": 399,
@@ -24,6 +25,7 @@
       "slug": "kaluga",
       "name": "Калуга",
       "region": "Калужская область",
+      "from": "Москва",
       "url": "https://dimastar07.github.io/poehali/gorod/kaluga/",
       "travelTime": "1 ч 59 мин",
       "priceFrom": 558,
@@ -42,6 +44,7 @@
       "slug": "tver",
       "name": "Тверь",
       "region": "Тверская область",
+      "from": "Москва",
       "url": "https://dimastar07.github.io/poehali/gorod/tver/",
       "travelTime": "1 ч 5 мин",
       "priceFrom": 429,
@@ -60,6 +63,7 @@
       "slug": "ryazan",
       "name": "Рязань",
       "region": "Рязанская область",
+      "from": "Москва",
       "url": "https://dimastar07.github.io/poehali/gorod/ryazan/",
       "travelTime": "2 ч 5 мин",
       "priceFrom": 940,
@@ -78,6 +82,7 @@
       "slug": "vladimir",
       "name": "Владимир",
       "region": "Владимирская область",
+      "from": "Москва",
       "url": "https://dimastar07.github.io/poehali/gorod/vladimir/",
       "travelTime": "1 ч 41 мин",
       "priceFrom": 412,
@@ -96,6 +101,7 @@
       "slug": "yaroslavl",
       "name": "Ярославль",
       "region": "Ярославская область",
+      "from": "Москва",
       "url": "https://dimastar07.github.io/poehali/gorod/yaroslavl/",
       "travelTime": "2 ч 53 мин",
       "priceFrom": 649,
@@ -114,6 +120,7 @@
       "slug": "suzdal",
       "name": "Суздаль",
       "region": "Владимирская область",
+      "from": "Москва",
       "url": "https://dimastar07.github.io/poehali/gorod/suzdal/",
       "travelTime": "2 ч 31 мин",
       "priceFrom": 633,
@@ -132,6 +139,7 @@
       "slug": "kostroma",
       "name": "Кострома",
       "region": "Костромская область",
+      "from": "Москва",
       "url": "https://dimastar07.github.io/poehali/gorod/kostroma/",
       "travelTime": "4 ч 7 мин",
       "priceFrom": 797,
@@ -150,6 +158,7 @@
       "slug": "nizhny",
       "name": "Нижний Новгород",
       "region": "Нижегородская область",
+      "from": "Москва",
       "url": "https://dimastar07.github.io/poehali/gorod/nizhny/",
       "travelTime": "3 ч 50 мин",
       "priceFrom": 627,
@@ -168,6 +177,7 @@
       "slug": "kazan",
       "name": "Казань",
       "region": "Республика Татарстан",
+      "from": "Москва",
       "url": "https://dimastar07.github.io/poehali/gorod/kazan/",
       "travelTime": "12 ч 27 мин",
       "priceFrom": 3273,
@@ -179,6 +189,120 @@
           "days": 2,
           "status": "ready",
           "url": "https://dimastar07.github.io/poehali/marshrut/kazan-2d/"
+        }
+      ]
+    },
+    {
+      "slug": "vyborg",
+      "name": "Выборг",
+      "region": "Ленинградская область",
+      "from": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/gorod/vyborg/",
+      "travelTime": "1 ч 2 мин",
+      "priceFrom": 358,
+      "dayCost": 2230,
+      "routes": [
+        {
+          "slug": "spb-vyborg-1d",
+          "title": "Выборг за один день из Петербурга",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/spb-vyborg-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "pskov",
+      "name": "Псков",
+      "region": "Псковская область",
+      "from": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/gorod/pskov/",
+      "travelTime": "3 ч 30 мин",
+      "priceFrom": 1677,
+      "dayCost": 1430,
+      "routes": [
+        {
+          "slug": "spb-pskov-1d",
+          "title": "Псков за один день из Петербурга",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/spb-pskov-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "veliky",
+      "name": "Великий Новгород",
+      "region": "Новгородская область",
+      "from": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/gorod/veliky/",
+      "travelTime": "2 ч 51 мин",
+      "priceFrom": 717,
+      "dayCost": 1030,
+      "routes": [
+        {
+          "slug": "spb-veliky-1d",
+          "title": "Великий Новгород за один день из Петербурга",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/spb-veliky-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "petrozavodsk",
+      "name": "Петрозаводск",
+      "region": "Республика Карелия",
+      "from": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/gorod/petrozavodsk/",
+      "travelTime": "5 ч 11 мин",
+      "priceFrom": 1877,
+      "dayCost": 1380,
+      "routes": [
+        {
+          "slug": "spb-petrozavodsk-1d",
+          "title": "Петрозаводск за один день из Петербурга",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/spb-petrozavodsk-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "spb-tver",
+      "name": "Тверь",
+      "region": "Тверская область",
+      "from": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/gorod/spb-tver/",
+      "travelTime": "2 ч 51 мин",
+      "priceFrom": 563,
+      "dayCost": 1430,
+      "routes": [
+        {
+          "slug": "spb-tver-1d",
+          "title": "Тверь за один день из Петербурга",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/spb-tver-1d/"
+        }
+      ]
+    },
+    {
+      "slug": "spb-moscow",
+      "name": "Москва",
+      "region": "Москва",
+      "from": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/gorod/spb-moscow/",
+      "travelTime": "3 ч 52 мин",
+      "priceFrom": 614,
+      "dayCost": 1980,
+      "routes": [
+        {
+          "slug": "spb-moscow-1d",
+          "title": "Москва за один день из Петербурга",
+          "days": 1,
+          "status": "ready",
+          "url": "https://dimastar07.github.io/poehali/marshrut/spb-moscow-1d/"
         }
       ]
     }

@@ -148,7 +148,7 @@
     "tver": {
       "cityName": "Тверь",
       "center": "35.901,56.859",
-      "stationToCenter": null,
+      "stationToCenter": 25,
       "lunch": null,
       "spots": [
         {
@@ -156,7 +156,7 @@
           "note": "Путевой дворец Екатерины II, сейчас картинная галерея. Билет около 400 ₽.",
           "duration": 60,
           "price": 400,
-          "hours": null,
+          "hours": "вт–вс 11:00–18:00",
           "ticket": "около 400 ₽",
           "lat": 56.862219,
           "lon": 35.9003447
@@ -166,7 +166,7 @@
           "note": "Двухъярусная, с видом на Волгу и старый мост. Главное место прогулки.",
           "duration": 40,
           "price": 0,
-          "hours": "на открытой территории, доступно в любое время",
+          "hours": null,
           "ticket": null,
           "lat": 56.8587754,
           "lon": 35.9271568,
@@ -177,7 +177,7 @@
           "note": "Пешеходные дорожки, вид на город с воды. Бесплатно.",
           "duration": 40,
           "price": 0,
-          "hours": "на открытой территории, доступно в любое время",
+          "hours": null,
           "ticket": null,
           "lat": 56.8650214,
           "lon": 35.8996789,
@@ -186,22 +186,24 @@
         {
           "name": "Морозовский городок",
           "note": "Краснокирпичный фабричный квартал конца XIX века. Внешний осмотр.",
-          "duration": 60,
+          "duration": 40,
           "price": 0,
           "hours": null,
           "ticket": null,
           "lat": 56.8501712,
-          "lon": 35.8641045
+          "lon": 35.8641045,
+          "openAir": true
         },
         {
           "name": "Городской сад",
           "note": "Рядом с дворцом, колесо обозрения и вид на Волгу.",
-          "duration": 60,
+          "duration": 40,
           "price": 0,
           "hours": null,
           "ticket": null,
           "lat": 56.8623596,
-          "lon": 35.9033558
+          "lon": 35.9033558,
+          "openAir": true
         },
         {
           "name": "Музей тверского быта",
@@ -712,15 +714,15 @@
     "moscow": {
       "cityName": "Москва",
       "center": null,
-      "stationToCenter": null,
+      "stationToCenter": 25,
       "lunch": null,
       "spots": [
         {
           "name": "Красная площадь",
           "note": "Главная площадь страны: Кремль, собор Василия Блаженного, ГУМ.",
-          "duration": 40,
+          "duration": 45,
           "price": 0,
-          "hours": "на открытой территории, доступно в любое время",
+          "hours": null,
           "ticket": null,
           "lat": 55.7535908,
           "lon": 37.6215013,
@@ -729,19 +731,19 @@
         {
           "name": "Третьяковская галерея",
           "note": "Русское искусство от икон до XX века, Инженерный корпус.",
-          "duration": 90,
-          "price": 0,
-          "hours": null,
-          "ticket": null,
+          "duration": 100,
+          "price": 800,
+          "hours": "вт–вс 10:00–18:00",
+          "ticket": "около 800 ₽",
           "lat": 55.7413613,
           "lon": 37.6202196
         },
         {
           "name": "Парк Горького",
           "note": "Большой парк у Москвы-реки: прогулки, прокат, набережная.",
-          "duration": 40,
+          "duration": 75,
           "price": 0,
-          "hours": "на открытой территории, доступно в любое время",
+          "hours": null,
           "ticket": null,
           "lat": 55.7270939,
           "lon": 37.6002408,
@@ -750,12 +752,13 @@
         {
           "name": "ВДНХ",
           "note": "Выставка достижений: павильоны, фонтаны, космос.",
-          "duration": 60,
+          "duration": 90,
           "price": 0,
           "hours": null,
           "ticket": null,
           "lat": 55.8339464,
-          "lon": 37.6218032
+          "lon": 37.6218032,
+          "openAir": true
         },
         {
           "name": "Метро как достопримечательность",
@@ -764,16 +767,17 @@
           "price": 0,
           "hours": null,
           "ticket": null,
-          "lat": null,
-          "lon": null
+          "lat": 55.7702,
+          "lon": 37.5958,
+          "openAir": true
         }
       ]
     },
     "veliky": {
       "cityName": "Великий Новгород",
       "center": null,
-      "stationToCenter": null,
-      "lunch": null,
+      "stationToCenter": 25,
+      "lunch": 650,
       "spots": [
         {
           "name": "Новгородский кремль",
@@ -783,24 +787,26 @@
           "hours": null,
           "ticket": null,
           "lat": 58.5208617,
-          "lon": 31.2749848
+          "lon": 31.2749848,
+          "openAir": true
         },
         {
           "name": "Памятник «Тысячелетие России»",
           "note": "Бронзовый колокол с фигурами правителей и деятелей.",
-          "duration": 60,
+          "duration": 20,
           "price": 0,
           "hours": null,
           "ticket": null,
           "lat": 58.5211347,
-          "lon": 31.2752873
+          "lon": 31.2752873,
+          "openAir": true
         },
         {
           "name": "Софийский собор",
           "note": "Древнейший храм России, XI век, фрески.",
-          "duration": 60,
+          "duration": 45,
           "price": 0,
-          "hours": null,
+          "hours": "ежедневно 08:00–20:00",
           "ticket": null,
           "lat": 58.5221316,
           "lon": 31.2767399
@@ -808,47 +814,71 @@
         {
           "name": "Ярославово дворище",
           "note": "Торговая сторона, церкви XII–XVI веков.",
-          "duration": 60,
+          "duration": 50,
           "price": 0,
           "hours": null,
           "ticket": null,
           "lat": 58.518814,
-          "lon": 31.285021
+          "lon": 31.285021,
+          "openAir": true
         },
         {
           "name": "Витославлицы",
           "note": "Музей деревянного зодчества под открытым небом.",
           "duration": 60,
-          "price": 0,
+          "price": 400,
           "hours": null,
           "ticket": null,
           "lat": 58.4914,
           "lon": 31.2735
+        },
+        {
+          "name": "Кремлёвский парк",
+          "note": "Парк внутри детинца, у стен Софийского собора. Тихо, лавочки, вид на Волхов.",
+          "duration": 40,
+          "price": 0,
+          "hours": null,
+          "ticket": null,
+          "lat": 58.5218,
+          "lon": 31.2735,
+          "openAir": true
+        },
+        {
+          "name": "Набережная Волхова",
+          "note": "Пешеходная набережная у кремля: лодки, мост, вид на Торговую сторону.",
+          "duration": 40,
+          "price": 0,
+          "hours": null,
+          "ticket": null,
+          "lat": 58.5192,
+          "lon": 31.2789,
+          "openAir": true
         }
       ]
     },
     "pskov": {
       "cityName": "Псков",
       "center": null,
-      "stationToCenter": null,
+      "stationToCenter": 25,
       "lunch": null,
       "spots": [
         {
           "name": "Псковский кром",
           "note": "Кремль на скале у слияния Великой и Псковы.",
-          "duration": 60,
+          "duration": 90,
           "price": 0,
           "hours": null,
           "ticket": null,
           "lat": 57.8225164,
-          "lon": 28.3287008
+          "lon": 28.3287008,
+          "openAir": true
         },
         {
           "name": "Троицкий собор",
           "note": "Главный храм Пскова внутри крома.",
           "duration": 60,
           "price": 0,
-          "hours": null,
+          "hours": "ежедневно 08:00–19:00",
           "ticket": null,
           "lat": 57.82216,
           "lon": 28.32904,
@@ -857,29 +887,30 @@
         {
           "name": "Довмонтов город",
           "note": "Остатки укреплённого района рядом с кремлём.",
-          "duration": 60,
+          "duration": 45,
           "price": 0,
           "hours": null,
           "ticket": null,
           "lat": 57.8204071,
-          "lon": 28.3299093
+          "lon": 28.3299093,
+          "openAir": true
         },
         {
           "name": "Поганкины палаты",
           "note": "Музей-заповедник в купеческих палатах XVII века.",
           "duration": 90,
-          "price": 0,
-          "hours": null,
-          "ticket": null,
+          "price": 400,
+          "hours": "вт–вс 11:00–18:00",
+          "ticket": "около 400 ₽",
           "lat": 57.8115051,
           "lon": 28.3371881
         },
         {
           "name": "Набережная реки Великой",
           "note": "Вид на кром с другого берега.",
-          "duration": 40,
+          "duration": 60,
           "price": 0,
-          "hours": "на открытой территории, доступно в любое время",
+          "hours": null,
           "ticket": null,
           "lat": 57.8181648,
           "lon": 28.3307065,
@@ -890,16 +921,16 @@
     "vyborg": {
       "cityName": "Выборг",
       "center": null,
-      "stationToCenter": null,
+      "stationToCenter": 25,
       "lunch": null,
       "spots": [
         {
           "name": "Выборгский замок",
           "note": "Средневековая крепость на острове, башня Святого Олафа.",
-          "duration": 60,
-          "price": 0,
-          "hours": null,
-          "ticket": null,
+          "duration": 90,
+          "price": 500,
+          "hours": "вт–вс 10:00–18:00",
+          "ticket": "около 500 ₽",
           "lat": 60.71583,
           "lon": 28.72889,
           "wiki": "Выборгский замок"
@@ -912,14 +943,15 @@
           "hours": null,
           "ticket": null,
           "lat": 60.7123571,
-          "lon": 28.735198
+          "lon": 28.735198,
+          "openAir": true
         },
         {
           "name": "Набережная 30-го Гвардейского",
           "note": "Берег залива у замка, прогулки и кафе.",
           "duration": 40,
           "price": 0,
-          "hours": "на открытой территории, доступно в любое время",
+          "hours": null,
           "ticket": null,
           "lat": 60.7143157,
           "lon": 28.7394256,
@@ -938,10 +970,10 @@
         {
           "name": "Монрепо",
           "note": "Скальный парк с видом на залив, усадьба.",
-          "duration": 60,
-          "price": 0,
-          "hours": null,
-          "ticket": null,
+          "duration": 120,
+          "price": 300,
+          "hours": "ежедневно 09:00–20:00",
+          "ticket": "около 300 ₽",
           "lat": 60.731963,
           "lon": 28.7303557
         }
@@ -950,15 +982,15 @@
     "petrozavodsk": {
       "cityName": "Петрозаводск",
       "center": null,
-      "stationToCenter": null,
+      "stationToCenter": 20,
       "lunch": null,
       "spots": [
         {
           "name": "Онежская набережная",
           "note": "Скульптуры городов-побратимов и вид на Онего.",
-          "duration": 40,
+          "duration": 60,
           "price": 0,
-          "hours": "на открытой территории, доступно в любое время",
+          "hours": null,
           "ticket": null,
           "lat": 61.794101,
           "lon": 34.3787621,
@@ -967,20 +999,21 @@
         {
           "name": "Железнодорожный вокзал",
           "note": "Сталинский ампир, один из символов города.",
-          "duration": 60,
+          "duration": 20,
           "price": 0,
           "hours": null,
           "ticket": null,
           "lat": 61.7844928,
-          "lon": 34.3450582
+          "lon": 34.3450582,
+          "openAir": true
         },
         {
           "name": "Национальный музей",
           "note": "История и природа Карелии, от петроглифов до XX века.",
           "duration": 90,
-          "price": 0,
-          "hours": null,
-          "ticket": null,
+          "price": 350,
+          "hours": "вт–вс 10:00–18:00",
+          "ticket": "около 350 ₽",
           "lat": 61.787052,
           "lon": 34.3636998
         },
@@ -989,7 +1022,7 @@
           "note": "Летний сад и набережная, места для прогулки.",
           "duration": 40,
           "price": 0,
-          "hours": "на открытой территории, доступно в любое время",
+          "hours": null,
           "ticket": null,
           "lat": 61.7891428,
           "lon": 34.3909367,
