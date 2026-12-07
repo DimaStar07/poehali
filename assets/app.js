@@ -664,6 +664,16 @@
     return order.map(function (d) { return { day: d, steps: map[d] }; });
   }
 
+  // Интервал дня для заголовка. Если последний шаг раньше первого, значит
+  // день кончается за полночь: иначе стояло «04:35 — 00:17», и это читается
+  // как пустой промежуток, а не как «вернулись в начале первого».
+  function daySpan(g) {
+    var a = g.steps[0].time;
+    var b = g.steps[g.steps.length - 1].time;
+    var tm = function (s) { var p = String(s).split(':'); return (+p[0]) * 60 + (+p[1]); };
+    return a + ' — ' + b + (tm(b) < tm(a) ? ', следующий день' : '');
+  }
+
   // Печатная версия дня: настоящая таблица, чтобы PDF не рвался и читался.
   function printDayTable(g, label) {
     var rows = g.steps.map(function (s) {
@@ -676,7 +686,7 @@
         '</tr>';
     }).join('');
     return '<section class="print-day" aria-hidden="true">' +
-      '<h2 class="print-day-h">' + esc(label) + ' <span>' + g.steps[0].time + ' — ' + g.steps[g.steps.length - 1].time + '</span></h2>' +
+      '<h2 class="print-day-h">' + esc(label) + ' <span>' + daySpan(g) + '</span></h2>' +
       '<table class="print-table">' +
       '<colgroup><col class="c-time"><col><col class="c-num"><col class="c-num"></colgroup>' +
       '<thead><tr>' +
@@ -690,7 +700,7 @@
     var days = groups.map(function (g, idx) {
       return '<section class="day-block" id="day-' + g.day + '" aria-label="День ' + g.day + '">' +
         '<div class="day-head"><h2>' + esc(dayLabels[g.day] || ('День ' + g.day)) + '</h2>' +
-        '<span>' + g.steps[0].time + ' — ' + g.steps[g.steps.length - 1].time + '</span></div>' +
+        '<span>' + daySpan(g) + '</span></div>' +
         '<div class="timeline">' + g.steps.map(stepHTML).join('') + '</div></section>';
     }).join('');
     var daysPrint = groups.map(function (g) {
