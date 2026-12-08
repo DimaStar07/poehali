@@ -307,5 +307,156 @@
       ]
     }
   ],
-  "walks": []
+  "walks": [
+    {
+      "slug": "spb-dvortsovaya-strelka",
+      "title": "Дворцовая, Сенатская и Стрелка",
+      "city": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/progulka/spb-dvortsovaya-strelka/",
+      "durationMin": 148,
+      "distanceKm": 3.2,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "family",
+          "solo",
+          "company"
+        ],
+        "style": [
+          "culture",
+          "photo"
+        ],
+        "time": "half"
+      }
+    },
+    {
+      "slug": "spb-gavan-sevkabel",
+      "title": "Севкабель и Гавань",
+      "city": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/progulka/spb-gavan-sevkabel/",
+      "durationMin": 106,
+      "distanceKm": 2.1,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "adults",
+          "company"
+        ],
+        "style": [
+          "eco",
+          "photo",
+          "gastro"
+        ],
+        "time": "short"
+      }
+    },
+    {
+      "slug": "spb-kolomna",
+      "title": "Коломна: Поцелуев мост и каналы",
+      "city": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/progulka/spb-kolomna/",
+      "durationMin": 128,
+      "distanceKm": 2.9,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "adults",
+          "solo"
+        ],
+        "style": [
+          "culture",
+          "photo"
+        ],
+        "time": "half"
+      }
+    },
+    {
+      "slug": "spb-letny-marsovo",
+      "title": "Летний сад, Марсово поле и Михайловский замок",
+      "city": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/progulka/spb-letny-marsovo/",
+      "durationMin": 140,
+      "distanceKm": 2.7,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "family",
+          "kids",
+          "solo"
+        ],
+        "style": [
+          "culture",
+          "eco",
+          "photo"
+        ],
+        "time": "half"
+      }
+    },
+    {
+      "slug": "spb-neva-vecher",
+      "title": "Нева после заката: Литейный и Троицкий мосты",
+      "city": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/progulka/spb-neva-vecher/",
+      "durationMin": 116,
+      "distanceKm": 2.5,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "adults",
+          "company",
+          "solo"
+        ],
+        "style": [
+          "night",
+          "photo",
+          "culture"
+        ],
+        "time": "short"
+      }
+    },
+    {
+      "slug": "spb-petropavlovka-bereg",
+      "title": "Петропавловка и Кронверкская набережная",
+      "city": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/progulka/spb-petropavlovka-bereg/",
+      "durationMin": 133,
+      "distanceKm": 2.2,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "family",
+          "kids",
+          "company"
+        ],
+        "style": [
+          "culture",
+          "sport",
+          "photo"
+        ],
+        "time": "half"
+      }
+    },
+    {
+      "slug": "spb-velo-nevskaya",
+      "title": "На велосипеде по набережным",
+      "city": "Санкт-Петербург",
+      "url": "https://dimastar07.github.io/poehali/progulka/spb-velo-nevskaya/",
+      "durationMin": 96,
+      "distanceKm": 4.8,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "adults",
+          "company",
+          "solo"
+        ],
+        "style": [
+          "bike",
+          "sport",
+          "eco"
+        ],
+        "time": "short"
+      }
+    }
+  ]
 }

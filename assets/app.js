@@ -179,7 +179,9 @@
 
     bar.hidden = false;
     bar.innerHTML = '<div class="depbar-in">' +
-      '<span class="depbar-lbl">' + (walk ? 'Прогулки по ' + esc(fromGen(cur)) : 'Поездки из ' + esc(fromGen(cur))) + '</span>' +
+      '<span class="depbar-lbl">' + (walk
+        ? 'Прогулки по ' + (cur === FROM_SPB ? 'Петербургу' : 'Москве')
+        : 'Поездки из ' + esc(fromGen(cur))) + '</span>' +
       '<span class="depbar-seg" role="group" aria-label="Город отправления">' + btn(FROM_MSK) + btn(FROM_SPB) + '</span>' +
       '<a class="depbar-all" href="' + homeUrl() + '">' + (walk ? 'Все прогулки' : 'Все города') + '</a>' +
       '</div>';
@@ -1212,12 +1214,20 @@
     if (w.map && w.map.ll) {
       var mapUrl = 'https://yandex.ru/maps/?ll=' + encodeURIComponent(w.map.ll) + '&z=' + (w.map.z || 14);
       var pt = (w.map.points || []).map(function (p) { return 'pt=' + encodeURIComponent(p.ll) + ',pm2gnm'; }).join('&');
+      // Линия маршрута по реальным тротуарам: pl= рисует путь, а не
+      // «между точками по прямой». Если геометрии нет — карта с точками.
+      var pl = '';
+      if (w.map.path && w.map.path.length > 1) {
+        var flat = w.map.path.map(function (c) { return c[0] + ',' + c[1]; }).join(',');
+        pl = '&pl=' + encodeURIComponent('c:0E6E5C,w:4,' + flat);
+      }
       var mapImg = 'https://static-maps.yandex.ru/1.x/?ll=' + encodeURIComponent(w.map.ll) + '&z=' + (w.map.z || 14) +
-        '&size=650,340&l=map' + (pt ? '&' + pt : '');
+        '&size=650,340&l=map' + (pt ? '&' + pt : '') + pl;
       mapBlock = '<section class="block"><h2>На карте</h2>' +
         '<div class="map-box"><a href="' + esc(mapUrl) + '" target="_blank" rel="noopener" aria-label="Открыть прогулку на Яндекс Картах">' +
-        '<img src="' + esc(mapImg) + '" width="650" height="340" alt="Карта прогулки: ' + esc(w.title) + '"></a></div>' +
-        '<div class="map-cap"><span>Точки прогулки на карте. Клик открывает Яндекс Карты.</span><span>Схема, не навигация</span></div></section>';
+        '<img src="' + esc(mapImg) + '" width="650" height="340" alt="Карта прогулки: ' + esc(w.title) + '">' +
+        '</a></div>' +
+        '<div class="map-cap"><span>Зелёная линия — путь по тротуарам, точки — остановки. Клик открывает Яндекс Карты.</span><span>Схема, не навигация</span></div></section>';
     }
 
     document.title = w.title + ' — прогулка по ' + (from === FROM_SPB ? 'Петербургу' : 'Москве') + ' | Поехали';
