@@ -65,6 +65,7 @@
   // Строим от корня сайта, чтобы работать и в корне, и в подпапке /poehali/.
   function cityUrl(slug) { return siteRoot() + 'gorod/' + encodeURIComponent(slug) + '/'; }
   function routeUrl(slug) { return siteRoot() + 'marshrut/' + encodeURIComponent(slug) + '/'; }
+  function walkUrl(slug) { return siteRoot() + 'progulka/' + encodeURIComponent(slug) + '/'; }
   function homeUrl() { return siteRoot(); }
 
   function canonicalFor() {
@@ -78,12 +79,10 @@
 
   // Что открыто: старый адрес с ?slug= или новый /gorod/... и /marshrut/...
   function routeInfo() {
-    var m = location.pathname.match(/\/(gorod|marshrut)\/([^/]+)\/?$/);
+    var m = location.pathname.match(/\/(gorod|marshrut|progulka)\/([^/]+)\/?$/);
     if (m) {
-      return {
-        page: m[1] === 'gorod' ? 'city' : 'route',
-        slug: decodeURIComponent(m[2])
-      };
+      var page = m[1] === 'gorod' ? 'city' : m[1] === 'marshrut' ? 'route' : 'walk';
+      return { page: page, slug: decodeURIComponent(m[2]) };
     }
     return { page: null, slug: new URLSearchParams(location.search).get('slug') || '' };
   }
@@ -116,7 +115,7 @@
   // Страницы лежат во вложенных папках (/gorod/tula/), поэтому все пути
   // считаем от корня сайта, а не от текущей папки.
   function siteRoot() {
-    var m = location.pathname.match(/^(.*?)\/(gorod|marshrut)\/[^/]+\/?$/);
+    var m = location.pathname.match(/^(.*?)\/(gorod|marshrut|progulka)\/[^/]+\/?$/);
     if (m) return m[1] + '/';
     var m2 = location.pathname.match(/^(.*\/)[^/]*$/);
     return m2 ? m2[1] : '/';
@@ -165,10 +164,11 @@
   // Город берём из данных страницы (c.from / r.from), а не из localStorage:
   // иначе в предрендеренных петербургских страницах плашка врала бы
   // про Москву.
-  function paintDepartureBar(from) {
+  function paintDepartureBar(from, kind) {
     var bar = document.getElementById('depBar');
     if (!bar) return;
     var cur = from === FROM_SPB ? FROM_SPB : FROM_MSK;
+    var walk = kind === MODE_WALK;
 
     function btn(f) {
       var cur2 = f === cur;
@@ -179,18 +179,215 @@
 
     bar.hidden = false;
     bar.innerHTML = '<div class="depbar-in">' +
-      '<span class="depbar-lbl">Поездки из ' + esc(fromGen(cur)) + '</span>' +
+      '<span class="depbar-lbl">' + (walk ? 'Прогулки по ' + esc(fromGen(cur)) : 'Поездки из ' + esc(fromGen(cur))) + '</span>' +
       '<span class="depbar-seg" role="group" aria-label="Город отправления">' + btn(FROM_MSK) + btn(FROM_SPB) + '</span>' +
-      '<a class="depbar-all" href="' + homeUrl() + '">Все города</a>' +
+      '<a class="depbar-all" href="' + homeUrl() + '">' + (walk ? 'Все прогулки' : 'Все города') + '</a>' +
       '</div>';
 
     // Клик по другому городу: запоминаем выбор и уходим на главную, где
     // initDeparture соберёт список уже для него.
     bar.querySelectorAll('[data-dep-go]').forEach(function (a) {
       a.addEventListener('click', function () {
-        try { localStorage.setItem('trips:dep', a.dataset.depGo); } catch (e) { /* приватный режим */ }
+        try {
+          localStorage.setItem('trips:dep', a.dataset.depGo);
+          localStorage.setItem('trips:mode', kind || MODE_TRIP);
+        } catch (e) { /* приватный режим */ }
       });
     });
+  }
+
+  // ---------- Тип плана: поездка или прогулка ----------
+  // Шаг 2 главной. Раньше сайт умел только поездки, и «погулять по Москве»
+  // некуда было положить. Теперь после выбора города появляется развилка,
+  // а фильтры внутри зависят от неё: у поездок — длительность и бюджет,
+  // у прогулок — с кем, какой и сколько времени (data/taxonomy.json).
+  var MODE_TRIP = 'trip';
+  var MODE_WALK = 'walk';
+  var CURRENT_MODE = MODE_TRIP;
+  var TAX = null;
+  var WALKS = [];
+
+  function modeOf(dep) {
+    return (dep === 'spb' ? FROM_SPB : FROM_MSK);
+  }
+
+  // Шаг 2 открывается после того, как город действительно выбран: либо
+  // кликом, либо из сохранённого выбора. Обратной дороги (спрятать) нет —
+  // иначе снова ловушка «выбрал и застрял».
+  function revealMode() {
+    var modePick = document.getElementById('modePick');
+    if (modePick) modePick.hidden = false;
+  }
+
+  function paintModePick(mode) {
+    var pick = document.getElementById('modePick');
+    if (!pick) return;
+    pick.querySelectorAll('[data-mode]').forEach(function (b) {
+      var on = b.dataset.mode === mode;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.classList.toggle('on', on);
+    });
+  }
+
+  // В режиме прогулок шапка не должна рассказывать про поезда: «6 направлений
+  // из Петербурга» и риббон с билетами относятся к поездкам.
+  function paintWalkHero(dep) {
+    var city = dep === 'spb' ? 'Петербургу' : 'Москве';
+    var eyebrow = document.getElementById('heroEyebrow');
+    var title = document.getElementById('heroTitle');
+    var lead = document.getElementById('heroLead');
+    if (eyebrow) eyebrow.innerHTML = 'прогулки по ' + city + '<span class="dot"></span>2–6 часов';
+    if (title) title.innerHTML = 'Гуляем по <br>' + city;
+    if (lead) lead.innerHTML = 'Без вокзала и билетов: <b>вышли из дома</b>, прошли 3–8 км, вернулись к ужину. Точки по часам, километраж и что посмотреть по пути. Маршруты собираем — пока можно посмотреть готовые поездки.';
+    var ribbon = document.getElementById('ribbon');
+    if (ribbon) ribbon.hidden = true;
+    // Статистика «16 городов / билет от 399 ₽» — про поездки. В прогулках
+    // она бы читалась как обещание, которого там нет.
+    var stats = document.querySelector('.hero-stats');
+    if (stats) stats.hidden = true;
+  }
+
+  function applyMode(mode, dep) {
+    paintModePick(mode);
+    var citiesSec = document.getElementById('cities');
+    var walksSec = document.getElementById('walks');
+    if (!citiesSec || !walksSec) return;
+    if (mode === MODE_WALK) {
+      citiesSec.hidden = true;
+      walksSec.hidden = false;
+      paintWalkHero(dep);
+      renderWalks(dep);
+      // selectDeparture ставит заголовок поездок; в прогулках он должен
+      // называть прогулки, иначе вкладка врёт о том, что открыто.
+      document.title = 'Прогулки по ' + (dep === 'spb' ? 'Петербургу' : 'Москве') + ' — маршруты на 2–6 часов | Поехали';
+    } else {
+      walksSec.hidden = true;
+      citiesSec.hidden = false;
+      var ribbon = document.getElementById('ribbon');
+      if (ribbon) ribbon.hidden = false;
+      var stats = document.querySelector('.hero-stats');
+      if (stats) stats.hidden = false;
+      // Шапку возвращаем к поездкам: её переписал paintWalkHero.
+      selectDeparture(dep);
+    }
+  }
+
+  function walkTagsText(w) {
+    if (!TAX) return '';
+    var out = [];
+    ['audience', 'style', 'time'].forEach(function (axis) {
+      var vals = axis === 'time' ? [w.tags && w.tags.time] : ((w.tags && w.tags[axis]) || []);
+      vals.forEach(function (id) {
+        (TAX[axis].values || []).forEach(function (v) { if (v.id === id) out.push(v.label); });
+      });
+    });
+    return out.join(' · ');
+  }
+
+  function walkCard(w) {
+    var facts = '';
+    if (w.durationMin) facts += '<div class="cc-fact"><b>' + hm(w.durationMin) + '</b><span>идти</span></div>';
+    if (w.distanceKm) facts += '<div class="cc-fact"><b>' + String(w.distanceKm).replace('.', ',') + ' км</b><span>путь</span></div>';
+    facts += '<div class="cc-fact"><b>' + (w.price > 0 ? 'от ' + rub(w.price) : 'бесплатно') + '</b><span>вход</span></div>';
+    return '<a class="city-card" href="' + walkUrl(w.slug) + '">' +
+      '<div class="cc-top cc-photo" style="background:' + esc(w.gradient || 'linear-gradient(135deg,#0E6E5C,#2E9B7E)') + '">' +
+      (w.photo ? '<img class="cc-img" src="assets/img/' + esc(w.photo) + '" alt="' + esc(w.title) + '" loading="lazy" width="640" height="400">' : '') +
+      '<span class="cc-time">' + esc(w.city) + '</span>' +
+      '<span class="cc-badge">прогулка</span>' +
+      '</div>' +
+      '<div class="cc-body">' +
+      '<span class="cc-region">' + esc(walkTagsText(w)) + '</span>' +
+      '<h2 class="cc-name">' + esc(w.title) + ICONS.arrow + '</h2>' +
+      '<p class="cc-what">' + esc(w.lead || '') + '</p>' +
+      '<div class="cc-facts">' + facts + '</div>' +
+      '</div></a>';
+  }
+
+  // Прогулки: фильтры из таксономии, данные из data/walks.json.
+  // Пока список пуст — не рисуем пустую сетку с «0», а честно говорим,
+  // что маршруты собираются, и оставляем человеку поездки.
+  function renderWalks(dep) {
+    var grid = document.getElementById('walkGrid');
+    var found = document.getElementById('walkFound');
+    var filters = document.getElementById('walkFilters');
+    if (!grid) return;
+
+    var city = modeOf(dep);
+    var title = document.getElementById('walksTitle');
+    var lead = document.getElementById('walksLead');
+    if (title) title.textContent = 'Прогулки по ' + (city === FROM_SPB ? 'Петербургу' : 'Москве');
+    if (lead) lead.textContent = 'Маршруты без вокзала: вышли из дома, погуляли и вернулись. Фильтр по компании, теме и времени — под то, как вы гуляете.';
+
+    var list = WALKS.filter(function (w) { return w.city === city; });
+
+    var state = { audience: '', style: '', time: '' };
+
+    function has(list2, id) { return list2 && list2.indexOf(id) !== -1; }
+
+    function matches(w) {
+      var t = w.tags || {};
+      if (state.audience && !has(t.audience, state.audience)) return false;
+      if (state.style && !has(t.style, state.style)) return false;
+      if (state.time && t.time !== state.time) return false;
+      return true;
+    }
+
+    function paintFilters() {
+      // Пока прогулок нет, пустые фильтры только сбивают: человек нажимает
+      // «С детьми» и получает то же «собираем». Поэтому прячем всю панель.
+      if (filters) filters.hidden = !list.length;
+      if (!list.length) { if (filters) filters.innerHTML = ''; return; }
+      if (!TAX) { filters.innerHTML = ''; return; }
+      filters.innerHTML = ['audience', 'style', 'time'].map(function (axis) {
+        var val = state[axis];
+        var chips = [{ id: '', label: 'Все' }].concat(TAX[axis].values).map(function (v) {
+          return '<button class="chip" type="button" data-ax="' + axis + '" data-val="' + esc(v.id) + '" aria-pressed="' + (val === v.id) + '">' +
+            esc(v.label) + '</button>';
+        }).join('');
+        return '<div class="filter-row"><span class="filter-label">' + esc(TAX[axis].label) + '</span>' + chips + '</div>';
+      }).join('');
+      filters.querySelectorAll('button[data-ax]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state[b.dataset.ax] = b.dataset.val;
+          paintFilters();
+          paintGrid();
+        });
+      });
+    }
+
+    function paintGrid() {
+      var shown = list.filter(matches);
+      if (!list.length) {
+        grid.innerHTML = '<div class="walk-empty" style="grid-column:1/-1">' +
+          '<b>Прогулки по ' + esc(city === FROM_SPB ? 'Петербургу' : 'Москве') + ' ещё собираем</b>' +
+          '<p>Сейчас проверяем точки, километры и часы работы — чтобы не выдумывать «красивые места» и не отправлять вас к закрытой калитке. Пока можно выбрать готовую поездку в другой город: там всё уже по часам и со сметой.</p>' +
+          '<button class="btn ghost" type="button" id="backToTrips">Вернуться к поездкам</button></div>';
+        var back = document.getElementById('backToTrips');
+        if (back) back.addEventListener('click', function () { switchMode(MODE_TRIP); });
+      } else if (!shown.length) {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h2 style="font-size:24px;margin-bottom:8px">Под фильтр ничего не подошло</h2><p>Снимите один из фильтров — скорее всего, маршрут есть, но с другой компанией или на другое время.</p></div>';
+      } else {
+        grid.innerHTML = shown.map(walkCard).join('');
+      }
+      if (found) {
+        found.innerHTML = list.length
+          ? 'Найдено <b>' + shown.length + '</b> ' + plural(shown.length, 'прогулка', 'прогулки', 'прогулок') + ' по ' + esc(city === FROM_SPB ? 'Петербургу' : 'Москве')
+          : '';
+      }
+    }
+
+    paintFilters();
+    paintGrid();
+  }
+
+  // Переключение типа плана с запоминанием и без «пропажи» выбора.
+  function switchMode(mode) {
+    if (mode !== MODE_WALK) mode = MODE_TRIP;
+    CURRENT_MODE = mode;
+    try { localStorage.setItem('trips:mode', mode); } catch (e) { /* приватный режим */ }
+    var dep = 'msk';
+    try { dep = localStorage.getItem('trips:dep') === 'spb' ? 'spb' : 'msk'; } catch (e) { dep = 'msk'; }
+    applyMode(mode, dep);
   }
 
   // Карточка города в блоке «из Петербурга» — та же, что на главной,
@@ -250,14 +447,17 @@
       (dep === 'spb' ? ' из Петербурга' : ' из Москвы') + '</b></div>';
   }
 
-  function selectDeparture(dep) {
+  function selectDeparture(dep, opts) {
     // Кнопки выбора остаются на месте: выбранная подсвечивается, вторая
     // остаётся кликабельной. Раньше после выбора они прятались, и поменять
     // город можно было только по мелкой ссылке, которую никто не находил.
+    // opts.press === false — первый заход: контент рисуем, но ни одну кнопку
+    // не подсвечиваем, потому что человек ещё ничего не выбрал.
+    var press = !opts || opts.press !== false;
     var pick = document.getElementById('depPick');
     if (pick) {
       pick.querySelectorAll('[data-dep]').forEach(function (b) {
-        var on = b.dataset.dep === dep;
+        var on = press && b.dataset.dep === dep;
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         b.classList.toggle('on', on);
       });
@@ -330,17 +530,28 @@
     if (!pick) return;
     var saved = '';
     try { saved = localStorage.getItem('trips:dep') || ''; } catch (e) { saved = ''; }
+    var savedMode = '';
+    try { savedMode = localStorage.getItem('trips:mode') || ''; } catch (e) { savedMode = ''; }
 
     pick.querySelectorAll('[data-dep]').forEach(function (b) {
       b.addEventListener('click', function () {
         var dep = b.dataset.dep;
         try { localStorage.setItem('trips:dep', dep); } catch (e) { /* приватный режим */ }
+        revealMode();
         selectDeparture(dep);
+        // Прогулки зависят от города: переключили Петербург — там свои.
         // Прокрутку не делаем специально: переключатель должен остаться
         // на виду — иначе поменять город второй раз опять придётся искать.
-        // Что выбор сработал, видно по заголовку, риббону и числу направлений.
+        applyMode(CURRENT_MODE, dep);
       });
     });
+
+    var modePick = document.getElementById('modePick');
+    if (modePick) {
+      modePick.querySelectorAll('[data-mode]').forEach(function (b) {
+        b.addEventListener('click', function () { switchMode(b.dataset.mode); });
+      });
+    }
 
     // Свои снимки: клик по карточке из Петербурга сразу заполняет город в нейросети.
     document.addEventListener('click', function (e) {
@@ -350,10 +561,23 @@
       if (to) to.value = card.dataset.seedCity;
     });
 
-    // Начальное состояние: сохранённый город, иначе Москва. Без этого
-    // на свежей загрузке ни одна кнопка не была подсвечена, хотя список
-    // уже показывал московские города.
-    selectDeparture(saved === 'spb' ? 'spb' : 'msk');
+    // Начальное состояние. Первый заход: показываем московские города, но
+    // ни одну кнопку не подсвечиваем и шаг 2 не открываем — человек ещё
+    // ничего не выбрал. Возврат: восстанавливаем город, тип плана и шаг 2,
+    // чтобы не проходить развилку заново после каждой перезагрузки.
+    var hasChoice = saved === 'msk' || saved === 'spb';
+    CURRENT_MODE = savedMode === MODE_WALK ? MODE_WALK : MODE_TRIP;
+    if (hasChoice) {
+      revealMode();
+      selectDeparture(saved);
+      applyMode(CURRENT_MODE, saved);
+    } else {
+      selectDeparture('msk', { press: false });
+      var citiesSec = document.getElementById('cities');
+      if (citiesSec) citiesSec.hidden = false;
+      var walksSec = document.getElementById('walks');
+      if (walksSec) walksSec.hidden = true;
+    }
   }
 
   /* ---------- Главная ---------- */
@@ -955,6 +1179,95 @@
       '<div class="btn-row" style="justify-content:center"><a class="btn" href="' + homeUrl() + '">На главную</a></div></div>';
   }
 
+  /* ---------- Прогулка ---------- */
+  // Прогулка — тот же маршрут, только без транспорта между городами.
+  // Поэтому таймлайн, смета и карта собираются теми же функциями, что
+  // и у поездки: stepHTML, dayGroups, printDayTable.
+  function renderWalk(app, data, slug) {
+    var w = null;
+    for (var i = 0; i < WALKS.length; i++) if (WALKS[i].slug === slug) { w = WALKS[i]; break; }
+    if (!w) {
+      paintNotFound(app, 'Прогулка не найдена', 'Такой прогулки пока нет — они только собираются. Готовые поездки по часам ждут на главной.');
+      return;
+    }
+    var from = w.city === FROM_SPB ? FROM_SPB : FROM_MSK;
+    paintDepartureBar(from, MODE_WALK);
+    citySidebar(data, '');
+
+    var groups = dayGroups(w.steps || []);
+    var dayLabels = w.dayLabels || {};
+    var days = groups.map(function (g) {
+      return '<section class="day-block" aria-label="' + esc(dayLabels[g.day] || 'Прогулка') + '">' +
+        '<div class="day-head"><h2>' + esc(dayLabels[g.day] || 'Прогулка') + '</h2>' +
+        '<span>' + daySpan(g) + '</span></div>' +
+        '<div class="timeline">' + g.steps.map(stepHTML).join('') + '</div></section>';
+    }).join('');
+
+    var budget = (w.budget || []).map(function (b) {
+      return '<div class="budget-row"><span class="lbl">' + esc(b.label) + '</span>' +
+        '<span class="dots"></span><span class="val">' + rub(b.value) + '</span></div>';
+    }).join('');
+
+    var mapBlock = '';
+    if (w.map && w.map.ll) {
+      var mapUrl = 'https://yandex.ru/maps/?ll=' + encodeURIComponent(w.map.ll) + '&z=' + (w.map.z || 14);
+      var pt = (w.map.points || []).map(function (p) { return 'pt=' + encodeURIComponent(p.ll) + ',pm2gnm'; }).join('&');
+      var mapImg = 'https://static-maps.yandex.ru/1.x/?ll=' + encodeURIComponent(w.map.ll) + '&z=' + (w.map.z || 14) +
+        '&size=650,340&l=map' + (pt ? '&' + pt : '');
+      mapBlock = '<section class="block"><h2>На карте</h2>' +
+        '<div class="map-box"><a href="' + esc(mapUrl) + '" target="_blank" rel="noopener" aria-label="Открыть прогулку на Яндекс Картах">' +
+        '<img src="' + esc(mapImg) + '" width="650" height="340" alt="Карта прогулки: ' + esc(w.title) + '"></a></div>' +
+        '<div class="map-cap"><span>Точки прогулки на карте. Клик открывает Яндекс Карты.</span><span>Схема, не навигация</span></div></section>';
+    }
+
+    document.title = w.title + ' — прогулка по ' + (from === FROM_SPB ? 'Петербургу' : 'Москве') + ' | Поехали';
+    var desc = (w.lead || w.title) + ' — ' + hm(w.durationMin) + ', ' + String(w.distanceKm || '').replace('.', ',') + ' км. По часам, с картой и сметой.';
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', desc);
+    setMeta({ title: w.title, description: desc });
+
+    app.innerHTML =
+      '<nav class="crumbs" aria-label="Хлебные крошки"><a href="' + homeUrl() + '">Главная</a>' +
+      ICONS.arrow + '<span class="now">' + esc(w.title) + '</span></nav>' +
+
+      '<header class="rt-hero">' +
+      '<span class="eyebrow">' + esc(w.city) + '<span class="dot"></span>прогулка</span>' +
+      '<h1>' + esc(w.title) + '</h1>' +
+      '<p class="lead">' + esc(w.lead || '') + '</p>' +
+      (w.verified ? '<div class="verified">' + ICONS.check + '<span>Точки и цены проверены <b>' + fmtDate(w.verified) + '</b>. Перед выходом сверьтесь с часами работы.</span></div>' : '') +
+      '<div class="rt-summary">' +
+      '<div class="rs-item"><b>' + hm(w.durationMin) + '</b><span>идти</span></div>' +
+      (w.distanceKm ? '<div class="rs-item"><b>' + String(w.distanceKm).replace('.', ',') + ' км</b><span>путь</span></div>' : '') +
+      '<div class="rs-item"><b>' + (w.price > 0 ? rub(w.price) : 'бесплатно') + '</b><span>вход</span></div>' +
+      '</div>' +
+      '<div class="rt-actions">' +
+      '<button class="btn" type="button" id="pdfBtn">' + ICONS.print + 'Скачать PDF</button>' +
+      '<a class="btn ghost" href="' + homeUrl() + '">Все прогулки</a>' +
+      '<span class="hint">PDF открывается через «Печать» → «Сохранить как PDF»</span>' +
+      '</div></header>' +
+
+      '<div class="rt-grid" data-days="1">' +
+      '<div class="rt-main">' + (days || '<div class="empty"><p>Таймлайн этой прогулки ещё собирается.</p></div>') +
+      (mapBlock ? '<div class="rt-extra">' + mapBlock + '</div>' : '') +
+      (w.tip ? '<section class="block"><h2>Если не успеваете</h2><div class="callout"><b>План Б.</b> ' + esc(w.tip) + '</div></section>' : '') +
+      (w.packing && w.packing.length ? '<section class="block"><h2>Что взять</h2><ul class="pack">' +
+        w.packing.map(function (p) { return '<li>' + ICONS.check + '<span>' + esc(p) + '</span></li>'; }).join('') + '</ul></section>' : '') +
+      '</div>' +
+      '<aside class="rt-aside">' +
+      '<div class="panel"><div class="panel-h">Сколько стоит</div>' +
+      budget +
+      '<p class="total-note">Вход и билеты на человека. Еда и напитки — отдельно.</p></div>' +
+      '<div class="panel"><div class="panel-h">Коротко</div><div class="mini-facts">' +
+      '<div class="mini-fact"><span>Город</span><b>' + esc(w.city) + '</b></div>' +
+      '<div class="mini-fact"><span>Шагов</span><b>' + (w.steps || []).length + '</b></div>' +
+      '<div class="mini-fact"><span>Темп</span><b>' + esc(w.pace === 'active' ? 'активный' : w.pace === 'medium' ? 'средний' : 'спокойный') + '</b></div>' +
+      '</div></div></aside>' +
+      '</div>';
+
+    var pdf = document.getElementById('pdfBtn');
+    if (pdf) pdf.addEventListener('click', function () { window.print(); });
+  }
+
   /* ---------- Boot ---------- */
   function boot() {
     var page = document.body.getAttribute('data-page');
@@ -962,7 +1275,13 @@
     // Вложенные адреса (/gorod/tula/) отдают ту же страницу, но slug берём из пути.
     var info = routeInfo();
     if (info.page) page = info.page;
-    getJSON('data/cities.json').then(function (data) {
+    var taxReady = getJSON('data/taxonomy.json').then(function (t) { TAX = t; })
+      .catch(function () { TAX = null; });
+    var walksReady = getJSON('data/walks.json').then(function (w) { WALKS = (w && w.walks) || []; })
+      .catch(function () { WALKS = []; });
+    Promise.all([taxReady, walksReady]).then(function () {
+      return getJSON('data/cities.json');
+    }).then(function (data) {
       if (page === 'home') {
         renderHome(app, data);
         initDeparture();
@@ -979,6 +1298,7 @@
       }
       else if (page === 'city') renderCity(app, data, info.slug);
       else if (page === 'route') renderRoute(app, data, info.slug);
+      else if (page === 'walk') renderWalk(app, data, info.slug);
       else if (page === 'how') { citySidebar(data, ''); }
       else if (page) { citySidebar(data, ''); paintNotFound(app, 'Страница не найдена'); }
       var y = document.getElementById('year');
