@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="-brXhecJiefwZPYX6o-LufiHgXiArpc7gp_3zwTmykE">
-<title>Куда на выходные из Москвы и Петербурга — маршруты по часам | Поехали</title>
-<meta name="description" content="Маршруты по часам из Москвы и Петербурга: во сколько выйти, на каком поезде, что делать в 14:20 и сколько это стоит. Без регистрации.">
+<title>Куда на выходные из Москвы — маршруты по часам и сметой | Поехали</title>
+<meta name="description" content="10 городов из Москвы с маршрутами по часам: во сколько выйти, на каком поезде, что делать в 14:20 и сколько это стоит. Без регистрации.">
 <link rel="canonical" href="https://dimastar07.github.io/poehali/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Поехали">
@@ -60,20 +60,19 @@
       <h1 id="heroTitle">Куда на выходные<br>из Москвы</h1>
 
       <div class="dep-pick" id="depPick">
-        <p class="dep-q">Откуда едете?</p>
-        <div class="dep-opts">
-          <button class="dep-btn" type="button" data-dep="msk">
+        <p class="dep-q">Откуда едете? <span class="dep-hint">можно поменять в любой момент</span></p>
+        <div class="dep-opts" role="group" aria-label="Город отправления">
+          <button class="dep-btn on" type="button" data-dep="msk" aria-pressed="true">
             <span class="dep-city">Из Москвы</span>
             <span class="dep-sub">поезда с Курского, Киевского, Ленинградского</span>
           </button>
-          <button class="dep-btn" type="button" data-dep="spb">
+          <button class="dep-btn" type="button" data-dep="spb" aria-pressed="false">
             <span class="dep-city">Из Петербурга</span>
             <span class="dep-sub">Ласточки с Ладожского, Финляндского, Витебского</span>
           </button>
         </div>
         <p class="dep-note" id="depNote"></p>
       </div>
-      <button class="dep-switch" type="button" id="depSwitch" hidden="">← Сменить город отправления</button>
       <p class="hero-llm">Своего города нет в списке? <a href="#ownCity">Спросите нейросеть</a> — она предложит черновик маршрута.</p>
 
       <p class="lead" id="heroLead">Не «ТОП-10 достопримечательностей», а расписание: <b>во сколько выйти из дома</b>, на каком поезде, что делать в 14:20, сколько это стоит и когда обратный рейс. Коротко — на вопрос «я успею?» здесь есть ответ.</p>
@@ -122,7 +121,7 @@
       </div>
     </section>
 
-    <div id="tripBuildSlot"><section class="block no-print" id="tripBuild"><h2>Собрать поездку на дату</h2><p class="section-lead">Выберите день и время выезда — соберу план по часам по настоящему расписанию: какой поезд, во сколько приезд, что успеете и когда обратный. Время работы музеев проверяйте на их сайтах: по датам оно меняется.</p><form id="tbForm" class="tb-form" autocomplete="off"><label class="tb-field"><span>Откуда</span><select id="tbFrom"><option value="msk" selected="">Москва</option><option value="spb">Санкт-Петербург</option></select></label><label class="tb-field"><span>Куда</span><select id="tbTo" data-default=""><option value="tula">Тула</option><option value="kaluga">Калуга</option><option value="tver">Тверь</option><option value="ryazan">Рязань</option><option value="vladimir">Владимир</option><option value="yaroslavl">Ярославль</option><option value="suzdal">Суздаль</option><option value="kostroma">Кострома</option><option value="nizhny">Нижний Новгород</option><option value="kazan">Казань</option><option value="moscow">Москва</option><option value="veliky">Великий Новгород</option><option value="pskov">Псков</option><option value="vyborg">Выборг</option><option value="petrozavodsk">Петрозаводск</option></select></label><label class="tb-field"><span>Дата поездки</span><input id="tbDate" type="date" min="2026-12-07" value="2026-12-07" required=""></label><label class="tb-field"><span>Выезд</span><select id="tbTime"><option value="morning">Утром, с ночёвкой обратно в тот же день</option><option value="any">Любое время, подберите сами</option></select></label><button class="btn" type="submit">Собрать план</button></form><div id="tbOut" class="tb-out" hidden="" aria-live="polite"></div><p class="tb-hint" id="tbHint">План строится по рейсам tutu.ru на выбранную дату. Это помощник, а не билетная касса: перед поездкой сверьтесь с расписанием на вокзале.</p></section></div>
+    <div id="tripBuildSlot"><section class="block no-print" id="tripBuild"><h2>Собрать поездку на дату</h2><p class="section-lead">Выберите день и время выезда — соберу план по часам по настоящему расписанию: какой поезд, во сколько приезд, что успеете и когда обратный. Время работы музеев проверяйте на их сайтах: по датам оно меняется.</p><form id="tbForm" class="tb-form" autocomplete="off"><label class="tb-field"><span>Откуда</span><select id="tbFrom"><option value="msk" selected="">Москва</option><option value="spb">Санкт-Петербург</option></select></label><label class="tb-field"><span>Куда</span><select id="tbTo" data-default=""><option value="tula">Тула</option><option value="kaluga">Калуга</option><option value="tver">Тверь</option><option value="ryazan">Рязань</option><option value="vladimir">Владимир</option><option value="yaroslavl">Ярославль</option><option value="suzdal">Суздаль</option><option value="kostroma">Кострома</option><option value="nizhny">Нижний Новгород</option><option value="kazan">Казань</option><option value="moscow">Москва</option><option value="veliky">Великий Новгород</option><option value="pskov">Псков</option><option value="vyborg">Выборг</option><option value="petrozavodsk">Петрозаводск</option></select></label><label class="tb-field"><span>Дата поездки</span><input id="tbDate" type="date" min="2026-12-08" value="2026-12-08" required=""></label><label class="tb-field"><span>Выезд</span><select id="tbTime"><option value="morning">Утром, с ночёвкой обратно в тот же день</option><option value="any">Любое время, подберите сами</option></select></label><button class="btn" type="submit">Собрать план</button></form><div id="tbOut" class="tb-out" hidden="" aria-live="polite"></div><p class="tb-hint" id="tbHint">План строится по рейсам tutu.ru на выбранную дату. Это помощник, а не билетная касса: перед поездкой сверьтесь с расписанием на вокзале.</p></section></div>
 
     <section style="margin-top:44px">
       <div class="callout green">

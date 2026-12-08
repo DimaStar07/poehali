@@ -516,6 +516,28 @@ h2.section{font-size:clamp(24px,3.2vw,31px);margin:0 0 8px;letter-spacing:-.028e
 .ask-hint{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media print{.ask-form,.ask-out,.ask-hint,#askLlm{display:none!important}}
+/* ---------- Плашка «поездки из …» на страницах города и маршрута ---------- */
+.depbar{padding:10px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.depbar-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.depbar-lbl{font-size:13px;color:var(--muted);font-weight:600}
+.depbar-seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:#FBFAF7}
+.depbar-seg a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:7px;font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;transition:background .15s,color .15s}
+.depbar-seg a:hover{color:var(--ink);background:#F1EFE9}
+.depbar-seg a.on{background:var(--accent);color:#fff}
+.depbar-seg a.on:hover{background:var(--accent-dark);color:#fff}
+.depbar-all{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
+.depbar-all:hover{text-decoration:underline}
+
+@media (max-width:900px){.depbar{padding:9px 16px}}
+@media (max-width:640px){
+  .depbar-in{gap:10px}
+  /* Подпись дублирует подсвеченную кнопку, а на узком экране ломает строку:
+     сегмент и «Все города» встают в одну строку и так. */
+  .depbar-lbl{display:none}
+  .depbar-all{margin-left:auto}
+}
+@media print{.depbar{display:none!important}}
+
 /* ---------- Выбор города отправления ---------- */
 .dep-pick{margin:26px 0 4px;padding:22px 24px;border:1.5px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 1px 0 rgba(20,30,25,.03)}
 .dep-q{margin:0 0 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -523,11 +545,20 @@ h2.section{font-size:clamp(24px,3.2vw,31px);margin:0 0 8px;letter-spacing:-.028e
 .dep-btn{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px 18px;border:1.5px solid var(--line);border-radius:12px;background:#FBFAF7;cursor:pointer;font:inherit;transition:border-color .15s,background .15s,transform .12s}
 .dep-btn:hover{border-color:var(--accent);background:#F4FAF7;transform:translateY(-1px)}
 .dep-btn:focus-visible{outline:3px solid rgba(14,110,92,.25);outline-offset:2px}
+/* Выбранный город отправления. Вторую кнопку не прячем: клик по ней —
+   это и есть «сменить город», и он должен быть виден сразу. */
+.dep-btn{position:relative}
+.dep-btn.on{border-color:var(--accent);background:var(--accent-wash);box-shadow:inset 0 0 0 1px var(--accent)}
+.dep-btn.on .dep-city{color:var(--accent-dark)}
+.dep-btn.on::after{
+  content:"✓";position:absolute;top:10px;right:12px;
+  width:20px;height:20px;display:grid;place-items:center;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:12px;font-weight:700;line-height:1
+}
 .dep-city{font-size:18px;font-weight:650;color:var(--ink);letter-spacing:-.01em}
 .dep-sub{font-size:12.5px;line-height:1.4;color:var(--muted)}
 .dep-note{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
-.dep-switch{margin:18px 0 0;padding:6px 0;border:0;background:none;color:var(--accent);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
-.dep-switch:hover{text-decoration:underline}
+.dep-hint{margin-left:8px;font-size:11px;letter-spacing:.03em;text-transform:none;font-weight:500;color:#9AA4AE}
 .cc-top-tall{height:132px!important;align-items:flex-start;padding:13px 14px}
 .cc-tag{position:absolute;left:14px;bottom:13px;font-size:12px;font-weight:600;color:rgba(20,26,31,.62);letter-spacing:.01em}
 .cc-top-tall .cc-time{position:absolute;right:14px;bottom:13px;left:auto}
@@ -583,7 +614,7 @@ h2.section{font-size:clamp(24px,3.2vw,31px);margin:0 0 8px;letter-spacing:-.028e
 .oc-src{margin:12px 0 0;font-size:12px;color:var(--muted)}
 .oc-hint{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .oc-empty{margin:0;font-size:14px;color:var(--muted)}
-@media print{#ownCity,.dep-pick,.dep-switch{display:none!important}}
+@media print{#ownCity,.dep-pick{display:none!important}}
 @media (max-width:640px){#ownCity{padding:20px 16px}.oc-form{flex-direction:column;align-items:stretch}.oc-form .btn{width:100%}}
 .hero-llm{margin:14px 0 0;font-size:14px;color:var(--muted)}
 .hero-llm a{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(14,110,92,.3)}

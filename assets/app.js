@@ -152,6 +152,47 @@
     return from === FROM_SPB ? 'из Петербурга' : 'из Москвы';
   }
 
+  // Родительный падеж для плашки: «Поездки из Москвы».
+  function fromGen(from) {
+    return from === FROM_SPB ? 'Петербурга' : 'Москвы';
+  }
+
+  // Плашка «вы смотрите поездки из …» на страницах города и маршрута.
+  // Раньше город отправления выбирался один раз на главной, и вернуться
+  // к выбору с этих страниц было нельзя: только через «Главная» и догадку,
+  // что там где-то есть мелкая ссылка. Теперь плашка стоит под шапкой,
+  // показывает текущий город и меняет его одним кликом.
+  // Город берём из данных страницы (c.from / r.from), а не из localStorage:
+  // иначе в предрендеренных петербургских страницах плашка врала бы
+  // про Москву.
+  function paintDepartureBar(from) {
+    var bar = document.getElementById('depBar');
+    if (!bar) return;
+    var cur = from === FROM_SPB ? FROM_SPB : FROM_MSK;
+
+    function btn(f) {
+      var cur2 = f === cur;
+      return '<a href="' + homeUrl() + '" data-dep-go="' + (f === FROM_SPB ? 'spb' : 'msk') + '"' +
+        (cur2 ? ' class="on" aria-current="true"' : '') + '>' +
+        'Из ' + esc(fromGen(f)) + '</a>';
+    }
+
+    bar.hidden = false;
+    bar.innerHTML = '<div class="depbar-in">' +
+      '<span class="depbar-lbl">Поездки из ' + esc(fromGen(cur)) + '</span>' +
+      '<span class="depbar-seg" role="group" aria-label="Город отправления">' + btn(FROM_MSK) + btn(FROM_SPB) + '</span>' +
+      '<a class="depbar-all" href="' + homeUrl() + '">Все города</a>' +
+      '</div>';
+
+    // Клик по другому городу: запоминаем выбор и уходим на главную, где
+    // initDeparture соберёт список уже для него.
+    bar.querySelectorAll('[data-dep-go]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { localStorage.setItem('trips:dep', a.dataset.depGo); } catch (e) { /* приватный режим */ }
+      });
+    });
+  }
+
   // Карточка города в блоке «из Петербурга» — та же, что на главной,
   // только без фильтров: у Петербурга их пока нет.
   function spbCard(c) {
@@ -173,21 +214,6 @@
       '<div class="cc-fact"><b>' + esc(c.travelTime) + '</b><span>в пути</span></div>' +
       '</div>' +
       '</div></a>';
-  }
-
-  function resetDeparture() {
-    // Возврат к выбору города отправления. Раньше здесь только прятался блок
-    // Петербурга — и главная оставалась с пустой сеткой, потому что сетку
-    // рисовал selectDeparture, а не этот сброс. Сначала показываем московские
-    // города, потом возвращаем кнопки выбора.
-    selectDeparture('msk');
-    // Выбор запоминается в localStorage: без этой строки после F5 главная
-    // снова открывалась на Петербурге, хотя человек только что выбрал Москву.
-    try { localStorage.setItem('trips:dep', 'msk'); } catch (e) { /* приватный режим */ }
-    var pick = document.getElementById('depPick');
-    if (pick) pick.hidden = false;
-    var sw = document.getElementById('depSwitch');
-    if (sw) sw.hidden = true;
   }
 
   // Риббон главной. Считаем из данных, а не хардкодим: у Москвы и Петербурга
@@ -225,11 +251,17 @@
   }
 
   function selectDeparture(dep) {
+    // Кнопки выбора остаются на месте: выбранная подсвечивается, вторая
+    // остаётся кликабельной. Раньше после выбора они прятались, и поменять
+    // город можно было только по мелкой ссылке, которую никто не находил.
     var pick = document.getElementById('depPick');
-    if (pick) pick.hidden = true;   // кнопки исчезают
-    var sw = document.getElementById('depSwitch');
-    if (sw) sw.hidden = false;
-
+    if (pick) {
+      pick.querySelectorAll('[data-dep]').forEach(function (b) {
+        var on = b.dataset.dep === dep;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('on', on);
+      });
+    }
     // Риббон и заголовок не должны врать: у Петербурга другое направление и цены.
     paintRibbon(dep, window.__cities || []);
 
@@ -304,13 +336,11 @@
         var dep = b.dataset.dep;
         try { localStorage.setItem('trips:dep', dep); } catch (e) { /* приватный режим */ }
         selectDeparture(dep);
+        // Прокрутку не делаем специально: переключатель должен остаться
+        // на виду — иначе поменять город второй раз опять придётся искать.
+        // Что выбор сработал, видно по заголовку, риббону и числу направлений.
       });
     });
-
-    var switchBtn = document.getElementById('depSwitch');
-    if (switchBtn) {
-      switchBtn.addEventListener('click', function () { resetDeparture(); });
-    }
 
     // Свои снимки: клик по карточке из Петербурга сразу заполняет город в нейросети.
     document.addEventListener('click', function (e) {
@@ -320,7 +350,10 @@
       if (to) to.value = card.dataset.seedCity;
     });
 
-    if (saved === 'spb' || saved === 'msk') selectDeparture(saved);
+    // Начальное состояние: сохранённый город, иначе Москва. Без этого
+    // на свежей загрузке ни одна кнопка не была подсвечена, хотя список
+    // уже показывал московские города.
+    selectDeparture(saved === 'spb' ? 'spb' : 'msk');
   }
 
   /* ---------- Главная ---------- */
@@ -501,6 +534,7 @@
       : String(daysList[0] || 1);
     var from = c.from || FROM_MSK;
     var fromWhere = from === FROM_SPB ? 'из Петербурга' : 'из Москвы';
+    paintDepartureBar(from);
     var cityTitle = c.name + ' — маршрут на ' + daysText + ' ' + plural(daysList[daysList.length - 1] || 1, 'день', 'дня', 'дней') + ' ' + fromWhere + ' | Поехали';
     var cityDesc = 'Маршрут по ' + (c.nameDat || c.name) + ' ' + fromWhere + ': сколько ехать, во сколько выходить, что успеваете за ' + daysText + ' ' + plural(daysList[daysList.length - 1] || 1, 'день', 'дня', 'дней') + ' и сколько это стоит.';
     document.title = cityTitle;
@@ -575,6 +609,7 @@
     getJSON('data/routes/' + slug + '.json').then(function (r) {
       var rFrom = r.from || FROM_MSK;
       var rWhere = rFrom === FROM_SPB ? 'из Петербурга' : 'из Москвы';
+      paintDepartureBar(rFrom);
       document.title = r.title + ': расписание по часам и смета | Поехали';
       var routeDesc = r.title + ' по часам: транспорт с номерами, смета от ' + r.totalFrom + ' ₽, карта и совет, что вычеркнуть, если отстаёте.';
       var md = document.querySelector('meta[name="description"]');
@@ -830,6 +865,7 @@
     var draftFrom = city.from || FROM_MSK;
     var draftWhere = draftFrom === FROM_SPB ? 'из Петербурга' : 'из Москвы';
     var draftWhereGen = draftFrom === FROM_SPB ? 'Петербурга' : 'Москвы';
+    paintDepartureBar(draftFrom);
 
     app.innerHTML =
       '<nav class="crumbs" aria-label="Хлебные крошки"><a href="' + homeUrl() + '">Главная</a>' +
