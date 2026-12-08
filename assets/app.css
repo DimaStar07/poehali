@@ -225,6 +225,9 @@ h2.section{font-size:clamp(24px,3.2vw,31px);margin:0 0 8px;letter-spacing:-.028e
 .verified{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 12px;border-radius:9px;background:var(--accent-wash);color:var(--accent-dark);font-size:13px;font-weight:500;line-height:1.4}
 .verified svg{width:15px;height:15px;stroke:currentColor;flex:none}
 .verified b{font-weight:650}
+.howto{max-width:720px;margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--bg-soft,#f6f5f2);border:1px solid var(--line,#e2ddd4)}
+.howto b{display:block;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted,#6b6b6b);margin-bottom:6px;font-weight:650}
+.howto p{margin:0;font-size:15px;line-height:1.55;color:var(--ink,#1e1e1e)}
 .rt-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:24px}
 .rs-item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
 .rs-item b{display:block;font-size:16px;font-variant-numeric:tabular-nums;color:var(--accent-2);font-weight:650;letter-spacing:-.01em}

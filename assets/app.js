@@ -1245,6 +1245,7 @@
       '<h1>' + esc(w.title) + '</h1>' +
       '<p class="lead">' + esc(w.lead || '') + '</p>' +
       (w.verified ? '<div class="verified">' + ICONS.check + '<span>Точки и цены проверены <b>' + fmtDate(w.verified) + '</b>. Перед выходом сверьтесь с часами работы.</span></div>' : '') +
+      (w.howToGet ? '<div class="howto"><b>Как добраться до старта</b><p>' + esc(w.howToGet) + '</p></div>' : '') +
       '<div class="rt-summary">' +
       '<div class="rs-item"><b>' + hm(w.durationMin) + '</b><span>идти</span></div>' +
       (w.distanceKm ? '<div class="rs-item"><b>' + String(w.distanceKm).replace('.', ',') + ' км</b><span>путь</span></div>' : '') +
