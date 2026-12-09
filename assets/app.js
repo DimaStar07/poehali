@@ -906,12 +906,40 @@
   function stepHTML(s) {
     var price = s.price > 0 ? '<span class="price">' + rub(s.price) + '</span>' : '<span class="price">бесплатно</span>';
     var dur = s.duration > 0 ? '<span>' + ICONS.clockSmall + hm(s.duration) + '</span>' : '';
+    // «По пути» — то, что человек видит по дороге. Не отдельная остановка,
+    // а маленькие зацепки на линии: ДК, мост, сад, мимо которых просто идёшь.
+    var sights = '';
+    if (s.sights && s.sights.length) {
+      sights = '<div class="st-sights">' + s.sights.map(function (x) {
+        return '<div class="sight">' +
+          '<span class="sight-stem" aria-hidden="true"></span>' +
+          '<div class="sight-body">' +
+          '<span class="sight-tag">по пути</span>' +
+          '<b class="sight-name">' + esc(x.name) + '</b>' +
+          (x.note ? '<p class="sight-note">' + esc(x.note) + '</p>' : '') +
+          '<p class="sight-fact">' + esc(x.fact) +
+          ' <a class="sight-src" href="' + esc(x.url) + '" target="_blank" rel="noopener">Википедия</a></p>' +
+          '</div></div>';
+      }).join('') + '</div>';
+    }
+    // «Что это за место»: короткая справка из Википедии со ссылкой.
+    // Без неё таймлайн — список названий, и человек не понимает, куда пришёл.
+    var fact = '';
+    if (s.fact && s.fact.text) {
+      fact = '<div class="st-fact">' +
+        '<span class="st-fact-tag">что это за место</span>' +
+        '<p class="st-fact-text">' + esc(s.fact.text) + '</p>' +
+        '<a class="st-fact-src" href="' + esc(s.fact.url) + '" target="_blank" rel="noopener">Википедия</a>' +
+        '</div>';
+    }
     return '<div class="step" data-type="' + esc(s.type) + '">' +
       '<div class="st-time">' + esc(s.time) + '</div>' +
       '<div class="st-rail"><span class="st-dot"></span></div>' +
       '<div class="st-card"><div class="st-top"><span class="st-type">' + esc(TYPE_LABEL[s.type] || s.type) + '</span>' +
       '<h3 class="st-title">' + esc(s.title) + '</h3></div>' +
       '<p class="st-note">' + esc(s.note) + '</p>' +
+      fact +
+      sights +
       '<div class="st-meta">' + dur + '<span>' + ICONS.wallet + price + '</span></div>' +
       '</div></div>';
   }

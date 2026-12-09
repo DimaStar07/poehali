@@ -310,11 +310,11 @@
   "walks": [
     {
       "slug": "spb-dvortsovaya-strelka",
-      "title": "Дворцовая, Сенатская и Стрелка",
+      "title": "Дворцовая, Сенатская и Стрелка: центр насквозь",
       "city": "Санкт-Петербург",
       "url": "https://dimastar07.github.io/poehali/progulka/spb-dvortsovaya-strelka/",
-      "durationMin": 148,
-      "distanceKm": 3.2,
+      "durationMin": 329,
+      "distanceKm": 7.8,
       "price": 0,
       "tags": {
         "audience": [
@@ -326,16 +326,16 @@
           "culture",
           "photo"
         ],
-        "time": "half"
+        "time": "full"
       }
     },
     {
       "slug": "spb-gavan-sevkabel",
-      "title": "Севкабель и Гавань",
+      "title": "Севкабель, Гавань и морская набережная",
       "city": "Санкт-Петербург",
       "url": "https://dimastar07.github.io/poehali/progulka/spb-gavan-sevkabel/",
-      "durationMin": 107,
-      "distanceKm": 2.2,
+      "durationMin": 268,
+      "distanceKm": 8.7,
       "price": 0,
       "tags": {
         "audience": [
@@ -347,27 +347,29 @@
           "photo",
           "gastro"
         ],
-        "time": "short"
+        "time": "full"
       }
     },
     {
       "slug": "spb-kolomna",
-      "title": "Коломна: Поцелуев мост и каналы",
+      "title": "Коломна: Новая Голландия, Поцелуев мост и Никольский сад",
       "city": "Санкт-Петербург",
       "url": "https://dimastar07.github.io/poehali/progulka/spb-kolomna/",
-      "durationMin": 128,
-      "distanceKm": 2.9,
+      "durationMin": 287,
+      "distanceKm": 7.5,
       "price": 0,
       "tags": {
         "audience": [
           "adults",
-          "solo"
+          "solo",
+          "company"
         ],
         "style": [
           "culture",
-          "photo"
+          "photo",
+          "eco"
         ],
-        "time": "half"
+        "time": "full"
       }
     },
     {
@@ -375,8 +377,8 @@
       "title": "Летний сад, Марсово поле и Михайловский замок",
       "city": "Санкт-Петербург",
       "url": "https://dimastar07.github.io/poehali/progulka/spb-letny-marsovo/",
-      "durationMin": 139,
-      "distanceKm": 2.6,
+      "durationMin": 244,
+      "distanceKm": 3.8,
       "price": 0,
       "tags": {
         "audience": [
@@ -389,16 +391,16 @@
           "eco",
           "photo"
         ],
-        "time": "half"
+        "time": "full"
       }
     },
     {
       "slug": "spb-neva-vecher",
-      "title": "Нева после заката: Литейный и Троицкий мосты",
+      "title": "Нева после заката: Литейный, Кутузов и Троицкий",
       "city": "Санкт-Петербург",
       "url": "https://dimastar07.github.io/poehali/progulka/spb-neva-vecher/",
-      "durationMin": 116,
-      "distanceKm": 2.5,
+      "durationMin": 158,
+      "distanceKm": 3.2,
       "price": 0,
       "tags": {
         "audience": [
@@ -411,16 +413,16 @@
           "photo",
           "culture"
         ],
-        "time": "short"
+        "time": "half"
       }
     },
     {
       "slug": "spb-petropavlovka-bereg",
-      "title": "Петропавловка и Кронверкская набережная",
+      "title": "Петропавловка, Кронверкская набережная и Артиллерийский остров",
       "city": "Санкт-Петербург",
       "url": "https://dimastar07.github.io/poehali/progulka/spb-petropavlovka-bereg/",
-      "durationMin": 133,
-      "distanceKm": 2.2,
+      "durationMin": 226,
+      "distanceKm": 4.8,
       "price": 0,
       "tags": {
         "audience": [
@@ -437,12 +439,12 @@
       }
     },
     {
-      "slug": "spb-velo-nevskaya",
-      "title": "На велосипеде по набережным",
+      "slug": "spb-velo-fontanka",
+      "title": "На велосипеде по Фонтанке до Сенной",
       "city": "Санкт-Петербург",
-      "url": "https://dimastar07.github.io/poehali/progulka/spb-velo-nevskaya/",
-      "durationMin": 96,
-      "distanceKm": 4.8,
+      "url": "https://dimastar07.github.io/poehali/progulka/spb-velo-fontanka/",
+      "durationMin": 291,
+      "distanceKm": 18.8,
       "price": 0,
       "tags": {
         "audience": [
@@ -453,9 +455,9 @@
         "style": [
           "bike",
           "sport",
-          "eco"
+          "culture"
         ],
-        "time": "short"
+        "time": "full"
       }
     }
   ]

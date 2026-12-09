@@ -281,6 +281,26 @@ h2.section{font-size:clamp(24px,3.2vw,31px);margin:0 0 8px;letter-spacing:-.028e
 .st-meta svg{width:13px;height:13px;stroke:#A8A196}
 .st-meta .price{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 
+/* «По пути»: зацепки рядом с тропой. Палочка слева — как ветка от линии,
+   на которой висит то, мимо чего просто идёшь. */
+.st-fact{margin-top:10px;padding:9px 11px;background:#F7F5EF;border-left:2px solid #C9BFA9;border-radius:0 8px 8px 0}
+.st-fact-tag{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#8C7A5E;margin-bottom:3px}
+.st-fact-text{font-size:13px;color:#4E4C46;line-height:1.55}
+.st-fact-src{display:inline-block;font-size:11.5px;color:var(--accent-dark,#0E6E5C);text-decoration:underline;text-underline-offset:2px;margin-top:5px}
+.st-fact-src:hover{color:var(--accent,#0E6E5C)}
+.st-sights{margin-top:11px;padding-top:2px;display:flex;flex-direction:column;gap:9px}
+.sight{display:flex;gap:0;align-items:stretch}
+.sight-stem{flex:none;width:14px;position:relative}
+.sight-stem::before{content:"";position:absolute;left:0;top:11px;width:12px;height:1px;background:#CFC8BA}
+.sight-stem::after{content:"";position:absolute;left:11px;top:8px;width:5px;height:5px;border-radius:50%;background:#fff;border:1.5px solid #C3BAA9}
+.sight-body{flex:1;min-width:0;padding:8px 11px 9px;background:#FBFAF7;border:1px solid var(--line-soft,#EDE8DE);border-radius:9px}
+.sight-tag{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#8C7A5E;margin-bottom:2px}
+.sight-name{display:block;font-size:14.5px;font-weight:650;line-height:1.3;color:var(--ink)}
+.sight-note{font-size:13px;color:var(--muted);line-height:1.5;margin-top:3px}
+.sight-fact{font-size:13px;color:#5C5A54;line-height:1.55;margin-top:4px}
+.sight-src{color:var(--accent-dark,#0E6E5C);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.sight-src:hover{color:var(--accent,#0E6E5C)}
+
 /* ---------- Content blocks ---------- */
 .block{margin-top:38px;break-inside:avoid}
 .block h2{font-size:23px;margin-bottom:12px;letter-spacing:-.025em}
