@@ -309,6 +309,225 @@
   ],
   "walks": [
     {
+      "slug": "msk-arbat-patriki",
+      "title": "Арбат, Патриаршие и переулки Пресни",
+      "city": "Москва",
+      "url": "https://dimastar07.github.io/poehali/progulka/msk-arbat-patriki/",
+      "durationMin": 183,
+      "distanceKm": 4.6,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "adults",
+          "solo",
+          "company"
+        ],
+        "style": [
+          "culture",
+          "photo",
+          "gastro"
+        ],
+        "time": "half"
+      }
+    },
+    {
+      "slug": "msk-bulvary",
+      "title": "Бульварное кольцо: от Гоголевского до Хитровки",
+      "city": "Москва",
+      "url": "https://dimastar07.github.io/poehali/progulka/msk-bulvary/",
+      "durationMin": 309,
+      "distanceKm": 8.5,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "family",
+          "solo",
+          "company"
+        ],
+        "style": [
+          "culture",
+          "eco",
+          "photo"
+        ],
+        "time": "full"
+      }
+    },
+    {
+      "slug": "msk-khram-muzeon",
+      "title": "Храм Христа Спасителя, Патриарший мост и Музеон",
+      "city": "Москва",
+      "url": "https://dimastar07.github.io/poehali/progulka/msk-khram-muzeon/",
+      "durationMin": 267,
+      "distanceKm": 6.7,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "family",
+          "kids",
+          "company"
+        ],
+        "style": [
+          "culture",
+          "photo",
+          "eco"
+        ],
+        "time": "full"
+      }
+    },
+    {
+      "slug": "msk-kolomna",
+      "title": "Коломенское: Вознесение, дворец и Дьяково городище",
+      "city": "Москва",
+      "url": "https://dimastar07.github.io/poehali/progulka/msk-kolomna/",
+      "durationMin": 220,
+      "distanceKm": 6.4,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "family",
+          "kids",
+          "company"
+        ],
+        "style": [
+          "eco",
+          "culture",
+          "photo"
+        ],
+        "time": "half"
+      }
+    },
+    {
+      "slug": "msk-kreml-kitay",
+      "title": "Кремль, Красная площадь и Китай-город насквозь",
+      "city": "Москва",
+      "url": "https://dimastar07.github.io/poehali/progulka/msk-kreml-kitay/",
+      "durationMin": 258,
+      "distanceKm": 5.1,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "family",
+          "kids",
+          "solo",
+          "company"
+        ],
+        "style": [
+          "culture",
+          "photo"
+        ],
+        "time": "full"
+      }
+    },
+    {
+      "slug": "msk-poklonnaya",
+      "title": "Поклонная гора: Триумфальная арка и Парк Победы",
+      "city": "Москва",
+      "url": "https://dimastar07.github.io/poehali/progulka/msk-poklonnaya/",
+      "durationMin": 96,
+      "distanceKm": 2,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "family",
+          "kids",
+          "solo",
+          "company"
+        ],
+        "style": [
+          "culture",
+          "photo"
+        ],
+        "time": "short"
+      }
+    },
+    {
+      "slug": "msk-vdnh-ostankino",
+      "title": "ВДНХ, фонтан «Дружба народов» и Останкино",
+      "city": "Москва",
+      "url": "https://dimastar07.github.io/poehali/progulka/msk-vdnh-ostankino/",
+      "durationMin": 179,
+      "distanceKm": 4.6,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "family",
+          "kids",
+          "company"
+        ],
+        "style": [
+          "culture",
+          "photo",
+          "sport"
+        ],
+        "time": "half"
+      }
+    },
+    {
+      "slug": "msk-vecher-tsentr",
+      "title": "Москва после заката: Тверская, Красная площадь, Зарядье",
+      "city": "Москва",
+      "url": "https://dimastar07.github.io/poehali/progulka/msk-vecher-tsentr/",
+      "durationMin": 143,
+      "distanceKm": 3.4,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "adults",
+          "company",
+          "solo"
+        ],
+        "style": [
+          "night",
+          "photo",
+          "culture"
+        ],
+        "time": "half"
+      }
+    },
+    {
+      "slug": "msk-velo-luzhniki",
+      "title": "На велосипеде по набережным: Парк Горького, Лужники, Новодевичий",
+      "city": "Москва",
+      "url": "https://dimastar07.github.io/poehali/progulka/msk-velo-luzhniki/",
+      "durationMin": 176,
+      "distanceKm": 9.3,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "adults",
+          "company"
+        ],
+        "style": [
+          "bike",
+          "sport",
+          "eco"
+        ],
+        "time": "half"
+      }
+    },
+    {
+      "slug": "msk-zamoskvorechye",
+      "title": "Замоскворечье: Балчуг, Пятницкая и Донской монастырь",
+      "city": "Москва",
+      "url": "https://dimastar07.github.io/poehali/progulka/msk-zamoskvorechye/",
+      "durationMin": 233,
+      "distanceKm": 6.9,
+      "price": 0,
+      "tags": {
+        "audience": [
+          "adults",
+          "solo",
+          "company"
+        ],
+        "style": [
+          "culture",
+          "gastro",
+          "photo"
+        ],
+        "time": "half"
+      }
+    },
+    {
       "slug": "spb-dvortsovaya-strelka",
       "title": "Дворцовая, Сенатская и Стрелка: центр насквозь",
       "city": "Санкт-Петербург",
@@ -355,8 +574,8 @@
       "title": "Коломна: Новая Голландия, Поцелуев мост и Никольский сад",
       "city": "Санкт-Петербург",
       "url": "https://dimastar07.github.io/poehali/progulka/spb-kolomna/",
-      "durationMin": 287,
-      "distanceKm": 7.5,
+      "durationMin": 283,
+      "distanceKm": 7.3,
       "price": 0,
       "tags": {
         "audience": [
@@ -443,8 +662,8 @@
       "title": "На велосипеде по Фонтанке до Сенной",
       "city": "Санкт-Петербург",
       "url": "https://dimastar07.github.io/poehali/progulka/spb-velo-fontanka/",
-      "durationMin": 291,
-      "distanceKm": 18.8,
+      "durationMin": 283,
+      "distanceKm": 18.7,
       "price": 0,
       "tags": {
         "audience": [
