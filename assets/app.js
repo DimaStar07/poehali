@@ -235,12 +235,16 @@
   // из Петербурга» и риббон с билетами относятся к поездкам.
   function paintWalkHero(dep) {
     var city = dep === 'spb' ? 'Петербургу' : 'Москве';
+    var total = (typeof WALKS !== 'undefined' && WALKS || []).filter(function (w) {
+      return w.city === (dep === 'spb' ? FROM_SPB : FROM_MSK);
+    }).length;
     var eyebrow = document.getElementById('heroEyebrow');
     var title = document.getElementById('heroTitle');
     var lead = document.getElementById('heroLead');
-    if (eyebrow) eyebrow.innerHTML = 'прогулки по ' + city + '<span class="dot"></span>2–6 часов';
+    if (eyebrow) eyebrow.innerHTML = 'прогулки по ' + city + '<span class="dot"></span>' +
+      (total ? total + ' ' + plural(total, 'маршрут', 'маршрута', 'маршрутов') : '2–6 часов');
     if (title) title.innerHTML = 'Гуляем по <br>' + city;
-    if (lead) lead.innerHTML = 'Без вокзала и билетов: <b>вышли из дома</b>, прошли 3–8 км, вернулись к ужину. Точки по часам, километраж и что посмотреть по пути. Маршруты собираем — пока можно посмотреть готовые поездки.';
+    if (lead) lead.innerHTML = 'Без вокзала и билетов: <b>вышли из дома</b>, прошли 2–9 км, вернулись к ужину. Точки по часам, километраж, что посмотреть по пути — и факты из Википедии, а не «красивые места».';
     var ribbon = document.getElementById('ribbon');
     if (ribbon) ribbon.hidden = true;
     // Статистика «16 городов / билет от 399 ₽» — про поездки. В прогулках
