@@ -1,9 +1,0 @@
-﻿
-╨Я╨╡╤В╨╡╤А╨▒╤Г╤А╨│╤Б╨║╨╕╤Е ╨╝╨░╤А╤И╤А╤Г╤В╨╛╨▓ ╨┐╤А╨╛╨▓╨╡╤А╨╡╨╜╨╛: 6, ╨╛╤И╨╕╨▒╨╛╨║ 0, ╨┐╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣ 0
-╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╤П (2):
-  ┬╖ spb-neva-vecher: ╨┐╤Г╤Б╤В╨░╤П ╤Б╨╝╨╡╤В╨░ (╨┤╨╗╤П ╨▒╨╡╤Б╨┐╨╗╨░╤В╨╜╨╛╨╣ ╨┐╤А╨╛╨│╤Г╨╗╨║╨╕ ╨┤╨╛╨┐╤Г╤Б╤В╨╕╨╝╨╛)
-  ┬╖ spb-velo-fontanka: ╨┐╤Г╤Б╤В╨░╤П ╤Б╨╝╨╡╤В╨░ (╨┤╨╗╤П ╨▒╨╡╤Б╨┐╨╗╨░╤В╨╜╨╛╨╣ ╨┐╤А╨╛╨│╤Г╨╗╨║╨╕ ╨┤╨╛╨┐╤Г╤Б╤В╨╕╨╝╨╛)
-╨Я╤А╨╛╨│╤Г╨╗╨║╨╕: 17 ╨╖╨░╨┐╨╕╤Б╨╡╨╣, 0 ╨╛╤И╨╕╨▒╨╛╨║ (msk-arbat-patriki, msk-bulvary, msk-khram-muzeon, msk-kolomna, msk-kreml-kitay, msk-poklonnaya, msk-vdnh-ostankino, msk-vecher-tsentr, msk-velo-luzhniki, msk-zamoskvorechye, spb-dvortsovaya-strelka, spb-gavan-sevkabel, spb-kolomna, spb-letny-marsovo, spb-neva-vecher, spb-petropavlovka-bereg, spb-velo-fontanka)
-sitemap: 51 ╨░╨┤╤А╨╡╤Б╨╛╨▓, ╨▒╨░╨╖╨░ https://dimastar07.github.io/poehali
-llms.txt: 85 ╤Б╤В╤А╨╛╨║, data/site.json: 16 ╨│╨╛╤А╨╛╨┤╨╛╨▓
-╨Э╨╡╤В ╤Б╨╡╤А╨▓╨╡╤А╨░ ╨╜╨░ 8713, ╨┐╨╛╨┤╨╜╨╕╨╝╨░╤О serve-pretty.ps1

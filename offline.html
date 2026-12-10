@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нет сети — мини-игра | Поехали</title>
+<meta name="description" content="Страница открывается без интернета: пока сеть не вернулась, можно сыграть в поезд.">
+<meta name="theme-color" content="#FBFAF7">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E6E5C'/%3E%3Cpath d='M9 22L23 10M23 10h-8M23 10v8' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-page="offline">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="Поехали — на главную">
+      <span class="brand-mark"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4M16 4H8M16 4v8"/></svg></span>
+      <span>Поехали<span class="brand-sub">маршруты по часам</span></span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация">
+      <a href="index.html">Города</a>
+      <a href="how.html">Как мы считали</a>
+      <a class="top-cta" href="index.html#cities">Маршруты
+        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+  <main class="main" id="app" style="grid-column:1/-1">
+
+    <div class="offline-block">
+      <div class="offline-head">
+        <span class="offline-kicker">нет связи</span>
+        <h1 style="font-size:clamp(26px,4.4vw,38px);margin-bottom:10px;letter-spacing:-.03em">Поезд стоит, интернета нет</h1>
+        <p>Страница не загрузилась из сети. Пока связи нет — можно доехать до рекорда: пробел или тап, поезд прыгает через препятствия. Как только сеть вернётся, нажмите «Попробовать снова».</p>
+      </div>
+      <div id="offlineGame"></div>
+      <div class="offline-actions">
+        <button class="btn" type="button" data-offline-retry>Попробовать снова</button>
+        <a class="btn ghost" href="index.html">На главную</a>
+      </div>
+    </div>
+
+    <p class="section-lead" style="margin-top:22px;max-width:640px">
+      Совет на будущее: откройте любую прогулку или маршрут при связи — он сохранится в браузере
+      и откроется потом даже без интернета.
+    </p>
+
+  </main>
+</div>
+
+<footer class="footer no-print">
+  <div class="footer-in">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>Сделал Дмитрий, Москва.</span>
+      <span>Цены — информация, не оферта.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/train-game.js"></script>
+<script>
+(function () {
+  var host = document.getElementById('offlineGame');
+  if (host && window.TrainGame) window.TrainGame.mount(host, { height: 320 });
+  var retry = document.querySelector('[data-offline-retry]');
+  if (retry) retry.addEventListener('click', function () { location.reload(); });
+})();
+</script>
+</body>
+</html>

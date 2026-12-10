@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head>
+<html lang="ru" class="page-entering"><head>
 <base href="https://dimastar07.github.io/poehali/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,6 +16,7 @@
 <meta name="theme-color" content="#FBFAF7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E6E5C'/%3E%3Cpath d='M9 22L23 10M23 10h-8M23 10v8' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body data-page="home">
 
@@ -55,9 +56,22 @@
 
   <main class="main" id="app">
 
-    <section id="hero">
-      <span class="eyebrow" id="heroEyebrow">10 направлений из Москвы<span class="dot"></span>1–2 дня</span>
-      <h1 id="heroTitle">Куда на выходные<br>из Москвы</h1>
+    <section id="hero" class="hero reveal in">
+      <div class="hero-stage" id="heroStage">
+        <div class="hero-slides" id="heroSlides"><div class="hero-slide" data-label="Тула · фото города" style="background-image:url('assets/img/tula.jpg')"></div><div class="hero-slide on" data-label="Калуга · фото города" style="background-image:url('assets/img/kaluga.jpg')"></div><div class="hero-slide" data-label="Тверь · фото города" style="background-image:url('assets/img/tver.jpg')"></div><div class="hero-slide" data-label="Рязань · фото города" style="background-image:url('assets/img/ryazan.jpg')"></div><div class="hero-slide" data-label="Владимир · фото города" style="background-image:url('assets/img/vladimir.jpg')"></div></div>
+        <span class="hero-credit" id="heroCredit">Калуга · фото города</span>
+        <div class="hero-stage-in">
+          <span class="eyebrow" id="heroEyebrow">10 направлений из Москвы<span class="dot"></span>1–2 дня</span>
+          <h1 id="heroTitle">Куда на выходные<br>из Москвы</h1>
+          <p class="lead" id="heroLead">Не «ТОП-10 достопримечательностей», а расписание: <b>во сколько выйти из дома</b>, на каком поезде, что делать в 14:20, сколько это стоит и когда обратный рейс. Коротко — на вопрос «я успею?» здесь есть ответ.</p>
+          <div class="hero-stats">
+            <div class="stat"><b data-stat-cities="">10</b><span>городов</span></div>
+            <div class="stat"><b data-stat-ready="">10</b><span>готовых маршрутов</span></div>
+            <div class="stat"><b data-stat-price="">от 399&nbsp;₽</b><span>билет в одну сторону</span></div>
+          </div>
+        </div>
+        <div class="hero-dots" id="heroDots" aria-label="Кадры городов"><button type="button" aria-current="false" aria-label="Тула"></button><button type="button" aria-current="true" aria-label="Калуга"></button><button type="button" aria-current="false" aria-label="Тверь"></button><button type="button" aria-current="false" aria-label="Рязань"></button><button type="button" aria-current="false" aria-label="Владимир"></button></div>
+      </div>
 
       <div class="dep-pick" id="depPick">
         <p class="dep-q">Откуда едете? <span class="dep-hint">можно поменять в любой момент</span></p>
@@ -90,17 +104,11 @@
 
       <p class="hero-llm">Своего города нет в списке? <a href="#ownCity">Спросите нейросеть</a> — она предложит черновик маршрута.</p>
 
-      <p class="lead" id="heroLead">Не «ТОП-10 достопримечательностей», а расписание: <b>во сколько выйти из дома</b>, на каком поезде, что делать в 14:20, сколько это стоит и когда обратный рейс. Коротко — на вопрос «я успею?» здесь есть ответ.</p>
-      <div class="hero-stats">
-        <div class="stat"><b data-stat-cities="">10</b><span>городов</span></div>
-        <div class="stat"><b data-stat-ready="">10</b><span>готовых маршрутов</span></div>
-        <div class="stat"><b data-stat-price="">от 399&nbsp;₽</b><span>билет в одну сторону</span></div>
-      </div>
     </section>
 
     <div class="ribbon" id="ribbon" aria-label="Самое быстрое направление"><div class="ribbon-track"><div class="rb-item"><b>1 ч 41 мин</b><span>до Владимира</span></div><div class="rb-line"></div><div class="rb-item"><b>от 399&nbsp;₽</b><span>билет в одну сторону</span></div><div class="rb-line"></div><div class="rb-item"><b>от 2 040&nbsp;₽</b><span>день на человека</span></div></div><div class="ribbon-cap"><span>Считаем по реальному расписанию РЖД, а не «в среднем».</span><b>10 направлений из Москвы</b></div></div>
 
-    <section id="cities" style="margin-top:38px">
+    <section id="cities" style="margin-top:38px" class="reveal">
       <h2 class="section" id="citiesTitle">Выберите город</h2>
       <p class="section-lead" id="citiesLead">Время в пути, цена билета и бюджет дня — по нижней границе. Цифры проверены 4–5 декабря 2026 года. Фильтр по длительности показывает только те варианты, для которых есть готовый маршрут; бюджет считается по смете маршрута.</p>
 
@@ -108,25 +116,25 @@
 
       <div class="filters" id="filters"><div class="filter-row"><span class="filter-label">Длительность</span><button class="chip" type="button" data-days="0" aria-pressed="true">Все <span class="cnt">10</span></button><button class="chip" type="button" data-days="1" aria-pressed="false">1 день <span class="cnt">8</span></button><button class="chip" type="button" data-days="2" aria-pressed="false">2 дня <span class="cnt">2</span></button></div><div class="filter-row"><span class="filter-label">Бюджет</span><button class="chip" type="button" data-price="0" aria-pressed="true">Любой бюджет <span class="cnt">10</span></button><button class="chip" type="button" data-price="7000" aria-pressed="false">до 7 000 ₽ <span class="cnt">8</span></button><button class="chip" type="button" data-price="10000" aria-pressed="false">до 10 000 ₽ <span class="cnt">9</span></button><button class="chip" type="button" data-price="20000" aria-pressed="false">до 20 000 ₽ <span class="cnt">10</span></button></div></div>
 
-      <p class="found" id="found" role="status" aria-live="polite">Найдено <b>10</b> городов</p>
+      <p class="found reveal" id="found" role="status" aria-live="polite">Найдено <b>10</b> городов</p>
       <div class="city-grid" id="cityGrid"><a class="city-card" href="/gorod/tula/"><div class="cc-top cc-photo" style="background:linear-gradient(135deg,#E8EFE9 0%,#D6E3DC 55%,#C9D8D0 100%)"><img class="cc-img" src="assets/img/tula.jpg" alt="Тула — Кремль, музей оружия и набережная — без спешки, обратно к 23:00" loading="lazy" width="640" height="400"><span class="cc-idx">01</span><span class="cc-time">2 ч 11 мин в пути</span><span class="cc-badge">готовый маршрут</span></div><div class="cc-body"><span class="cc-region">Тульская область</span><h2 class="cc-name">Тула<svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></h2><p class="cc-what">Кремль, музей оружия и набережная — без спешки, обратно к 23:00</p><div class="cc-facts"><div class="cc-fact"><b>от 399&nbsp;₽</b><span>билет</span></div><div class="cc-fact"><b>от 2 250&nbsp;₽</b><span>день</span></div><div class="cc-fact"><b>1</b><span>дней</span></div></div></div></a><a class="city-card" href="/gorod/kaluga/"><div class="cc-top cc-photo" style="background:linear-gradient(135deg,#E9EDF4 0%,#D8DFEC 55%,#CBD4E4 100%)"><img class="cc-img" src="assets/img/kaluga.jpg" alt="Калуга — Музей космонавтики, каменный мост и Гостиные ряды" loading="lazy" width="640" height="400"><span class="cc-idx">02</span><span class="cc-time">1 ч 59 мин в пути</span><span class="cc-badge">готовый маршрут</span></div><div class="cc-body"><span class="cc-region">Калужская область</span><h2 class="cc-name">Калуга<svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></h2><p class="cc-what">Музей космонавтики, каменный мост и Гостиные ряды</p><div class="cc-facts"><div class="cc-fact"><b>от 558&nbsp;₽</b><span>билет</span></div><div class="cc-fact"><b>от 2 260&nbsp;₽</b><span>день</span></div><div class="cc-fact"><b>1</b><span>дней</span></div></div></div></a><a class="city-card" href="/gorod/tver/"><div class="cc-top cc-photo" style="background:linear-gradient(135deg,#EDEAE4 0%,#DFD9CE 55%,#D2CBBE 100%)"><img class="cc-img" src="assets/img/tver.jpg" alt="Тверь — Набережная Волги, Путевой дворец и Морозовский городок" loading="lazy" width="640" height="400"><span class="cc-idx">03</span><span class="cc-time">1 ч 5 мин в пути</span><span class="cc-badge">готовый маршрут</span></div><div class="cc-body"><span class="cc-region">Тверская область</span><h2 class="cc-name">Тверь<svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></h2><p class="cc-what">Набережная Волги, Путевой дворец и Морозовский городок</p><div class="cc-facts"><div class="cc-fact"><b>от 429&nbsp;₽</b><span>билет</span></div><div class="cc-fact"><b>от 2 570&nbsp;₽</b><span>день</span></div><div class="cc-fact"><b>1</b><span>дней</span></div></div></div></a><a class="city-card" href="/gorod/ryazan/"><div class="cc-top cc-photo" style="background:linear-gradient(135deg,#F0EAE1 0%,#E4DACB 55%,#D8CCBA 100%)"><img class="cc-img" src="assets/img/ryazan.jpg" alt="Рязань — Кремль на высоком берегу, Почтовая улица и музей Есенина" loading="lazy" width="640" height="400"><span class="cc-idx">04</span><span class="cc-time">2 ч 5 мин в пути</span><span class="cc-badge">готовый маршрут</span></div><div class="cc-body"><span class="cc-region">Рязанская область</span><h2 class="cc-name">Рязань<svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></h2><p class="cc-what">Кремль на высоком берегу, Почтовая улица и музей Есенина</p><div class="cc-facts"><div class="cc-fact"><b>от 940&nbsp;₽</b><span>билет</span></div><div class="cc-fact"><b>от 2 040&nbsp;₽</b><span>день</span></div><div class="cc-fact"><b>1</b><span>дней</span></div></div></div></a><a class="city-card" href="/gorod/vladimir/"><div class="cc-top cc-photo" style="background:linear-gradient(135deg,#EAF0EA 0%,#D9E3D9 55%,#CBd7cb 100%)"><img class="cc-img" src="assets/img/vladimir.jpg" alt="Владимир — Золотые ворота, Успенский собор и Патриаршие сады" loading="lazy" width="640" height="400"><span class="cc-idx">05</span><span class="cc-time">1 ч 41 мин в пути</span><span class="cc-badge">готовый маршрут</span></div><div class="cc-body"><span class="cc-region">Владимирская область</span><h2 class="cc-name">Владимир<svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></h2><p class="cc-what">Золотые ворота, Успенский собор и Патриаршие сады</p><div class="cc-facts"><div class="cc-fact"><b>от 412&nbsp;₽</b><span>билет</span></div><div class="cc-fact"><b>от 2 700&nbsp;₽</b><span>день</span></div><div class="cc-fact"><b>1</b><span>дней</span></div></div></div></a><a class="city-card" href="/gorod/yaroslavl/"><div class="cc-top cc-photo" style="background:linear-gradient(135deg,#EEEBE2 0%,#E0D9C8 55%,#D3C9B2 100%)"><img class="cc-img" src="assets/img/yaroslavl.jpg" alt="Ярославль — Стрелка, Волжская набережная и церковь Ильи Пророка" loading="lazy" width="640" height="400"><span class="cc-idx">06</span><span class="cc-time">2 ч 53 мин в пути</span><span class="cc-badge">готовый маршрут</span></div><div class="cc-body"><span class="cc-region">Ярославская область</span><h2 class="cc-name">Ярославль<svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></h2><p class="cc-what">Стрелка, Волжская набережная и церковь Ильи Пророка</p><div class="cc-facts"><div class="cc-fact"><b>от 649&nbsp;₽</b><span>билет</span></div><div class="cc-fact"><b>от 2 910&nbsp;₽</b><span>день</span></div><div class="cc-fact"><b>1</b><span>дней</span></div></div></div></a><a class="city-card" href="/gorod/suzdal/"><div class="cc-top cc-photo" style="background:linear-gradient(135deg,#F1EFE6 0%,#E5E1D2 55%,#D8D2BE 100%)"><img class="cc-img" src="assets/img/suzdal.jpg" alt="Суздаль — Кремль, Торговые ряды и музей деревянного зодчества" loading="lazy" width="640" height="400"><span class="cc-idx">07</span><span class="cc-time">2 ч 31 мин в пути</span><span class="cc-badge">готовый маршрут</span></div><div class="cc-body"><span class="cc-region">Владимирская область</span><h2 class="cc-name">Суздаль<svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></h2><p class="cc-what">Кремль, Торговые ряды и музей деревянного зодчества</p><div class="cc-facts"><div class="cc-fact"><b>от 633&nbsp;₽</b><span>билет</span></div><div class="cc-fact"><b>от 2 180&nbsp;₽</b><span>день</span></div><div class="cc-fact"><b>1</b><span>дней</span></div></div></div></a><a class="city-card" href="/gorod/kostroma/"><div class="cc-top cc-photo" style="background:linear-gradient(135deg,#E9EEE9 0%,#D8E1D8 55%,#C8D4C9 100%)"><img class="cc-img" src="assets/img/kostroma.jpg" alt="Кострома — Ипатьевский монастырь, Торговые ряды и набережная" loading="lazy" width="640" height="400"><span class="cc-idx">08</span><span class="cc-time">4 ч 7 мин в пути</span><span class="cc-badge">готовый маршрут</span></div><div class="cc-body"><span class="cc-region">Костромская область</span><h2 class="cc-name">Кострома<svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></h2><p class="cc-what">Ипатьевский монастырь, Торговые ряды и набережная</p><div class="cc-facts"><div class="cc-fact"><b>от 797&nbsp;₽</b><span>билет</span></div><div class="cc-fact"><b>от 3 625&nbsp;₽</b><span>день</span></div><div class="cc-fact"><b>1</b><span>дней</span></div></div></div></a><a class="city-card" href="/gorod/nizhny/"><div class="cc-top cc-photo" style="background:linear-gradient(135deg,#E7EEF2 0%,#D5E1E8 55%,#C4D4DE 100%)"><img class="cc-img" src="assets/img/nizhny.jpg" alt="Нижний Новгород — Кремль, Чкаловская лестница и Покровская — но за день тесно" loading="lazy" width="640" height="400"><span class="cc-idx">09</span><span class="cc-time">3 ч 50 мин в пути</span><span class="cc-badge">готовый маршрут</span></div><div class="cc-body"><span class="cc-region">Нижегородская область</span><h2 class="cc-name">Нижний Новгород<svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></h2><p class="cc-what">Кремль, Чкаловская лестница и Покровская — но за день тесно</p><div class="cc-facts"><div class="cc-fact"><b>от 627&nbsp;₽</b><span>билет</span></div><div class="cc-fact"><b>от 4 000&nbsp;₽</b><span>день</span></div><div class="cc-fact"><b>2</b><span>дней</span></div></div></div></a><a class="city-card" href="/gorod/kazan/"><div class="cc-top cc-photo" style="background:linear-gradient(135deg,#EDEAF0 0%,#DED8E4 55%,#CEC6D6 100%)"><img class="cc-img" src="assets/img/kazan.jpg" alt="Казань — Один день в Казани — только кремль и Баумана, честно мало" loading="lazy" width="640" height="400"><span class="cc-idx">10</span><span class="cc-time">12 ч 27 мин в пути</span><span class="cc-badge">готовый маршрут</span></div><div class="cc-body"><span class="cc-region">Республика Татарстан</span><h2 class="cc-name">Казань<svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></h2><p class="cc-what">Один день в Казани — только кремль и Баумана, честно мало</p><div class="cc-facts"><div class="cc-fact"><b>от 3 273&nbsp;₽</b><span>билет</span></div><div class="cc-fact"><b>от 4 210&nbsp;₽</b><span>день</span></div><div class="cc-fact"><b>2</b><span>дней</span></div></div></div></a></div>
     </section>
 
-    <section id="walks" hidden="">
+    <section id="walks" hidden="" class="reveal in">
       <h2 class="section" id="walksTitle">Прогулки по Москве</h2>
       <p class="section-lead" id="walksLead">Маршруты без вокзала: вышли из дома, погуляли 2–6 часов, вернулись. Фильтр по компании, теме и времени.</p>
 
       <div class="filters" id="walkFilters"></div>
-      <p class="found" id="walkFound" role="status" aria-live="polite"></p>
+      <p class="found reveal in" id="walkFound" role="status" aria-live="polite"></p>
       <div class="city-grid" id="walkGrid"></div>
     </section>
 
     <div id="ownCitySlot"><section class="block no-print" id="ownCity"><div class="oc-head"><span class="oc-badge">нейросеть</span><h2>Свой город — нет в списке?</h2><p class="oc-lead">Напишите город, куда хотите поехать, — модель предложит черновик маршрута на день: что успеете, сколько ехать, где поесть. Если чего-то не знает, скажет прямо.</p></div><form id="ocForm" class="oc-form" autocomplete="off"><label class="oc-field"><span>Откуда</span><input id="ocFrom" type="text" maxlength="60" value="Москва" readonly="" aria-readonly="true"></label><label class="oc-field"><span>Куда хотите поехать</span><input id="ocTo" type="text" maxlength="60" placeholder="Например: Псков, Коломна, Рыбинск" required=""></label><button class="btn" type="submit">Предложить маршрут</button></form><div class="oc-chips" id="ocChips" aria-label="Примеры городов"><button type="button" class="chip" data-city="Псков">Псков</button><button type="button" class="chip" data-city="Коломна">Коломна</button><button type="button" class="chip" data-city="Рыбинск">Рыбинск</button><button type="button" class="chip" data-city="Великий Новгород">Великий Новгород</button><button type="button" class="chip" data-city="Смоленск">Смоленск</button></div><div id="ocOut" class="oc-out" hidden="" aria-live="polite"></div><p class="oc-hint" id="ocHint">Черновик, а не готовый маршрут: цены и время модель не проверяет по расписаниям. Проверенные маршруты — в списке городов выше.</p></section></div>
 
-    <section style="margin-top:44px">
+    <section style="margin-top:44px" class="reveal">
       <h2 class="section">Почему это работает</h2>
       <p class="section-lead">Три вещи, которых нет в подборках «куда поехать».</p>
-      <div class="info-grid">
+      <div class="info-grid reveal">
         <div class="info-card">
           <div class="info-num">1</div>
           <b>Время, а не места</b>
@@ -147,7 +155,7 @@
 
     <div id="tripBuildSlot"><section class="block no-print" id="tripBuild"><h2>Собрать поездку на дату</h2><p class="section-lead">Выберите день и время выезда — соберу план по часам по настоящему расписанию: какой поезд, во сколько приезд, что успеете и когда обратный. Время работы музеев проверяйте на их сайтах: по датам оно меняется.</p><form id="tbForm" class="tb-form" autocomplete="off"><label class="tb-field"><span>Откуда</span><select id="tbFrom"><option value="msk" selected="">Москва</option><option value="spb">Санкт-Петербург</option></select></label><label class="tb-field"><span>Куда</span><select id="tbTo" data-default=""><option value="tula">Тула</option><option value="kaluga">Калуга</option><option value="tver">Тверь</option><option value="ryazan">Рязань</option><option value="vladimir">Владимир</option><option value="yaroslavl">Ярославль</option><option value="suzdal">Суздаль</option><option value="kostroma">Кострома</option><option value="nizhny">Нижний Новгород</option><option value="kazan">Казань</option><option value="moscow">Москва</option><option value="veliky">Великий Новгород</option><option value="pskov">Псков</option><option value="vyborg">Выборг</option><option value="petrozavodsk">Петрозаводск</option></select></label><label class="tb-field"><span>Дата поездки</span><input id="tbDate" type="date" min="2026-12-10" value="2026-12-10" required=""></label><label class="tb-field"><span>Выезд</span><select id="tbTime"><option value="morning">Утром, с ночёвкой обратно в тот же день</option><option value="any">Любое время, подберите сами</option></select></label><button class="btn" type="submit">Собрать план</button></form><div id="tbOut" class="tb-out" hidden="" aria-live="polite"></div><p class="tb-hint" id="tbHint">План строится по рейсам tutu.ru на выбранную дату. Это помощник, а не билетная касса: перед поездкой сверьтесь с расписанием на вокзале.</p></section></div>
 
-    <section style="margin-top:44px">
+    <section style="margin-top:44px" class="reveal">
       <div class="callout green">
         <b>Честно о готовности.</b> У всех десяти городов есть полный маршрут с таймлайном, сметой и картой. У Тулы, Калуги, Твери, Рязани, Владимира, Ярославля, Суздаля и Костромы — на один день, у Нижнего Новгорода и Казани — на два. Расписание и цены собраны с tutu.ru 4–5 декабря 2026 года.
       </div>
@@ -198,6 +206,8 @@
 <script src="assets/planner.js"></script>
 <script src="assets/trip-build.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/train-game.js"></script>
+<script src="assets/ui.js"></script>
 
 
-</body></html>
+<div class="page-bar"></div></body></html>

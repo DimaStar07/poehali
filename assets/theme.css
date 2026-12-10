@@ -1,0 +1,366 @@
+/* ============================================================
+   Оформление, версия 2: «живой» слой поверх редакционной системы.
+   Ничего не переопределяет по смыслу — только движения, свет,
+   глубина и переходы между страницами.
+   ============================================================ */
+
+/* Атрибут hidden должен побеждать классы вида .btn{display:inline-flex}:
+   иначе «спрятанная» кнопка остаётся на экране. Это ломало и другие блоки. */
+[hidden]{display:none!important}
+
+/* ---------- Палитра дополняется мягким светом ---------- */
+:root{
+  --glow-1:#2E9B7E;
+  --glow-2:#C4763A;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --t-fast:.16s;
+  --t-mid:.32s;
+  --t-slow:.6s;
+}
+
+/* ---------- Фон: очень тихая «бумага с воздухом» ---------- */
+body{
+  background:
+    radial-gradient(1100px 520px at 82% -8%, rgba(46,155,126,.10), transparent 62%),
+    radial-gradient(900px 460px at 4% 8%, rgba(196,118,58,.07), transparent 66%),
+    var(--paper);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(20,26,31,.055) 1px, transparent 1px);
+  background-size:22px 22px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 46%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 46%);
+}
+
+/* ---------- Переход между страницами ---------- */
+/* Появляемся через сдвиг и мягкую прорисовку. Если JS нет — всё видно сразу,
+   класс .page-ready вешается на <html> только скриптом. */
+html.page-entering body{animation:pageIn .42s var(--ease-out) both}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(10px) scale(.996)}
+  to{opacity:1;transform:none}
+}
+html.page-leaving body{animation:pageOut .26s ease-in both;pointer-events:none}
+@keyframes pageOut{
+  to{opacity:0;transform:translateY(-6px) scale(.994)}
+}
+/* Тонкая полоса прогресса вверху при уходе на другую страницу. */
+.page-bar{
+  position:fixed;left:0;top:0;height:2px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--glow-2));
+  opacity:0;transition:width .45s var(--ease-out),opacity .18s;
+}
+.page-bar.on{opacity:1;width:82%}
+.page-bar.done{width:100%;opacity:0;transition:width .18s ease-out,opacity .32s .1s}
+
+/* ---------- Заголовок сайта ---------- */
+.topbar{
+  background:rgba(251,250,247,.78);
+  transition:box-shadow var(--t-mid),background var(--t-mid),border-color var(--t-mid);
+}
+.topbar.scrolled{
+  background:rgba(251,250,247,.92);
+  box-shadow:0 1px 0 rgba(20,26,31,.05), 0 10px 30px -18px rgba(20,26,31,.28);
+}
+.brand-mark{box-shadow:0 2px 10px -2px rgba(14,110,92,.45);transition:transform var(--t-mid) var(--ease)}
+.brand:hover .brand-mark{transform:rotate(-6deg) scale(1.05)}
+.topnav a.top-cta{box-shadow:0 4px 14px -6px rgba(14,110,92,.75)}
+.topnav a.top-cta:hover{transform:translateY(-1px)}
+
+/* ---------- Hero: вместо пустого поля — кадр с картой города ---------- */
+.hero{
+  position:relative;
+  padding:0;
+}
+.hero-stage{
+  position:relative;
+  margin:0 0 26px;
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#0F2A24;
+  box-shadow:0 2px 6px rgba(20,26,31,.06), 0 30px 60px -34px rgba(14,60,50,.55);
+  min-height:268px;
+  isolation:isolate;
+}
+.hero-stage::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(100deg, rgba(8,26,22,.86) 0%, rgba(8,26,22,.62) 42%, rgba(8,26,22,.14) 72%, rgba(8,26,22,.3) 100%),
+    radial-gradient(120% 90% at 88% 10%, rgba(46,155,126,.35), transparent 60%);
+}
+.hero-slides{position:absolute;inset:0;z-index:1}
+.hero-slide{
+  position:absolute;inset:0;opacity:0;transform:scale(1.06);
+  transition:opacity 1.15s var(--ease-out), transform 7s linear;
+  background-size:cover;background-position:center;
+}
+.hero-slide.on{opacity:1;transform:scale(1)}
+.hero-stage-in{
+  position:relative;z-index:3;
+  padding:clamp(22px,4.4vw,40px) clamp(20px,4.4vw,40px) clamp(20px,3.4vw,32px);
+  max-width:640px;color:#fff;
+}
+.hero-stage .eyebrow{color:#B7E4D6;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.hero-stage .eyebrow .dot{background:var(--glow-2);box-shadow:0 0 0 4px rgba(196,118,58,.22)}
+.hero-stage h1{
+  color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.35);
+  font-size:clamp(30px,5.2vw,52px);
+}
+.hero-stage #heroLead,.hero-stage .lead{
+  color:rgba(255,255,255,.9);text-shadow:0 1px 14px rgba(0,0,0,.35);
+  max-width:560px;font-size:17.5px;
+}
+.hero-stage #heroLead b{color:#fff}
+.hero-stage .hero-llm{color:rgba(255,255,255,.78)}
+.hero-stage .hero-llm a{color:#CFF3E6;border-bottom-color:rgba(207,243,230,.42)}
+.hero-stage .hero-stats{
+  border-top-color:rgba(255,255,255,.22);
+  margin-top:22px;padding-top:16px;
+}
+.hero-stage .stat b{color:#fff}
+.hero-stage .stat span{color:rgba(255,255,255,.74)}
+/* Точки-переключатели слайдов */
+.hero-dots{position:absolute;right:18px;bottom:16px;z-index:4;display:flex;gap:7px}
+.hero-dots button{
+  width:22px;height:4px;padding:0;border:0;border-radius:99px;cursor:pointer;
+  background:rgba(255,255,255,.34);transition:background var(--t-mid),width var(--t-mid);
+}
+.hero-dots button[aria-current="true"]{background:#fff;width:34px}
+.hero-dots button:hover{background:rgba(255,255,255,.6)}
+/* Плашка с пробегом внизу кадра */
+.hero-caption{
+  position:absolute;left:clamp(20px,4.4vw,40px);bottom:clamp(16px,2.4vw,22px);
+  z-index:4;display:none;
+}
+.hero-credit{
+  position:absolute;right:16px;top:14px;z-index:4;
+  font-size:10.5px;color:rgba(255,255,255,.7);
+  background:rgba(8,26,22,.42);padding:3px 8px;border-radius:99px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+
+/* Выбор города и режима — «стеклянные» карточки поверх кадра */
+.hero .dep-pick,.hero .mode-pick{
+  background:rgba(255,255,255,.96);
+  border-color:rgba(255,255,255,.75);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 18px 44px -30px rgba(20,26,31,.5);
+}
+.hero .ribbon{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+
+/* ---------- Появление блоков при прокрутке ---------- */
+.reveal{opacity:0;transform:translateY(16px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+
+/* Карточки: по очереди, чтобы сетка «собиралась», а не мигала вся разом */
+.city-grid .city-card{animation:cardIn .44s var(--ease-out) both}
+.city-grid .city-card:nth-child(1){animation-delay:.02s}
+.city-grid .city-card:nth-child(2){animation-delay:.06s}
+.city-grid .city-card:nth-child(3){animation-delay:.1s}
+.city-grid .city-card:nth-child(4){animation-delay:.14s}
+.city-grid .city-card:nth-child(5){animation-delay:.18s}
+.city-grid .city-card:nth-child(6){animation-delay:.22s}
+.city-grid .city-card:nth-child(n+7){animation-delay:.26s}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+
+/* ---------- Карточки: глубина и свет ---------- */
+.city-card{
+  transition:transform var(--t-mid) var(--ease),box-shadow var(--t-mid) var(--ease),border-color var(--t-mid);
+  will-change:transform;
+}
+.city-card:hover{transform:translateY(-4px);box-shadow:0 4px 10px rgba(20,26,31,.06), 0 26px 48px -26px rgba(20,26,31,.35)}
+.city-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);
+  opacity:0;transition:opacity var(--t-mid);
+}
+.city-card:hover::after{opacity:1}
+.cc-img{will-change:transform}
+.cc-name svg{transition:transform var(--t-mid) var(--ease),opacity var(--t-mid)}
+.city-card:hover .cc-name svg{transform:translateX(2px)}
+.cc-time,.cc-badge{transition:transform var(--t-mid) var(--ease)}
+.city-card:hover .cc-time{transform:translateY(-1px)}
+
+/* ---------- Кнопки и чипы: отклик ---------- */
+.btn{transition:background var(--t-fast),transform var(--t-fast) var(--ease),box-shadow var(--t-mid),border-color var(--t-fast)}
+.btn:hover{box-shadow:0 8px 22px -12px rgba(14,110,92,.8)}
+.btn.ghost:hover{box-shadow:none}
+.chip{transition:all var(--t-fast) var(--ease)}
+.chip:active{transform:scale(.97)}
+.dep-btn,.mode-btn{transition:border-color var(--t-fast),background var(--t-fast),transform var(--t-mid) var(--ease),box-shadow var(--t-mid)}
+.dep-btn:hover,.mode-btn:hover{box-shadow:0 10px 26px -22px rgba(14,110,92,.9)}
+
+/* ---------- Таймлайн: линия «прорисовывается» ---------- */
+.timeline::before{transform-origin:top;animation:railIn .9s var(--ease-out) both}
+@keyframes railIn{from{transform:scaleY(.2);opacity:0}to{transform:none;opacity:1}}
+.step{animation:stepIn .48s var(--ease-out) both}
+.step:nth-child(1){animation-delay:.03s}
+.step:nth-child(2){animation-delay:.07s}
+.step:nth-child(3){animation-delay:.11s}
+.step:nth-child(4){animation-delay:.15s}
+.step:nth-child(5){animation-delay:.19s}
+.step:nth-child(6){animation-delay:.23s}
+.step:nth-child(n+7){animation-delay:.27s}
+@keyframes stepIn{
+  from{opacity:0;transform:translateX(-8px)}
+  to{opacity:1;transform:none}
+}
+.st-dot{transition:transform var(--t-mid) var(--ease),box-shadow var(--t-mid)}
+.st-card:hover .st-dot,.step:hover .st-dot{transform:scale(1.25);box-shadow:0 0 0 4px rgba(196,179,154,.18)}
+.st-card{transition:border-color var(--t-fast),box-shadow var(--t-mid),transform var(--t-mid) var(--ease)}
+.st-card:hover{border-color:#D6D1C6;box-shadow:0 12px 30px -22px rgba(20,26,31,.4)}
+/* «По пути» — ветка оживает при наведении */
+.sight-body{transition:border-color var(--t-fast),background var(--t-fast),transform var(--t-fast) var(--ease)}
+.sight:hover .sight-body{border-color:#D9D0BD;background:#fff;transform:translateX(2px)}
+.st-fact{transition:border-left-color var(--t-fast),background var(--t-fast)}
+.st-fact:hover{background:#F3F0E7;border-left-color:var(--accent-2)}
+
+/* ---------- Панели справа ---------- */
+.panel{transition:box-shadow var(--t-mid),border-color var(--t-fast)}
+.panel:hover{box-shadow:var(--shadow-lift)}
+
+/* ---------- Шапка страницы города/прогулки ---------- */
+.cp-photo{border-radius:18px;box-shadow:0 2px 8px rgba(20,26,31,.06), 0 28px 56px -34px rgba(20,26,31,.4)}
+.cp-photo img{transition:transform 1.2s var(--ease-out)}
+.cp-photo:hover img{transform:scale(1.03)}
+.rt-hero h1,.cp-hero h1{text-wrap:balance}
+
+/* ---------- Секции: воздух и заголовок с чертой ---------- */
+h2.section{position:relative;padding-bottom:10px}
+h2.section::after{
+  content:"";position:absolute;left:0;bottom:0;width:38px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),var(--glow-2));
+}
+
+/* ---------- Инфо-карточки ---------- */
+.info-card{transition:transform var(--t-mid) var(--ease),box-shadow var(--t-mid),border-color var(--t-fast)}
+.info-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#DCD7CC}
+.info-num{transition:transform var(--t-mid) var(--ease),background var(--t-fast)}
+.info-card:hover .info-num{transform:scale(1.08) rotate(-4deg)}
+
+/* ---------- Ссылки-крошки ---------- */
+.crumbs a{transition:color var(--t-fast),border-color var(--t-fast)}
+.crumbs a:hover{color:var(--ink)}
+.verified{transition:background var(--t-fast)}
+
+/* ---------- Подвал ---------- */
+.footer{transition:background var(--t-mid)}
+.footer-col a{transition:color var(--t-fast),transform var(--t-fast) var(--ease)}
+.footer-col a:hover{transform:translateX(2px)}
+
+/* ---------- Состояние «нет сети» ---------- */
+.offline-note{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 16px;padding:11px 14px;border-radius:12px;
+  border:1px solid #EBD6C3;background:#FDF6EF;color:#7A5533;
+  font-size:14px;line-height:1.45;
+}
+.offline-note b{color:#5E3F24;font-weight:650}
+.offline-note svg{width:18px;height:18px;stroke:#B4763F;flex:none}
+
+.offline-block{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(18px,3.4vw,26px);
+  box-shadow:0 2px 6px rgba(20,26,31,.04), 0 30px 60px -40px rgba(20,26,31,.35);
+}
+.offline-head{max-width:560px;margin-bottom:16px}
+.offline-kicker{
+  display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:99px;
+  background:var(--accent-2-wash);color:#9A5623;
+  font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+}
+.offline-head h2{font-size:clamp(20px,3vw,25px);margin-bottom:7px;letter-spacing:-.022em}
+.offline-head p{font-size:14.5px;line-height:1.55;color:var(--muted)}
+.offline-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* Плашка вверху, если связь пропала посреди чтения */
+.conn-banner{
+  position:sticky;top:0;z-index:90;
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  padding:8px 16px;background:#FBF2E6;border-bottom:1px solid #EBD6C3;
+  color:#7A5533;font-size:13.5px;
+}
+.conn-banner button{
+  font:inherit;font-size:13px;font-weight:600;color:#7A5533;
+  background:#fff;border:1px solid #E2C9AC;border-radius:8px;
+  padding:4px 10px;cursor:pointer;
+}
+.conn-banner button:hover{background:#FFF9F2}
+
+
+/* ---------- Мини-игра «Поезд» ---------- */
+.tg{margin-top:8px}
+.tg-stage{
+  position:relative;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line);
+  box-shadow:0 2px 6px rgba(20,26,31,.05), 0 26px 54px -34px rgba(20,26,31,.42);
+  background:#FBFAF7;line-height:0;
+}
+.tg-canvas{display:block;width:100%;touch-action:manipulation;cursor:pointer}
+.tg-overlay{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(251,250,247,.35),rgba(251,250,247,.72));
+  backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px);
+  transition:opacity var(--t-mid),visibility var(--t-mid);
+  line-height:1.5;
+}
+.tg-overlay.hidden{opacity:0;visibility:hidden}
+.tg-card{text-align:center;padding:18px 22px;max-width:420px}
+.tg-title{display:block;font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+.tg-text{font-size:14px;color:var(--muted);margin-bottom:14px;line-height:1.5}
+.tg-go{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tg-score{margin-top:12px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tg-score b{color:var(--ink)}
+.tg-hint{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+@media (max-width:640px){
+  .tg-card{padding:12px 14px}
+  .tg-title{font-size:18px}
+  .tg-text{font-size:13px;margin-bottom:10px}
+}
+
+/* ---------- Мобильные правки слоя ---------- */
+@media (max-width:720px){
+  .hero-stage{border-radius:18px;min-height:300px}
+  .hero-stage-in{padding:22px 18px 24px}
+  .hero-stage h1{font-size:clamp(27px,8vw,38px)}
+  .hero-stage #heroLead,.hero-stage .lead{font-size:15.5px}
+  .hero-stage .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .hero-stage .hero-stats .stat b{font-size:19px}
+  .hero-stage .hero-stats .stat span{font-size:11px;line-height:1.25}
+  .hero-dots{right:14px;bottom:12px}
+  .hero-caption{display:none}
+  /* Бейдж-подпись на узком экране наезжает на «10 направлений»: убираем. */
+  .hero-credit{display:none}
+  body::before{background-size:18px 18px}
+}
+@media (max-width:420px){
+  .hero-stage{min-height:320px}
+  .hero-stage .hero-stats{gap:10px}
+  .hero-stage .hero-stats .stat b{font-size:17px}
+}
+
+/* ---------- Печать: убираем весь слой движения ---------- */
+@media print{
+  body::before,.hero-stage,.hero-dots,.hero-credit,.page-bar,.offline-note,.tg,.tg-hint,.offline-block,.conn-banner{display:none!important}
+  .reveal,.city-grid .city-card,.step,.timeline::before{opacity:1!important;transform:none!important;animation:none!important}
+  body{background:#fff!important}
+}
+
+/* ---------- Уважение к «меньше движения» ---------- */
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none}
+  .city-grid .city-card,.step{animation:none}
+  .timeline::before{animation:none}
+  html.page-entering body,html.page-leaving body{animation:none}
+  .hero-slide{transition:opacity .01s;transform:none}
+}

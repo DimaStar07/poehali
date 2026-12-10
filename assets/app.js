@@ -449,8 +449,7 @@
       (dep === 'spb' ? ' из Петербурга' : ' из Москвы') + '</b></div>';
   }
 
-  function selectDeparture(dep, opts) {
-    // Кнопки выбора остаются на месте: выбранная подсвечивается, вторая
+  function selectDeparture(dep, opts) {    // Кнопки выбора остаются на месте: выбранная подсвечивается, вторая
     // остаётся кликабельной. Раньше после выбора они прятались, и поменять
     // город можно было только по мелкой ссылке, которую никто не находил.
     // opts.press === false — первый заход: контент рисуем, но ни одну кнопку
@@ -485,6 +484,39 @@
     var citiesLead = document.getElementById('citiesLead');
 
     if (window.TripsOwnCity) window.TripsOwnCity.setFrom(dep);
+
+    // Боковое меню и чипы — тоже по выбранному городу. Иначе при Петербурге
+    // слева висели Тула, Калуга и Суздаль, которых из Петербурга нет.
+    (function paintNav() {
+      var nav = citiesFrom(window.__cities || [], dep === 'spb' ? FROM_SPB : FROM_MSK);
+      var side = document.getElementById('citySide');
+      if (side) {
+        side.innerHTML = nav.map(function (c) {
+          return '<a href="' + cityUrl(c.slug) + '">' +
+            '<span>' + esc(c.name) + '</span>' +
+            '<span class="n">' + (c.routes.some(function (r) { return r.status === 'ready'; }) ? '✓' : '—') + '</span></a>';
+        }).join('');
+      }
+      var chips = document.getElementById('cityChips');
+      if (chips) chips.innerHTML = nav.map(function (c) {
+        return '<a href="' + cityUrl(c.slug) + '">' + esc(c.name) + '</a>';
+      }).join('');
+    })();
+
+    // Статистика в hero — про выбранный город: иначе при Петербурге
+    // оставалось «10 городов / от 399 ₽» из московской выборки.
+    (function paintStats() {
+      var list = citiesFrom(window.__cities || [], dep === 'spb' ? FROM_SPB : FROM_MSK);
+      if (!list.length) return;
+      var ready = list.reduce(function (a, c) {
+        return a + c.routes.filter(function (r) { return r.status === 'ready'; }).length;
+      }, 0);
+      var minP = Math.min.apply(null, list.map(function (c) { return c.priceFrom; }));
+      var el;
+      el = document.querySelector('[data-stat-cities]'); if (el) el.textContent = list.length;
+      el = document.querySelector('[data-stat-ready]'); if (el) el.textContent = ready;
+      el = document.querySelector('[data-stat-price]'); if (el) el.textContent = 'от ' + rub(minP);
+    })();
 
     if (dep === 'spb') {
       var spbCities = citiesFrom(window.__cities || [], FROM_SPB);
@@ -1345,8 +1377,16 @@
       var upd = document.querySelectorAll('[data-updated]');
       upd.forEach(function (el) { el.textContent = fmtDate(data.updated); });
     }).catch(function (err) {
-      if (app && page !== 'how') paintNotFound(app, 'Не удалось загрузить данные', err.message);
       console.error(err);
+      // Нет сети или данные не пришли: вместо голого «не удалось загрузить»
+      // показываем понятную плашку с мини-игрой. Текст остаётся доступным.
+      if (app && page !== 'how') {
+        if (window.TripsOffline && window.TripsOffline.show) {
+          window.TripsOffline.show(app, err && err.message);
+        } else {
+          paintNotFound(app, 'Не удалось загрузить данные', err.message);
+        }
+      }
     });
   }
 
