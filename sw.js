@@ -7,7 +7,7 @@
    - Картинки, CSS, JS: сначала кеш, сеть только при промахе.
    - Нет ни сети, ни кеша: offline.html. */
 
-var VERSION = 'poehali-v2';
+var VERSION = 'poehali-v3';
 var CORE = [
   './',
   './index.html',
@@ -24,7 +24,10 @@ var CORE = [
   './assets/trip-build.js',
   './data/cities.json',
   './data/taxonomy.json',
-  './data/walks.json'
+  './data/walks.json',
+  // Без этого файла карточки прогулок в офлайне остались бы без фотографий:
+  // сами снимки кешируются при первом показе, а список коллажей нужен сразу.
+  './data/walk-collages.json'
 ];
 
 self.addEventListener('install', function (e) {

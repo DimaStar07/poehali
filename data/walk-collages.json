@@ -1,0 +1,572 @@
+{
+ "msk-arbat-patriki": [
+  {
+   "file": "w/300616bff24e32d3.jpg",
+   "place": "Смоленская площадь",
+   "label": "Смоленская площадь",
+   "artist": "А. Жиляков",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C.jpg"
+  },
+  {
+   "file": "w/088d1bcc7d16e934.jpg",
+   "place": "Арбатская площадь",
+   "label": "Арбатская площадь",
+   "artist": "Maksym Kozlenko",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Arbat_District,_Moscow,_Russia_-_panoramio_(66).jpg"
+  },
+  {
+   "file": "w/4f1c37834827369f.jpg",
+   "place": "Улица Воздвиженка",
+   "label": "Улица Воздвиженка",
+   "artist": "User:Dims",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:DomArseniyaMorozova,Moscow,Russia,2004-03-21.jpeg"
+  },
+  {
+   "file": "w/15288bffa3c6690a.jpg",
+   "place": "Патриаршие пруды",
+   "label": "Патриаршие пруды",
+   "artist": "A.Savin",
+   "license": "FAL",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscow_05-2017_img39_Patriarshiy_Pond.jpg"
+  }
+ ],
+ "msk-bulvary": [
+  {
+   "file": "w/ea8cbaf72b9dd93f.jpg",
+   "place": "Гоголевский бульвар",
+   "label": "Гоголевский бульвар",
+   "artist": "Panther",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gogolevsky_boulevard_shot_02.jpg"
+  },
+  {
+   "file": "w/819ae25a730b2ddd.jpg",
+   "place": "Пушкинская площадь",
+   "label": "Пушкинская площадь",
+   "artist": "Kemal KOZBAEV",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%90.%D0%A1.%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D1%83_01.JPG"
+  },
+  {
+   "file": "w/f39b43892f12f1ec.jpg",
+   "place": "Чистые пруды",
+   "label": "Чистый пруд",
+   "artist": "Vasilii Martynov",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Clean_Ponds,_an_Evening,_October_2023.jpg"
+  },
+  {
+   "file": "w/48d9f1009d114084.jpg",
+   "place": "Ивановская горка",
+   "label": "Ивановская горка",
+   "artist": "Anna.Abramovich",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4_2020.jpg"
+  }
+ ],
+ "msk-khram-muzeon": [
+  {
+   "file": "w/ac63024bb9254ccb.jpg",
+   "place": "Дом Пашкова",
+   "label": "Дом Пашкова",
+   "artist": "Диего Дельсо",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Casa_Pashkov,_Mosc%C3%BA,_Rusia,_2016-10-03,_DD_36-37_HDR.jpg"
+  },
+  {
+   "file": "w/2cc28f21e396ccd8.jpg",
+   "place": "Болотная площадь",
+   "label": "Болотная площадь",
+   "artist": "Алексеев С.В",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Panorama_CAD_Moscow_cut.jpg"
+  },
+  {
+   "file": "w/dafb817d2b9d231f.jpg",
+   "place": "Музеон (парк)",
+   "label": "Парк Музеон",
+   "artist": "Dima41",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Parko_Muzeono_en_Moskvo.JPG"
+  },
+  {
+   "file": "w/923a9a02b9ebd835.jpg",
+   "place": "Нескучный сад",
+   "label": "Нескучный сад",
+   "artist": "Akkit",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_architectural_ensemble_in_honor_of_the_800th_anniversary_of_Moscow.jpg"
+  }
+ ],
+ "msk-kolomna": [
+  {
+   "file": "w/acac7687bee7a58f.jpg",
+   "place": "Коломенское",
+   "label": "Коломенское",
+   "artist": "A.Savin",
+   "license": "FAL",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscow_Kolomenskoe_Estate_asv2018-08_img1.jpg"
+  },
+  {
+   "file": "w/84ed3899b787d00f.jpg",
+   "place": "Храм Казанской иконы Божией Матери в Коломенском",
+   "label": "Храм Казанской иконы",
+   "artist": "A.Savin",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kolomenskoe_Our_Lady_of_Kazan_Church.jpg"
+  },
+  {
+   "file": "w/37afa0baaefa6e47.jpg",
+   "place": "Голосов овраг",
+   "label": "Голосов ручей",
+   "artist": "Ludvig14",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kolomenskoye_GolosovRavine_003_9656.jpg"
+  },
+  {
+   "file": "w/f883f2866eef9720.jpg",
+   "place": "Дьяково городище",
+   "label": "Дьяково городище",
+   "artist": "AlixSaz",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Djakovo_settlement.jpg"
+  }
+ ],
+ "msk-kreml-kitay": [
+  {
+   "file": "w/cf65222b08383adc.jpg",
+   "place": "Александровский сад (Москва)",
+   "label": "Александровский сад",
+   "artist": "Минеева Ю",
+   "license": "CC BY-SA 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Alexander_Garden_Gates.JPG"
+  },
+  {
+   "file": "w/4e48ca9ca3d43ec0.jpg",
+   "place": "Большой Москворецкий мост",
+   "label": "Большой Москворецкий мост",
+   "artist": "Андрей Уляшев (mercand)",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%BE%D1%80%D0%B5%D1%86%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D1%81%D1%82.jpg"
+  },
+  {
+   "file": "w/8b44fb26b1e3edbf.jpg",
+   "place": "Никольская улица (Москва)",
+   "label": "Никольская улица",
+   "artist": "Ludvig14",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscow_NikolskayaStreet_F12_(cropped).jpg"
+  },
+  {
+   "file": "w/6728bb4ea4894e55.jpg",
+   "place": "Большой театр",
+   "label": "Большой театр",
+   "artist": "DmitriyGuryanov",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscow-Bolshoi-Theare-1.jpg"
+  }
+ ],
+ "msk-poklonnaya": [
+  {
+   "file": "w/fe18037737e70d97.jpg",
+   "place": "Триумфальные ворота (Москва)",
+   "label": "Триумфальная арка",
+   "artist": "A.Savin",
+   "license": "FAL",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscow_05-2017_img17_Triumphal_Gate.jpg"
+  },
+  {
+   "file": "w/d8ca8363a19a7b13.jpg",
+   "place": "Парк Победы (Москва)",
+   "label": "Парк Победы",
+   "artist": "mos.ru",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cadets_parade_in_Moscow_2015_28.jpg"
+  },
+  {
+   "file": "w/b84d2bc688638f96.jpg",
+   "place": "Музей Победы",
+   "label": "Музей Победы",
+   "artist": "mos.ru",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cadets_parade_in_Moscow_2015_31.jpg"
+  }
+ ],
+ "msk-vdnh-ostankino": [
+  {
+   "file": "w/83f31d868965b5d0.jpg",
+   "place": "Выставка достижений народного хозяйства",
+   "label": "ВДНХ",
+   "artist": "Alexxx1979",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscow._VDNKh_DSC_3753_2350.jpg"
+  },
+  {
+   "file": "w/ac36680256a46649.jpg",
+   "place": "Дружба народов (фонтан)",
+   "label": "Фонтан «Дружба народов»",
+   "artist": "Alina Vozna",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%A4%D0%BE%D0%BD%D1%82%D0%B0%D0%BD_%D0%94%D1%80%D1%83%D0%B6%D0%B1%D1%8B_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BE%D0%B2_%D0%B2_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5.jpg"
+  },
+  {
+   "file": "w/10ad4897b4f0701d.jpg",
+   "place": "Останкино (усадьба)",
+   "label": "Усадьба Останкино",
+   "artist": "A.Savin",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:MoscowTVtower-2009-view06.jpg"
+  },
+  {
+   "file": "w/d0b255c511af7dcb.jpg",
+   "place": "Останкинская телебашня",
+   "label": "Останкинская башня",
+   "artist": "Armineaghayan",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ostankino_Tower,_2015.JPG"
+  }
+ ],
+ "msk-vecher-tsentr": [
+  {
+   "file": "w/819ae25a730b2ddd.jpg",
+   "place": "Пушкинская площадь",
+   "label": "Пушкинская площадь",
+   "artist": "Kemal KOZBAEV",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%90.%D0%A1.%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D1%83_01.JPG"
+  },
+  {
+   "file": "w/b43f152ed78f129f.jpg",
+   "place": "Театральная площадь (Москва)",
+   "label": "Театральная площадь",
+   "artist": "Богдан Митронов-Слоб…",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_panoramio_(14).jpg"
+  },
+  {
+   "file": "w/2b32d93d7d1d1356.jpg",
+   "place": "Манежная площадь (Москва)",
+   "label": "Манежная площадь",
+   "artist": "Олег Токарев",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%B2_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%83_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%B8.jpg"
+  },
+  {
+   "file": "w/898c346665a6dec7.jpg",
+   "place": "Зарядье (парк)",
+   "label": "Парк Зарядье",
+   "artist": "mos.ru",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Zaryadye25.jpg"
+  }
+ ],
+ "msk-velo-luzhniki": [
+  {
+   "file": "w/4b45f022ba5868d3.jpg",
+   "place": "Парк Горького (Москва)",
+   "label": "Парк Горького",
+   "artist": "A.Savin",
+   "license": "FAL",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscow_Gorky_Park_colonnades_viewpoint_08-2016_img1.jpg"
+  },
+  {
+   "file": "w/ead1b2ba65219716.jpg",
+   "place": "Пушкинский мост (Москва)",
+   "label": "Андреевский мост",
+   "artist": "A.Savin",
+   "license": "FAL",
+   "page": "https://commons.wikimedia.org/wiki/File:Moscow_Gorky_Park_Pushkinsky_Bridge_08-2016_img1.jpg"
+  },
+  {
+   "file": "w/b355fa8dc198fe00.jpg",
+   "place": "Москва (река)",
+   "label": "Фрунзенская набережная",
+   "artist": "Зеленовым Антоном",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:View_to_Moscow_river_from_Bolshoy_Moskvoretsky_Bridge.jpg"
+  },
+  {
+   "file": "w/fda11b651f9516db.jpg",
+   "place": "Новодевичий монастырь",
+   "label": "Новодевичий монастырь",
+   "artist": "Ivtorov",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Novodevichy_Convent_in_Moscow.jpg"
+  }
+ ],
+ "msk-zamoskvorechye": [
+  {
+   "file": "w/2cc28f21e396ccd8.jpg",
+   "place": "Болотная площадь",
+   "label": "Болотная площадь",
+   "artist": "Алексеев С.В",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Panorama_CAD_Moscow_cut.jpg"
+  },
+  {
+   "file": "w/54bb4935bde35a71.jpg",
+   "place": "Лаврушинский переулок",
+   "label": "Лаврушинский переулок",
+   "artist": "Canon Flarx",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lavrushinsky_Lane_1.jpg"
+  },
+  {
+   "file": "w/23381461fa4bdd94.jpg",
+   "place": "Пятницкая улица",
+   "label": "Пятницкая улица",
+   "artist": "Lukdmi",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pyatnitskaya_ulitsa,_Moscow.jpg"
+  },
+  {
+   "file": "w/8b2dc0db33d8428f.jpg",
+   "place": "Донской монастырь",
+   "label": "Донской монастырь",
+   "artist": "Пресс-служба мэра и правительства Москвы",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BD%D1%81%D0%BA%D0%BE%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C._%D0%92%D0%B8%D0%B4_%D1%81_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%B0_(2).jpg"
+  }
+ ],
+ "spb-dvortsovaya-strelka": [
+  {
+   "file": "w/fc48778867169ef8.jpg",
+   "place": "Дворцовая площадь",
+   "label": "Дворцовая площадь",
+   "artist": "Godot13",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Winter_Palace.jpg"
+  },
+  {
+   "file": "w/a59925f73bcc6eb6.jpg",
+   "place": "Дворцовый мост",
+   "label": "Дворцовый мост",
+   "artist": "Florstein",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Palace_Bridge_SPB_(img2).jpg"
+  },
+  {
+   "file": "w/3974cbd07fa12a9d.jpg",
+   "place": "Биржевой мост",
+   "label": "Биржевой мост",
+   "artist": "Florstein",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Birzhevoy_Bridge_SPB_01.jpg"
+  },
+  {
+   "file": "w/ff18294170935f76.jpg",
+   "place": "Летний сад",
+   "label": "Летний сад",
+   "artist": "George Shuklin",
+   "license": "CC BY-SA 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9B%D0%B5%D1%82%D0%BD%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4.jpg"
+  }
+ ],
+ "spb-gavan-sevkabel": [
+  {
+   "file": "w/f1737b8aaac240d5.jpg",
+   "place": "Севкабель Порт",
+   "label": "Севкабель Порт",
+   "artist": "Ev shkl",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B5%D0%B2%D0%BA%D0%B0%D0%B1%D0%B5%D0%BB%D1%8C_%D0%9F%D0%BE%D1%80%D1%82._%D0%9B%D0%B5%D1%82%D0%BE.jpg"
+  },
+  {
+   "file": "w/402cb4451a9bd131.jpg",
+   "place": "Шкиперский мост",
+   "label": "Шкиперский мост",
+   "artist": "Екатерина Борисова",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B0%D0%BB%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D0%B0%D0%B2%D0%B0%D0%BD%D1%8C._%D0%A8%D0%BA%D0%B8%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB,_%D0%A8%D0%BA%D0%B8%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D1%81%D1%82.jpg"
+  },
+  {
+   "file": "w/884ff0369c6fa935.jpg",
+   "place": "Морская набережная (Санкт-Петербург)",
+   "label": "Морская набережная",
+   "artist": "Екатерина Борисова",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D0%BD%D0%B0%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F_(%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3).jpg"
+  },
+  {
+   "file": "w/69a6d53f6dbbec87.jpg",
+   "place": "Прибалтийская площадь",
+   "label": "Прибалтийская площадь",
+   "artist": "Massimilianogalardi",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:San_Pietroburgo-davanti_all%27hotel_5.jpg"
+  }
+ ],
+ "spb-kolomna": [
+  {
+   "file": "w/f795340c671814f9.jpg",
+   "place": "Мариинский дворец (Санкт-Петербург)",
+   "label": "Мариинский дворец",
+   "artist": "DmitriyGuryanov",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:St_Petersburg,_Mariinskiy_Palace.jpg"
+  },
+  {
+   "file": "w/642c08f7509f24fe.jpg",
+   "place": "Поцелуев мост",
+   "label": "Поцелуев мост",
+   "artist": "В. В. Медейко",
+   "license": "CC BY 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:PoceluevMost_29613.jpg"
+  },
+  {
+   "file": "w/5855acc5e7700c0c.jpg",
+   "place": "Николо-Богоявленский морской собор",
+   "label": "Никольский собор",
+   "artist": "Florstein",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nikolsky_Cathedral_SPB_1.jpg"
+  },
+  {
+   "file": "w/07a3c7bc4f97d1f4.jpg",
+   "place": "Сенная площадь (Санкт-Петербург)",
+   "label": "Сенная площадь",
+   "artist": "Anton Vaganov",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sennaya_Square,_view_from_above.jpg"
+  }
+ ],
+ "spb-letny-marsovo": [
+  {
+   "file": "w/ff18294170935f76.jpg",
+   "place": "Летний сад",
+   "label": "Летний сад",
+   "artist": "George Shuklin",
+   "license": "CC BY-SA 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9B%D0%B5%D1%82%D0%BD%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4.jpg"
+  },
+  {
+   "file": "w/a90a5bde342f6a00.jpg",
+   "place": "Мраморный дворец (Санкт-Петербург)",
+   "label": "Мраморный дворец",
+   "artist": "A.Savin",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spb_06-2012_Palace_Embankment_various_01.jpg"
+  },
+  {
+   "file": "w/bf9609ac499a3428.jpg",
+   "place": "Михайловский сад",
+   "label": "Михайловский сад",
+   "artist": "Vyacheslav Bukharov",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mikhaylovsky_Garden_(2026-05-16)_-_0_1.jpg"
+  },
+  {
+   "file": "w/1ae5cf25faef0a4d.jpg",
+   "place": "Гостиный двор (Санкт-Петербург)",
+   "label": "Большой Гостиный Двор",
+   "artist": "Potekhin",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:GostinyDvor.jpg"
+  }
+ ],
+ "spb-neva-vecher": [
+  {
+   "file": "w/933f3c47a3118077.jpg",
+   "place": "Литейный мост",
+   "label": "Литейный мост",
+   "artist": "Florstein",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Liteyny_Bridge_SPB_(img1).jpg"
+  },
+  {
+   "file": "w/b7f9f0f1b6426cd7.jpg",
+   "place": "Прачечный мост",
+   "label": "Прачечный мост",
+   "artist": "Florstein",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Prachechny_Bridge_in_SPB.jpg"
+  },
+  {
+   "file": "w/94f0997b210d657d.jpg",
+   "place": "Троицкий мост (Санкт-Петербург)",
+   "label": "Троицкий мост",
+   "artist": "Florstein",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Trinity_Bridge_in_Saint_Petersburg.jpg"
+  },
+  {
+   "file": "w/a90a5bde342f6a00.jpg",
+   "place": "Мраморный дворец (Санкт-Петербург)",
+   "label": "Мраморный дворец",
+   "artist": "A.Savin",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spb_06-2012_Palace_Embankment_various_01.jpg"
+  }
+ ],
+ "spb-petropavlovka-bereg": [
+  {
+   "file": "w/52e92b99ac57269a.jpg",
+   "place": "Александровский парк (Санкт-Петербург)",
+   "label": "Александровский парк",
+   "artist": "Wolfgang Moroder",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Monument_to_torpedo_boat_%22Stereguschiy_Sain_Petersburg.jpg"
+  },
+  {
+   "file": "w/fd133272c0279a73.jpg",
+   "place": "Петропавловская крепость",
+   "label": "Петропавловская крепость",
+   "artist": "Godot13",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Peter_and_Paul_Fortress_02.jpg"
+  },
+  {
+   "file": "w/70a47e139a2c76e0.jpg",
+   "place": "Кронверкская набережная",
+   "label": "Кронверкская набережная",
+   "artist": "Dezidor",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sankt-Pet%C4%9Brburg_081.jpg"
+  },
+  {
+   "file": "w/ff18294170935f76.jpg",
+   "place": "Летний сад",
+   "label": "Летний сад",
+   "artist": "George Shuklin",
+   "license": "CC BY-SA 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9B%D0%B5%D1%82%D0%BD%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4.jpg"
+  }
+ ],
+ "spb-velo-fontanka": [
+  {
+   "file": "w/dc33bc11c9e31467.jpg",
+   "place": "Пантелеймоновский мост",
+   "label": "Пантелеймоновский мост",
+   "artist": "Florstein",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Panteleymonovsky_bridge.jpg"
+  },
+  {
+   "file": "w/7b533f541c605187.jpg",
+   "place": "Обуховский мост",
+   "label": "Обуховский мост",
+   "artist": "Florstein",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Obukhovsky_Bridge_01.jpg"
+  },
+  {
+   "file": "w/91e5cee821a1223d.jpg",
+   "place": "Садовая улица (Санкт-Петербург)",
+   "label": "Садовая улица",
+   "artist": "Florstein",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sadovaya_Street_Perspective.jpg"
+  },
+  {
+   "file": "w/ff18294170935f76.jpg",
+   "place": "Летний сад",
+   "label": "Летний сад",
+   "artist": "George Shuklin",
+   "license": "CC BY-SA 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9B%D0%B5%D1%82%D0%BD%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4.jpg"
+  }
+ ]
+}

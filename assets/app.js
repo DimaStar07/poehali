@@ -208,6 +208,8 @@
   var CURRENT_MODE = MODE_TRIP;
   var TAX = null;
   var WALKS = [];
+  // Коллажи карточек: slug -> 2–4 фото мест с подписями (data/walk-collages.json).
+  var COLLAGES = {};
 
   function modeOf(dep) {
     return (dep === 'spb' ? FROM_SPB : FROM_MSK);
@@ -296,17 +298,49 @@
     if (w.distanceKm) facts += '<div class="cc-fact"><b>' + String(w.distanceKm).replace('.', ',') + ' км</b><span>путь</span></div>';
     facts += '<div class="cc-fact"><b>' + (w.price > 0 ? 'от ' + rub(w.price) : 'бесплатно') + '</b><span>вход</span></div>';
     return '<a class="city-card" href="' + walkUrl(w.slug) + '">' +
-      '<div class="cc-top cc-photo" style="background:' + esc(w.gradient || 'linear-gradient(135deg,#0E6E5C,#2E9B7E)') + '">' +
-      (w.photo ? '<img class="cc-img" src="assets/img/' + esc(w.photo) + '" alt="' + esc(w.title) + '" loading="lazy" width="640" height="400">' : '') +
-      '<span class="cc-time">' + esc(w.city) + '</span>' +
-      '<span class="cc-badge">прогулка</span>' +
-      '</div>' +
+      walkCardTop(w) +
       '<div class="cc-body">' +
       '<span class="cc-region">' + esc(walkTagsText(w)) + '</span>' +
       '<h2 class="cc-name">' + esc(w.title) + ICONS.arrow + '</h2>' +
       '<p class="cc-what">' + esc(w.lead || '') + '</p>' +
       '<div class="cc-facts">' + facts + '</div>' +
       '</div></a>';
+  }
+
+  // Коллаж из мест маршрута — вместо пустого градиента.
+  //
+  // Фото — это конкретные точки в порядке прогулки, а не «немного Москвы».
+  // Подпись у каждой плитки появляется при наведении, на телефоне — только
+  // у первой: иначе четыре подписи закрывают весь кадр. Под коллажем —
+  // строка «Смоленская площадь · Арбат · …», чтобы человек понял, что увидит,
+  // ещё до клика. Автор и лицензия — в title плитки и на странице прогулки.
+  function walkCollage(w) {
+    var c = COLLAGES[w.slug];
+    if (!c || !c.length) return '';
+    var tiles = c.map(function (p, i) {
+      var credit = p.artist ? (p.artist + (p.license ? ', ' + p.license : '')) : (p.license || '');
+      return '<span class="cw-t"' + (i === 0 ? '' : ' aria-hidden="true"') + '>' +
+        '<img src="assets/img/' + esc(p.file) + '" alt="' + esc(p.label || p.place) + '" loading="lazy" decoding="async" width="200" height="200">' +
+        '<i>' + esc(p.label || p.place) + '</i>' +
+        (credit ? '<u title="' + esc(credit) + '">©</u>' : '') +
+        '</span>';
+    }).join('');
+    var names = c.map(function (p) { return p.label || p.place; });
+    return '<div class="cc-collage" data-n="' + c.length + '" role="img" aria-label="Фотографии по пути: ' + esc(names.join(', ')) + '">' +
+      tiles + '</div>';
+  }
+
+  function walkCardTop(w) {
+    var collage = walkCollage(w);
+    var single = (!collage && w.photo)
+      ? '<img class="cc-img" src="assets/img/' + esc(w.photo) + '" alt="' + esc(w.title) + '" loading="lazy" width="640" height="400">'
+      : '';
+    return '<div class="cc-top cc-photo' + (collage ? ' cc-top-collage' : '') + '" style="background:' +
+      esc(w.gradient || 'linear-gradient(135deg,#0E6E5C,#2E9B7E)') + '">' +
+      single + collage +
+      '<span class="cc-time">' + esc(w.city) + '</span>' +
+      '<span class="cc-badge">прогулка</span>' +
+      '</div>';
   }
 
   // Прогулки: фильтры из таксономии, данные из data/walks.json.
@@ -1206,7 +1240,7 @@
   }
 
   /* ---------- Sidebar ---------- */
-  function citySidebar(data, active) {
+  function citySidebar(data, active, onlyFrom) {
     var side = document.getElementById('citySide');
     if (!side) return;
     // Два города отправления — два блока. Иначе в списке смешаются
@@ -1219,6 +1253,10 @@
     }
     var msk = citiesFrom(data.cities, FROM_MSK);
     var spb = citiesFrom(data.cities, FROM_SPB);
+    // На странице прогулки город отправления уже известен. Показывать рядом
+    // города из другого города — приглашение в тупик: из Петербурга в Тулу
+    // никто не поедет «на выходные».
+    if (onlyFrom === FROM_SPB) { msk = []; } else if (onlyFrom === FROM_MSK) { spb = []; }
     var html = '';
     if (msk.length) html += '<p class="side-group">Из Москвы</p>' + msk.map(link).join('');
     if (spb.length) html += '<p class="side-group">Из Петербурга</p>' + spb.map(link).join('');
@@ -1226,10 +1264,16 @@
 
     var chips = document.getElementById('cityChips');
     if (chips) {
-      chips.innerHTML = data.cities.map(function (c) {
+      var list = chipsList();
+      chips.innerHTML = list.map(function (c) {
         var current = c.slug === active;
         return '<a href="' + cityUrl(c.slug) + '"' + (current ? ' aria-current="page"' : '') + '>' + esc(c.name) + '</a>';
       }).join('');
+    }
+    function chipsList() {
+      if (onlyFrom === FROM_SPB) return citiesFrom(data.cities, FROM_SPB);
+      if (onlyFrom === FROM_MSK) return citiesFrom(data.cities, FROM_MSK);
+      return data.cities;
     }
   }
 
@@ -1249,6 +1293,30 @@
   // Прогулка — тот же маршрут, только без транспорта между городами.
   // Поэтому таймлайн, смета и карта собираются теми же функциями, что
   // и у поездки: stepHTML, dayGroups, printDayTable.
+  // Полоса фотографий на странице прогулки: те же места, что в коллаже,
+  // но крупно и с честной подписью «автор, лицензия» — фотографии чужие,
+  // и это должно быть видно, а не спрятано в метаданные.
+  function walkGallery(w) {
+    var c = COLLAGES[w.slug];
+    if (!c || !c.length) return '';
+    var tiles = c.map(function (p) {
+      var credit = [p.artist, p.license].filter(Boolean).join(', ');
+      return '<figure class="wg-item">' +
+        '<img src="assets/img/' + esc(p.file) + '" alt="' + esc(p.label || p.place) + '" loading="lazy" decoding="async">' +
+        '<figcaption><span>' + esc(p.label || p.place) + '</span>' +
+        (credit ? '<em>' + esc(credit) + '</em>' : '') +
+        '</figcaption></figure>';
+    }).join('');
+    var first = c[0];
+    return '<div class="wg">' +
+      '<div class="wg-head"><h2>Что увидите</h2>' +
+      '<span class="wg-cap">Фотографии мест по маршруту — главные снимки статей Википедии' +
+      (first && first.page ? '. <a href="' + esc(first.page) + '" target="_blank" rel="noopener nofollow">Викисклад</a>' : '') +
+      '</span></div>' +
+      '<div class="wg-grid" data-n="' + c.length + '">' + tiles + '</div>' +
+      '</div>';
+  }
+
   function renderWalk(app, data, slug) {
     var w = null;
     for (var i = 0; i < WALKS.length; i++) if (WALKS[i].slug === slug) { w = WALKS[i]; break; }
@@ -1258,7 +1326,7 @@
     }
     var from = w.city === FROM_SPB ? FROM_SPB : FROM_MSK;
     paintDepartureBar(from, MODE_WALK);
-    citySidebar(data, '');
+    citySidebar(data, '', from);
 
     var groups = dayGroups(w.steps || []);
     var dayLabels = w.dayLabels || {};
@@ -1319,7 +1387,9 @@
       '<button class="btn" type="button" id="pdfBtn">' + ICONS.print + 'Скачать PDF</button>' +
       '<a class="btn ghost" href="' + homeUrl() + '">Все прогулки</a>' +
       '<span class="hint">PDF открывается через «Печать» → «Сохранить как PDF»</span>' +
-      '</div></header>' +
+      '</div>' +
+      walkGallery(w) +
+      '</header>' +
 
       '<div class="rt-grid" data-days="1">' +
       '<div class="rt-main">' + (days || '<div class="empty"><p>Таймлайн этой прогулки ещё собирается.</p></div>') +
@@ -1354,7 +1424,11 @@
       .catch(function () { TAX = null; });
     var walksReady = getJSON('data/walks.json').then(function (w) { WALKS = (w && w.walks) || []; })
       .catch(function () { WALKS = []; });
-    Promise.all([taxReady, walksReady]).then(function () {
+    // Коллажи необязательны: если файла нет, карточки просто останутся
+    // с градиентом, а не с битыми картинками.
+    var collagesReady = getJSON('data/walk-collages.json').then(function (c) { COLLAGES = c || {}; })
+      .catch(function () { COLLAGES = {}; });
+    Promise.all([taxReady, walksReady, collagesReady]).then(function () {
       return getJSON('data/cities.json');
     }).then(function (data) {
       if (page === 'home') {
