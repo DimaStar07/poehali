@@ -60,6 +60,7 @@
   }
 
   var SITE = 'https://dimastar07.github.io/poehali/';
+  var PUBLIC_URL = SITE.replace(/\/$/, '');
 
   // Красивые адреса: /gorod/tula/ и /marshrut/tula-1d/.
   // Строим от корня сайта, чтобы работать и в корне, и в подпапке /poehali/.
@@ -110,6 +111,22 @@
     og('og:url', url);
     if (opts.title) og('og:title', opts.title);
     if (opts.description) og('og:description', opts.description);
+    // Превью ссылки: у каждой страницы своя обложка из мест этого маршрута.
+    // Имя совпадает с ключами data/og-ключи (scripts/build-og-images.mjs).
+    if (opts.ogKey) {
+      var root = siteRoot();
+      var imgUrl = location.origin + root + 'assets/og/' + opts.ogKey + '.jpg';
+      og('og:image', imgUrl);
+      og('og:image:width', '1200');
+      og('og:image:height', '630');
+      var tw = document.querySelector('meta[name="twitter:image"]');
+      if (!tw) {
+        tw = document.createElement('meta');
+        tw.setAttribute('name', 'twitter:image');
+        document.head.appendChild(tw);
+      }
+      tw.setAttribute('content', imgUrl);
+    }
   }
 
   // Страницы лежат во вложенных папках (/gorod/tula/), поэтому все пути
@@ -292,8 +309,7 @@
     return out.join(' · ');
   }
 
-  function walkCard(w) {
-    var facts = '';
+  function walkCard(w) {    var facts = '';
     if (w.durationMin) facts += '<div class="cc-fact"><b>' + hm(w.durationMin) + '</b><span>идти</span></div>';
     if (w.distanceKm) facts += '<div class="cc-fact"><b>' + String(w.distanceKm).replace('.', ',') + ' км</b><span>путь</span></div>';
     facts += '<div class="cc-fact"><b>' + (w.price > 0 ? 'от ' + rub(w.price) : 'бесплатно') + '</b><span>вход</span></div>';
@@ -508,12 +524,17 @@
     var spbCount = citiesFrom(window.__cities || [], FROM_SPB).length;
     var mskCount = citiesFrom(window.__cities || [], FROM_MSK).length;
     document.title = dep === 'spb'
-      ? 'Куда на выходные из Петербурга — маршруты по часам и сметой | Поехали'
-      : 'Куда на выходные из Москвы — маршруты по часам и сметой | Поехали';
+      ? 'Выходные из Петербурга: маршруты по часам | Поехали'
+      : 'Выходные из Москвы: маршруты по часам | Поехали';
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', dep === 'spb'
       ? spbCount + ' ' + plural(spbCount, 'город', 'города', 'городов') + ' из Петербурга с маршрутами по часам: во сколько выйти, на каком поезде и сколько это стоит. Остальные — через нейросеть.'
       : mskCount + ' ' + plural(mskCount, 'город', 'города', 'городов') + ' из Москвы с маршрутами по часам: во сколько выйти, на каком поезде, что делать в 14:20 и сколько это стоит. Без регистрации.');
+    setMeta({
+      title: document.title,
+      description: md ? md.getAttribute('content') : '',
+      ogKey: 'home'
+    });
 
     var eyebrow = document.getElementById('heroEyebrow');
     var title = document.getElementById('heroTitle');
@@ -836,7 +857,8 @@
     document.title = cityTitle;
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', cityDesc);
-    setMeta({ title: cityTitle, description: cityDesc });
+    setMeta({ title: cityTitle, description: cityDesc, ogKey: 'gorod-' + c.slug });
+    injectCityLD(c);
 
     var ready = c.routes.filter(function (r) { return r.status === 'ready'; });
     var durRows = c.routes.map(function (r) {
@@ -906,11 +928,16 @@
       var rFrom = r.from || FROM_MSK;
       var rWhere = rFrom === FROM_SPB ? 'из Петербурга' : 'из Москвы';
       paintDepartureBar(rFrom);
-      document.title = r.title + ': расписание по часам и смета | Поехали';
+      // «Тверь за один день из Петербурга: расписание по часам и смета»
+      // вместе с «| Поехали» не влезает в 60 знаков выдачи — город уезжает
+      // за многоточие. Город отправления уже виден в крошках и в шапке,
+      // поэтому в title он коротко: «из СПб».
+      var titleCity = r.title.replace(/ из Петербурга$/, ' из СПб');
+      document.title = titleCity + ': по часам и смета | Поехали';
       var routeDesc = r.title + ' по часам: транспорт с номерами, смета от ' + r.totalFrom + ' ₽, карта и совет, что вычеркнуть, если отстаёте.';
       var md = document.querySelector('meta[name="description"]');
       if (md) md.setAttribute('content', routeDesc);
-      setMeta({ title: r.title, description: routeDesc });
+      setMeta({ title: r.title, description: routeDesc, ogKey: 'marshrut-' + r.slug });
       injectTripLD(r, city);
 
       citySidebar(data, city.slug);
@@ -935,6 +962,60 @@
   // Разметка для поиска. Раньше каждый шаг был TouristAttraction — включая
   // «Поезд 713Г домой» и «Обед». По схеме itinerary — это упорядоченный
   // список пунктов, и у каждого свой тип: транспорт, еда, место.
+  // Обрезать по границе слова, а не посреди слова. Многоточие съедает
+  // один знак, поэтому предел чуть меньше целевого.
+  function clip(text, max) {
+    var t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (t.length <= max) return t;
+    var cut = t.slice(0, max - 1);
+    var sp = cut.lastIndexOf(' ');
+    if (sp > max * 0.6) cut = cut.slice(0, sp);
+    return cut.replace(/[,;:.\-—–\s]+$/, '') + '…';
+  }
+
+  // Общий помощник: один блок JSON-LD на страницу.
+  function injectLD(ld) {
+    var old = document.querySelector('script[data-ld="page"]');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.setAttribute('data-ld', 'page');
+    el.textContent = JSON.stringify(ld);
+    document.head.appendChild(el);
+  }
+
+  // Хлебные крошки — не только для красоты в выдаче: у прогулок и городов
+  // раньше не было никакой разметки, и поисковик видел просто текст.
+  function crumbLD(items) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: items.map(function (it, i) {
+        return {
+          '@type': 'ListItem',
+          position: i + 1,
+          name: it.name,
+          item: it.url
+        };
+      })
+    };
+  }
+
+  function placeLD(name, description, photo, opts) {
+    var o = opts || {};
+    var ld = {
+      '@context': 'https://schema.org',
+      '@type': 'TouristAttraction',
+      name: name,
+      description: description,
+      address: { '@type': 'PostalAddress', addressCountry: 'RU', addressLocality: o.city || '' },
+      isAccessibleForFree: o.free !== false
+    };
+    if (photo) ld.image = photo;
+    if (o.geo) ld.geo = { '@type': 'GeoCoordinates', latitude: o.geo[1], longitude: o.geo[0] };
+    return ld;
+  }
+
   function injectTripLD(r, city) {
     var LD_TYPE = {
       transport: 'TaxiService',
@@ -967,10 +1048,98 @@
       offers: { '@type': 'Offer', price: r.totalFrom, priceCurrency: 'RUB' },
       provider: { '@type': 'Organization', name: 'Поехали' }
     };
-    var el = document.createElement('script');
-    el.type = 'application/ld+json';
-    el.textContent = JSON.stringify(ld);
-    document.head.appendChild(el);
+    injectLD(ld);
+    var crumbs = crumbLD([
+      { name: 'Главная', url: PUBLIC_URL + '/' },
+      { name: city.name, url: PUBLIC_URL + '/gorod/' + city.slug + '/' },
+      { name: r.title, url: PUBLIC_URL + '/marshrut/' + r.slug + '/' }
+    ]);
+    var el2 = document.createElement('script');
+    el2.type = 'application/ld+json';
+    el2.setAttribute('data-ld', 'crumbs');
+    el2.textContent = JSON.stringify(crumbs);
+    document.head.appendChild(el2);
+  }
+
+  // Прогулка: маршрут + его точки. У прогулок разметки не было вообще,
+  // хотя это самый «гуглимый» тип страницы — «что посмотреть в Коломне».
+  function injectWalkLD(w) {
+    var places = (w.steps || []).filter(function (s) { return s.type !== 'walk'; });
+    var ld = {
+      '@context': 'https://schema.org',
+      '@type': 'TouristTrip',
+      name: w.title,
+      description: w.lead,
+      touristType: 'самостоятельная прогулка',
+      itinerary: {
+        '@type': 'ItemList',
+        numberOfItems: places.length,
+        itemListElement: places.map(function (s, i) {
+          return {
+            '@type': 'ListItem',
+            position: i + 1,
+            item: placeLD(s.title, s.note || '', null, {
+              city: w.city,
+              free: !(s.price > 0)
+            })
+          };
+        })
+      },
+      provider: { '@type': 'Organization', name: 'Поехали' }
+    };
+    if (w.distanceKm) ld.distance = { '@type': 'QuantitativeValue', value: w.distanceKm, unitCode: 'KMT' };
+    if (w.durationMin) ld.timeRequired = 'PT' + Math.round(w.durationMin) + 'M';
+    if (!(w.price > 0)) ld.isAccessibleForFree = true;
+    injectLD(ld);
+
+    var el2 = document.createElement('script');
+    el2.type = 'application/ld+json';
+    el2.setAttribute('data-ld', 'crumbs');
+    el2.textContent = JSON.stringify(crumbLD([
+      { name: 'Главная', url: PUBLIC_URL + '/' },
+      { name: 'Прогулки', url: PUBLIC_URL + '/' },
+      { name: w.title, url: PUBLIC_URL + '/progulka/' + w.slug + '/' }
+    ]));
+    document.head.appendChild(el2);
+  }
+
+  // Город-направление: «Тула — маршрут на 1 день».
+  function injectCityLD(c) {
+    var ld = {
+      '@context': 'https://schema.org',
+      '@type': 'TouristDestination',
+      name: c.name,
+      description: c.intro || c.oneDay || '',
+      touristType: 'поездка на выходные',
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'RU',
+        addressLocality: c.name,
+        addressRegion: c.region || ''
+      }
+    };
+    if (c.photo) ld.image = PUBLIC_URL + '/assets/img/' + c.photo;
+    if (c.coords) {
+      var ll = String(c.coords).split(',');
+      if (ll.length === 2) {
+        ld.geo = { '@type': 'GeoCoordinates', longitude: Number(ll[0]), latitude: Number(ll[1]) };
+      }
+    }
+    if (c.routes && c.routes.length) {
+      ld.includesAttraction = c.routes.filter(function (r) { return r.status === 'ready'; }).map(function (r) {
+        return { '@type': 'TouristTrip', name: r.title || c.name, url: PUBLIC_URL + '/marshrut/' + r.slug + '/' };
+      });
+    }
+    injectLD(ld);
+
+    var el2 = document.createElement('script');
+    el2.type = 'application/ld+json';
+    el2.setAttribute('data-ld', 'crumbs');
+    el2.textContent = JSON.stringify(crumbLD([
+      { name: 'Главная', url: PUBLIC_URL + '/' },
+      { name: c.name, url: PUBLIC_URL + '/gorod/' + c.slug + '/' }
+    ]));
+    document.head.appendChild(el2);
   }
 
   function stepHTML(s) {
@@ -1362,11 +1531,20 @@
         '<div class="map-cap"><span>Зелёная линия — путь по тротуарам, точки — остановки. Клик открывает Яндекс Карты.</span><span>Схема, не навигация</span></div></section>';
     }
 
-    document.title = w.title + ' — прогулка по ' + (from === FROM_SPB ? 'Петербургу' : 'Москве') + ' | Поехали';
-    var desc = (w.lead || w.title) + ' — ' + hm(w.durationMin) + ', ' + String(w.distanceKm || '').replace('.', ',') + ' км. По часам, с картой и сметой.';
+    // «Прогулка по Москве» в title висит в конце и вытесняет название:
+    // в выдаче важнее «о чём», а город виден в крошках. Короткий хвост.
+    // В выдаче важнее «о чём», чем «прогулка по Москве»: город виден в крошках
+    // и в eyebrow. titleShort уже короткий, режем только если его нет.
+    document.title = clip(w.titleShort || w.title, 40) + ' — прогулка | Поехали';
+    // Описание до 155 знаков: Гугл показывает примерно столько, остальное
+    // обрезает многоточием. Раньше сюда шёл весь вводный абзац (300–480
+    // знаков), и в выдаче обрубок кончался на полуслове.
+    var desc = clip(w.lead || w.title, 118) + ' — ' + hm(w.durationMin) +
+      (w.distanceKm ? ', ' + String(w.distanceKm).replace('.', ',') + ' км' : '') + '.';
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', desc);
-    setMeta({ title: w.title, description: desc });
+    setMeta({ title: w.title, description: desc, ogKey: 'progulka-' + w.slug });
+    injectWalkLD(w);
 
     app.innerHTML =
       '<nav class="crumbs" aria-label="Хлебные крошки"><a href="' + homeUrl() + '">Главная</a>' +

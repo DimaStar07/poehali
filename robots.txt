@@ -4,3 +4,6 @@ Allow: /
 Sitemap: https://dimastar07.github.io/poehali/sitemap.xml
 # Машинный каталог для ИИ-поисковиков и агентов
 # https://dimastar07.github.io/poehali/llms.txt
+
+# Лента новых прогулок и маршрутов (агрегаторы, читалки, боты)
+# https://dimastar07.github.io/poehali/rss.xml

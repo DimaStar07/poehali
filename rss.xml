@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+<title>Поехали — маршруты по часам</title>
+<link>https://dimastar07.github.io/poehali/</link>
+<description>Куда поехать на выходные из Москвы и Петербурга: расписание по часам, номера поездов, смета до рубля. И прогулки по городу без вокзала.</description>
+<language>ru-ru</language>
+<lastBuildDate>Sun, 13 Dec 2026 21:32:57 GMT</lastBuildDate>
+<generator>scripts/build-rss.mjs</generator>
+<image><url>https://dimastar07.github.io/poehali/assets/og/home.jpg</url><title>Поехали</title><link>https://dimastar07.github.io/poehali/</link></image>
+<atom:link href="https://dimastar07.github.io/poehali/rss.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Арбат, Патриаршие и переулки Пресни</title>
+<link>https://dimastar07.github.io/poehali/progulka/msk-arbat-patriki/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/msk-arbat-patriki/</guid>
+<pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Старый Арбат целиком — от Смоленской площади до Арбатской, потом по Воздвиженке и Малая Бронная в Патриаршие пруды. Пешеходная улица с XVIII века, дом Муравьёва-Апостола и квартиры, где жили поэты и художники, а финиш — тот самый пруд, где у Булгакова начинался роман. Четыре с половиной километра, половина — пешеходные.
+
+Москва · 3 ч 03 мин · 4,6 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/300616bff24e32d3.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/300616bff24e32d3.jpg" medium="image"/>
+</item>
+<item>
+<title>Бульварное кольцо: от Гоголевского до Хитровки</title>
+<link>https://dimastar07.github.io/poehali/progulka/msk-bulvary/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/msk-bulvary/</guid>
+<pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Почти весь Бульварное кольцо с запада на восток: Гоголевский, Никитский, Тверской, Страстной, Чистопрудный. Под липами, мимо старых усадеб, с выходом в переулки Ивановской горки — к Хитровке, самому мрачному месту старой Москвы. Восемь километров тени и истории, где каждый бульвар — отдельная эпоха.
+
+Москва · 5 ч 09 мин · 8,5 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/ea8cbaf72b9dd93f.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/ea8cbaf72b9dd93f.jpg" medium="image"/>
+</item>
+<item>
+<title>Храм Христа Спасителя, Патриарший мост и Музеон</title>
+<link>https://dimastar07.github.io/poehali/progulka/msk-khram-muzeon/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/msk-khram-muzeon/</guid>
+<pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>От Дома Пашкова через Волхонку к Храму Христа Спасителя, по Патриаршему мосту на Берсеневку, дальше по набережным Москвы-реки в парк искусств «Музеон», к Новой Третьяковке и Парку Горького с выходом в Нескучный сад. Семь километров вдоль воды — самая зелёная и открытая линия в центре, по которой можно идти и час, и целый день.
+
+Москва · 4 ч 27 мин · 6,7 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/ac63024bb9254ccb.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/ac63024bb9254ccb.jpg" medium="image"/>
+</item>
+<item>
+<title>Коломенское: Вознесение, дворец и Дьяково городище</title>
+<link>https://dimastar07.github.io/poehali/progulka/msk-kolomna/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/msk-kolomna/</guid>
+<pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Музей-заповедник Коломенское целиком: от храма Вознесения XVI века, первого каменного шатрового храма на Руси, через Казанскую церковь и Голландский домик Петра I к деревянному дворцу царя Алексея Михайловича и дальше в Дьяково городище на краю оврага. Шесть километров по огромному парку над Москвой-рекой, где почти нет городского шума.
+
+Москва · 3 ч 40 мин · 6,4 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/acac7687bee7a58f.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/acac7687bee7a58f.jpg" medium="image"/>
+</item>
+<item>
+<title>Кремль, Красная площадь и Китай-город насквозь</title>
+<link>https://dimastar07.github.io/poehali/progulka/msk-kreml-kitay/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/msk-kreml-kitay/</guid>
+<pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>От Александровского сада вдоль кремлёвской стены через Красную площадь, мимо Покровского собора и Москворецкого моста в новый парк Зарядье, потом по древним улицам Китай-города — Варварке, Ильинке, Никольской — до Лубянки, и финиш у Большого театра. Пять километров камня, на которых лежит вся история города: от XIV века до парящего моста, открытого в 2017-м.
+
+Москва · 4 ч 18 мин · 5,1 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/cf65222b08383adc.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/cf65222b08383adc.jpg" medium="image"/>
+</item>
+<item>
+<title>Поклонная гора: Триумфальная арка и Парк Победы</title>
+<link>https://dimastar07.github.io/poehali/progulka/msk-poklonnaya/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/msk-poklonnaya/</guid>
+<pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Короткая прогулка по Кутузовскому проспекту: от Триумфальной арки, поставленной в честь победы 1812 года, по аллее мира в Парк Победы и к Музею Победы на Поклонной горе. Два километра, но по дороге — монументы, фонтаны и один из самых широких видов на запад Москвы.
+
+Москва · 1 ч 36 мин · 2 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/fe18037737e70d97.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/fe18037737e70d97.jpg" medium="image"/>
+</item>
+<item>
+<title>ВДНХ, фонтан «Дружба народов» и Останкино</title>
+<link>https://dimastar07.github.io/poehali/progulka/msk-vdnh-ostankino/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/msk-vdnh-ostankino/</guid>
+<pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>От главного входа ВДНХ по Центральной аллее мимо павильонов и фонтана «Дружба народов», затем через парк Останкино к усадьбе Шереметевых и обратно к Останкинской башне. Почти пять километров по самому парадному месту северной Москвы: сталинский ампир, золотые фонтаны и деревянный классицизм усадьбы.
+
+Москва · 2 ч 59 мин · 4,6 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/83f31d868965b5d0.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/83f31d868965b5d0.jpg" medium="image"/>
+</item>
+<item>
+<title>Москва после заката: Тверская, Красная площадь, Зарядье</title>
+<link>https://dimastar07.github.io/poehali/progulka/msk-vecher-tsentr/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/msk-vecher-tsentr/</guid>
+<pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Короткая вечерняя прогулка по центру: от Пушкинской площади по Тверской вниз, через Театральную и Манежную к Красной площади, где подсвечены Кремль и собор, и финиш в Зарядье с видом на реку. Три с половиной километра огней — лучший способ увидеть город, когда стемнело и толпа схлынула.
+
+Москва · 2 ч 23 мин · 3,4 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/819ae25a730b2ddd.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/819ae25a730b2ddd.jpg" medium="image"/>
+</item>
+<item>
+<title>На велосипеде по набережным: Парк Горького, Лужники, Новодевичий</title>
+<link>https://dimastar07.github.io/poehali/progulka/msk-velo-luzhniki/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/msk-velo-luzhniki/</guid>
+<pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Велосипедный маршрут по южному берегу: из Парка Горького через Нескучный сад, по Пушкинскому мосту, вдоль Фрунзенской набережной до Лужников и дальше к Новодевичьему монастырю. Почти вся дорога — по набережным и парковым аллеям, без машин. Девять километров в одну сторону, обратно можно вернуться тем же путём или электричкой от Лужников.
+
+Москва · 2 ч 56 мин · 9,3 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/4b45f022ba5868d3.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/4b45f022ba5868d3.jpg" medium="image"/>
+</item>
+<item>
+<title>Замоскворечье: Балчуг, Пятницкая и Донской монастырь</title>
+<link>https://dimastar07.github.io/poehali/progulka/msk-zamoskvorechye/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/msk-zamoskvorechye/</guid>
+<pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>От Болотной площади через Балчуг и Лаврушинский переулок, где стоит Третьяковка, вглубь Замоскворечья по Пятницкой и Большой Ордынке — к Донскому монастырю. Купеческие дома, храмы XVII века, самая старая улица района и тихий монастырь в конце. Почти семь километров по местам, где московская жизнь шла без глянца.
+
+Москва · 3 ч 53 мин · 6,9 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/2cc28f21e396ccd8.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/2cc28f21e396ccd8.jpg" medium="image"/>
+</item>
+<item>
+<title>Дворцовая, Сенатская и Стрелка: центр насквозь</title>
+<link>https://dimastar07.github.io/poehali/progulka/spb-dvortsovaya-strelka/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/spb-dvortsovaya-strelka/</guid>
+<pubDate>Wed, 09 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Полдня по самому центру: Дворцовая площадь с Александовской колонной, Медный всадник на Сенатской, Исаакий, Дворцовый мост через Неву, Кунсткамера и Стрелка Васильевского острова. Дальше по Университетской набережной и через Биржевой и Троицкий мосты — к Марсову полю и Летнему саду. Всё под открытым небом и бесплатно, но идти много: 9,5 км.
+
+Санкт-Петербург · 5 ч 29 мин · 7,8 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/fc48778867169ef8.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/fc48778867169ef8.jpg" medium="image"/>
+</item>
+<item>
+<title>Севкабель, Гавань и морская набережная</title>
+<link>https://dimastar07.github.io/poehali/progulka/spb-gavan-sevkabel/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/spb-gavan-sevkabel/</guid>
+<pubDate>Wed, 09 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Западная оконечность Васильевского острова: старый заводской квартал, кирпичные цеха, пространство Севкабель, Шкиперский проток и Морская набережная с открытым заливом. Четыре часа, много воды и ветра — это не парадный Петербург, а его порт.
+
+Санкт-Петербург · 4 ч 28 мин · 8,7 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/f1737b8aaac240d5.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/f1737b8aaac240d5.jpg" medium="image"/>
+</item>
+<item>
+<title>Коломна: Новая Голландия, Поцелуев мост и Никольский сад</title>
+<link>https://dimastar07.github.io/poehali/progulka/spb-kolomna/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/spb-kolomna/</guid>
+<pubDate>Wed, 09 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Самая тихая часть центра — и самая насыщенная: остров Новая Голландия в кирпичных складах, Поцелуев мост с приметой, Львиный мост, Мариинский театр, Никольский морской собор с садом и домами причта, старый Крюков канал и финиш на Сенной. Пять часов, почти без туристов.
+
+Санкт-Петербург · 4 ч 43 мин · 7,3 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/f795340c671814f9.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/f795340c671814f9.jpg" medium="image"/>
+</item>
+<item>
+<title>Летний сад, Марсово поле и Михайловский замок</title>
+<link>https://dimastar07.github.io/poehali/progulka/spb-letny-marsovo/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/spb-letny-marsovo/</guid>
+<pubDate>Wed, 09 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Полдня в треугольнике за Дворцовой: Летний сад с дворцом Петра, Мраморный дворец, Вечный огонь на Марсовом поле, Михайловский сад и замок, из которого Павел I отправил город в немилость. Заканчиваем на Невском у Гостиного двора. Без музеев и билетов — только город.
+
+Санкт-Петербург · 4 ч 04 мин · 3,8 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/ff18294170935f76.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/ff18294170935f76.jpg" medium="image"/>
+</item>
+<item>
+<title>Нева после заката: Литейный, Кутузов и Троицкий</title>
+<link>https://dimastar07.github.io/poehali/progulka/spb-neva-vecher/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/spb-neva-vecher/</guid>
+<pubDate>Wed, 09 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Вечерняя прогулка вдоль Невы в центре: Литейный мост, набережная Кутузова у Летнего сада, Прачечный мост, Троицкий мост с видом на Петропавловку, Марсово поле с Вечным огнём и Мраморный дворец. Оба моста освещены, фонари есть на всём пути — в темноте идти не страшно.
+
+Санкт-Петербург · 2 ч 38 мин · 3,2 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/933f3c47a3118077.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/933f3c47a3118077.jpg" medium="image"/>
+</item>
+<item>
+<title>Петропавловка, Кронверкская набережная и Артиллерийский остров</title>
+<link>https://dimastar07.github.io/poehali/progulka/spb-petropavlovka-bereg/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/spb-petropavlovka-bereg/</guid>
+<pubDate>Wed, 09 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Крепость снаружи, без музеев: Александровский парк, Иоанновский мост — первый мост города, стены и шпиль Петропавловского собора, Кронверкская набережная и Артиллерийский остров. Потом через Троицкий мост к Летнему саду. Четыре часа на берегу, где начинался Петербург.
+
+Санкт-Петербург · 3 ч 46 мин · 4,8 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/52e92b99ac57269a.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/52e92b99ac57269a.jpg" medium="image"/>
+</item>
+<item>
+<title>На велосипеде по Фонтанке до Сенной</title>
+<link>https://dimastar07.github.io/poehali/progulka/spb-velo-fontanka/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/progulka/spb-velo-fontanka/</guid>
+<pubDate>Wed, 09 Dec 2026 06:00:00 GMT</pubDate>
+<category>Прогулки</category>
+<description>Весь маршрут по твоей идее: от Летнего сада и Пантелеймоновского моста вниз по Фонтанке до самого устья — мимо Аничкова моста, Семёновского, Обуховского, Измайловского, Египетского и Калинкина. Потом через Покровскую и Сенную, по Садовой к бывшему почтамту, через Банковский мост и обратно к Марсову полю и Летнему саду. 18,8 км по велосипедному роутеру, без Троицкого моста и крепости — там с велосипедом не пройти.
+
+Санкт-Петербург · 4 ч 43 мин · 18,7 км · бесплатно</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/w/dc33bc11c9e31467.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/w/dc33bc11c9e31467.jpg" medium="image"/>
+</item>
+<item>
+<title>Тула за один день</title>
+<link>https://dimastar07.github.io/poehali/marshrut/tula-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/tula-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Ближайший к Москве большой город с настоящей историей: кремль XVI века, музей оружия в форме шлема и набережная, которую отремонтировали так, что там хочется гулять. Дорога занимает меньше, чем дорога до работы в пробке.
+
+От 3469 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/tula.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/tula.jpg" medium="image"/>
+</item>
+<item>
+<title>Калуга за один день</title>
+<link>https://dimastar07.github.io/poehali/marshrut/kaluga-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/kaluga-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Калуга — город, где Циолковский работал учителем, а теперь стоит один из лучших музеев космонавтики в стране. Центр цельный, купеческий, с каменным мостом через овраг.
+
+От 3409 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/kaluga.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/kaluga.jpg" medium="image"/>
+</item>
+<item>
+<title>Тверь за один день</title>
+<link>https://dimastar07.github.io/poehali/marshrut/tver-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/tver-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Самая близкая к Москве «настоящая» поездка на день: меньше двух часов, и вы на Волге. Тверь пострадала в войну, но набережная, Путевой дворец и купеческие кварталы дают понятие о губернском городе.
+
+От 3428 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/tver.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/tver.jpg" medium="image"/>
+</item>
+<item>
+<title>Рязань за один день</title>
+<link>https://dimastar07.github.io/poehali/marshrut/ryazan-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/ryazan-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Рязань недооценивают: кремль стоит на валу над Трубежем, внутри — Успенский собор с огромным иконостасом, а центр — купеческая Почтовая улица с почти нетронутой застройкой.
+
+От 3777 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/ryazan.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/ryazan.jpg" medium="image"/>
+</item>
+<item>
+<title>Владимир за один день</title>
+<link>https://dimastar07.github.io/poehali/marshrut/vladimir-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/vladimir-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Владимир — это домонгольская Русь в подлиннике: белокаменные соборы XII века и Золотые ворота стоят на своих местах. Город компактный, всё главное — в радиусе километра.
+
+От 4152 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/vladimir.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/vladimir.jpg" medium="image"/>
+</item>
+<item>
+<title>Ярославль за один день</title>
+<link>https://dimastar07.github.io/poehali/marshrut/yaroslavl-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/yaroslavl-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Первый город Золотого кольца по размеру и количеству всего: тысячелетний центр целиком в списке ЮНЕСКО, набережная Волги тянется на километры, а фресок хватит на неделю.
+
+От 4453 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/yaroslavl.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/yaroslavl.jpg" medium="image"/>
+</item>
+<item>
+<title>Суздаль за один день</title>
+<link>https://dimastar07.github.io/poehali/marshrut/suzdal-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/suzdal-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Суздаль — город без промышленности и почти без асфальта в центре: 200 гектаров заповедника, 30+ церквей и монастырей. Приезжать лучше в будний день, в выходные на Торговой площади плотно.
+
+От 3826 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/suzdal.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/suzdal.jpg" medium="image"/>
+</item>
+<item>
+<title>Кострома за один день</title>
+<link>https://dimastar07.github.io/poehali/marshrut/kostroma-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/kostroma-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Кострома — город, который построили по генеральному плану: веер улиц от Сусанинской площади. Ипатьевский монастырь — место, где начиналась династия Романовых, и главная причина ехать.
+
+От 5219 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/kostroma.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/kostroma.jpg" medium="image"/>
+</item>
+<item>
+<title>Нижний Новгород за два дня</title>
+<link>https://dimastar07.github.io/poehali/marshrut/nizhny-2d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/nizhny-2d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Нижний — самый удобный вариант «на два дня»: четыре часа Ласточкой, и вы в городе с кремлём на горе, самой длинной лестницей на Волге и лучшей в стране отреставрированной набережной.
+
+От 9654 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/nizhny.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/nizhny.jpg" medium="image"/>
+</item>
+<item>
+<title>Казань за два дня</title>
+<link>https://dimastar07.github.io/poehali/marshrut/kazan-2d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/kazan-2d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Казань — единственный город в списке, куда ехать поездом долго: 11–13 часов. Зато это другая страна внутри России: кремль с мечетью Кул-Шариф, татарская кухня и Старо-Татарская слобода.
+
+От 12390 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/kazan.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/kazan.jpg" medium="image"/>
+</item>
+<item>
+<title>Выборг за один день из Петербурга</title>
+<link>https://dimastar07.github.io/poehali/marshrut/spb-vyborg-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/spb-vyborg-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Час Ласточкой — и вы в городе, который был шведским, финским и только потом русским: замок XIV века на острове, булыжные улицы, парк Монрепо на скалах над заливом. Ближе «заграницы» из Петербурга нет.
+
+От 3670 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/vyborg.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/vyborg.jpg" medium="image"/>
+</item>
+<item>
+<title>Псков за один день из Петербурга</title>
+<link>https://dimastar07.github.io/poehali/marshrut/spb-pskov-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/spb-pskov-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Псков старше Москвы на год: кремль на скале над слиянием Великой и Псковы, Троицкий собор, Довмонтов город. История здесь не в витринах, а под ногами — крепостные стены и старые церкви.
+
+От 4077 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/pskov.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/pskov.jpg" medium="image"/>
+</item>
+<item>
+<title>Великий Новгород за один день из Петербурга</title>
+<link>https://dimastar07.github.io/poehali/marshrut/spb-veliky-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/spb-veliky-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Город, с которого начиналась Русь: Софийский собор XI века, памятник «Тысячелетие России», Торговая сторона. Здесь нет суеты, зато есть ощущение, что попал в учебник истории — и всё в пешей доступности.
+
+От 2464 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/veliky.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/veliky.jpg" medium="image"/>
+</item>
+<item>
+<title>Петрозаводск за один день из Петербурга</title>
+<link>https://dimastar07.github.io/poehali/marshrut/spb-petrozavodsk-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/spb-petrozavodsk-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Карелия без машины: Онежская набережная со скульптурами, сталинский вокзал, музей с петроглифами. Водопад Кивач в 80 км — за день с Ласточкой не успеть, и мы это честно пишем, а не обещаем.
+
+От 4153 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/petrozavodsk.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/petrozavodsk.jpg" medium="image"/>
+</item>
+<item>
+<title>Тверь за один день из Петербурга</title>
+<link>https://dimastar07.github.io/poehali/marshrut/spb-tver-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/spb-tver-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Город на Волге, до которого четыре часа Ласточкой: двухъярусная набережная Степана Разина, Путевой дворец Екатерины II, старый Волжский мост. Свой, губернский, с видом на реку — и куда меньше народа, чем на подмосковных направлениях.
+
+От 2793 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/tver.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/tver.jpg" medium="image"/>
+</item>
+<item>
+<title>Москва за один день из Петербурга</title>
+<link>https://dimastar07.github.io/poehali/marshrut/spb-moscow-1d/</link>
+<guid isPermaLink="true">https://dimastar07.github.io/poehali/marshrut/spb-moscow-1d/</guid>
+<pubDate>Sun, 13 Dec 2026 21:32:57 GMT</pubDate>
+<category>Маршруты</category>
+<description>Москва на один день из Петербурга — не безумие, а нормальная поездка на Сапсане: четыре часа туда, четыре обратно, между ними почти полный день. Красная площадь, Третьяковка, парк Горького и метро, которое само по себе музей.
+
+От 4604 ₽ на человека.</description>
+<enclosure url="https://dimastar07.github.io/poehali/assets/img/moscow.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://dimastar07.github.io/poehali/assets/img/moscow.jpg" medium="image"/>
+</item>
+</channel>
+</rss>
