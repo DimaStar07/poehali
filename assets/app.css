@@ -784,3 +784,11 @@ h2.section{font-size:clamp(24px,3.2vw,31px);margin:0 0 8px;letter-spacing:-.028e
 .tb-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none}
 .tb-links a:hover{border-color:var(--accent);color:var(--accent)}
 @media print{.tb-links{display:none!important}}
+/* Блок «рядом ещё»: перелинковка внутри сайта. */
+.near{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.near-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:16px}
+.near-card{display:flex;flex-direction:column;gap:3px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;transition:border-color .15s,transform .15s}
+.near-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.near-card b{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.near-card span{font-size:12.5px;color:var(--muted);line-height:1.45}
+@media print{.near{display:none!important}}

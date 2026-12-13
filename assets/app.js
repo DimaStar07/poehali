@@ -899,7 +899,9 @@
 
       '<div class="btn-row"><a class="btn ghost" href="' + homeUrl() + '">Все города</a>' +
       '<a class="btn" href="' + routeUrl((ready[0] || {}).slug || slug) + '">' +
-      (ready.length ? 'Открыть готовый маршрут' : 'Посмотреть заготовку') + ICONS.arrow + '</a></div>';
+      (ready.length ? 'Открыть готовый маршрут' : 'Посмотреть заготовку') + ICONS.arrow + '</a></div>' +
+      nearSection('Ещё города ' + fromWhere,
+        tripLinks(data, from, 6, c.slug), 'С тем же принципом: туда утром, обратно вечером.');
   }
 
   /* ---------- Маршрут ---------- */
@@ -933,7 +935,13 @@
       // за многоточие. Город отправления уже виден в крошках и в шапке,
       // поэтому в title он коротко: «из СПб».
       var titleCity = r.title.replace(/ из Петербурга$/, ' из СПб');
-      document.title = titleCity + ': по часам и смета | Поехали';
+      var titleTail = ': по часам и смета | Поехали';
+      // «Великий Новгород за один день» + хвост = 64 знака, и в выдаче
+      // многоточие съедает город. «за день» короче на 4 знака и значит то же.
+      if ((titleCity + titleTail).length > 62) {
+        titleCity = titleCity.replace(' за один день', ' за день');
+      }
+      document.title = titleCity + titleTail;
       var routeDesc = r.title + ' по часам: транспорт с номерами, смета от ' + r.totalFrom + ' ₽, карта и совет, что вычеркнуть, если отстаёте.';
       var md = document.querySelector('meta[name="description"]');
       if (md) md.setAttribute('content', routeDesc);
@@ -943,6 +951,19 @@
       citySidebar(data, city.slug);
       app.innerHTML = routeHTML(r, city);
       bindRoute(app, r);
+      // Перелинковка: с маршрута — соседние маршруты того же отправления и
+      // прогулки по городу отправления. Без этого страница — лист в никуда.
+      var nearHost = document.createElement('div');
+      nearHost.className = 'near-host';
+      nearHost.innerHTML =
+        nearSection('Ещё маршруты из ' + whereFrom(rFrom),
+          tripLinks(data, rFrom, 6, city.slug), 'Туда утром, обратно вечером — план на выходные.') +
+        (rFrom === FROM_MSK
+          ? nearSection('Остаться в Москве: прогулки пешком',
+            walksLinks(walksNear({ city: FROM_MSK, slug: '', durationMin: 180 }, 4)),
+            'Если на поезд не хочется: два-три часа по городу.')
+          : '');
+      if (nearHost.innerHTML) app.appendChild(nearHost);
       if (window.TripsBuild && city.routes.some(function (x) { return x.slug === slug; })) {
         var tb = document.createElement('div');
         tb.id = 'tripBuildSlot';
@@ -1408,6 +1429,59 @@
       '<p class="print-only" style="margin-top:18px;font-size:9pt;color:#333">Распечатано с сайта «Поехали». Данные на ' + fmtDate(data.updated) + '. Цены — информация, не оферта.</p>';
   }
 
+  /* ---------- Перелинковка ---------- */
+  // Внутренние ссылки — бесплатный способ показать поиску, что на сайте
+  // полсотни страниц, а человеку — что рядом есть ещё маршруты. Раньше со
+  // страницы прогулки вели только меню и «на главную»: тупик и для того,
+  // и для другого.
+  function nearLink(url, name, meta) {
+    return '<a class="near-card" href="' + url + '">' +
+      '<b>' + esc(name) + '</b>' +
+      (meta ? '<span>' + esc(meta) + '</span>' : '') + '</a>';
+  }
+
+  function nearSection(head, links, lead) {
+    if (!links || !links.length) return '';
+    return '<section class="block near"><h2>' + esc(head) + '</h2>' +
+      (lead ? '<p class="section-lead">' + esc(lead) + '</p>' : '') +
+      '<div class="near-grid">' + links.join('') + '</div></section>';
+  }
+
+  function walkMeta(w) {
+    var parts = [hm(w.durationMin)];
+    if (w.distanceKm) parts.push(String(w.distanceKm).replace('.', ',') + ' км');
+    parts.push(w.price > 0 ? 'вход от ' + rub(w.price) : 'бесплатно');
+    return parts.join(' · ');
+  }
+
+  // Похожие прогулки того же города: сначала близкие по длительности, а не
+  // первые по алфавиту — иначе рядом с двухчасовой прогулкой встаёт
+  // пятичасовая, и это выглядит случайным набором.
+  function walksNear(w, limit) {
+    return WALKS.filter(function (x) { return x.city === w.city && x.slug !== w.slug; })
+      .sort(function (a, b) {
+        return Math.abs(a.durationMin - w.durationMin) - Math.abs(b.durationMin - w.durationMin);
+      })
+      .slice(0, limit || 4);
+  }
+
+  function walksLinks(list) {
+    return list.map(function (w) { return nearLink(walkUrl(w.slug), w.titleShort || w.title, walkMeta(w)); });
+  }
+
+  // Города того же отправления — с готовым маршрутом, иначе ссылка ведёт в
+  // заготовку, и это обманка.
+  function tripLinks(data, from, limit, excludeSlug) {
+    return data.cities.filter(function (c) {
+      return (c.from || FROM_MSK) === from && c.slug !== excludeSlug &&
+        c.routes.some(function (r) { return r.status === 'ready'; });
+    }).slice(0, limit || 6).map(function (c) {
+      return nearLink(cityUrl(c.slug), c.name, c.travelTime + ' в пути из ' + (from === FROM_SPB ? 'Петербурга' : 'Москвы'));
+    });
+  }
+
+  function whereFrom(from) { return from === FROM_SPB ? 'Петербурга' : 'Москвы'; }
+
   /* ---------- Sidebar ---------- */
   function citySidebar(data, active, onlyFrom) {
     var side = document.getElementById('citySide');
@@ -1539,8 +1613,14 @@
     // Описание до 155 знаков: Гугл показывает примерно столько, остальное
     // обрезает многоточием. Раньше сюда шёл весь вводный абзац (300–480
     // знаков), и в выдаче обрубок кончался на полуслове.
-    var desc = clip(w.lead || w.title, 118) + ' — ' + hm(w.durationMin) +
-      (w.distanceKm ? ', ' + String(w.distanceKm).replace('.', ',') + ' км' : '') + '.';
+    var leadTxt = clip(w.lead || w.title, 118);
+    var tail = hm(w.durationMin) + (w.distanceKm ? ', ' + String(w.distanceKm).replace('.', ',') + ' км' : '') + '.';
+    // Если абзац обрезан, «…» и « — » рядом дают «пруды… — 3 ч» — в выдаче
+    // это выглядит как сбой. Обрезанный текст продолжаем через точку-разделитель.
+    var desc = (/…$/.test(leadTxt) ? leadTxt.replace(/…$/, ' · ') : leadTxt + ' — ') + tail;
+    // В мета-описании неразрывные пробелы не нужны: это текст для выдачи,
+    // а не абзац вёрстки. Иначе Гугл получает «4&nbsp;ч&nbsp;43&nbsp;мин».
+    desc = desc.replace(/\u00A0/g, ' ');
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', desc);
     setMeta({ title: w.title, description: desc, ogKey: 'progulka-' + w.slug });
@@ -1585,7 +1665,11 @@
       '<div class="mini-fact"><span>Шагов</span><b>' + (w.steps || []).length + '</b></div>' +
       '<div class="mini-fact"><span>Темп</span><b>' + esc(w.pace === 'active' ? 'активный' : w.pace === 'medium' ? 'средний' : 'спокойный') + '</b></div>' +
       '</div></div></aside>' +
-      '</div>';
+      '</div>' +
+      nearSection('Ещё прогулки по ' + (w.city === FROM_SPB ? 'Петербургу' : 'Москве'),
+        walksLinks(walksNear(w, 4)), 'Похожие по времени — чтобы не читать всё подряд.') +
+      nearSection('А если на все выходные — за город',
+        tripLinks(data, from, 6), 'Поездки на день из ' + whereFrom(from) + ' с расписанием по часам.');
 
     var pdf = document.getElementById('pdfBtn');
     if (pdf) pdf.addEventListener('click', function () { window.print(); });
