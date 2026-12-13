@@ -1440,9 +1440,9 @@
       (meta ? '<span>' + esc(meta) + '</span>' : '') + '</a>';
   }
 
-  function nearSection(head, links, lead) {
+  function nearSection(head, links, lead, id) {
     if (!links || !links.length) return '';
-    return '<section class="block near"><h2>' + esc(head) + '</h2>' +
+    return '<section class="block near"' + (id ? ' id="' + id + '"' : '') + '><h2>' + esc(head) + '</h2>' +
       (lead ? '<p class="section-lead">' + esc(lead) + '</p>' : '') +
       '<div class="near-grid">' + links.join('') + '</div></section>';
   }
