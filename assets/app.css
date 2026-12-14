@@ -792,3 +792,22 @@ h2.section{font-size:clamp(24px,3.2vw,31px);margin:0 0 8px;letter-spacing:-.028e
 .near-card b{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
 .near-card span{font-size:12.5px;color:var(--muted);line-height:1.45}
 @media print{.near{display:none!important}}
+
+/* День по часам и смета на странице города. */
+.city-day{display:grid;gap:2px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.cd-row{display:flex;gap:12px;align-items:baseline;padding:11px 14px;border-bottom:1px solid var(--line)}
+.cd-row:last-child{border-bottom:0}
+.cd-row b{flex:none;width:58px;font-size:14.5px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--accent)}
+.cd-row span{font-size:14px;color:var(--ink);line-height:1.45}
+.cd-note{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.5}
+
+.city-money{display:grid;gap:2px}
+.cm-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cm-row .lbl{font-size:14.5px;color:var(--ink)}
+.cm-row .dots{flex:1;min-width:14px;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.cm-row .val{font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cm-row em{flex-basis:100%;font-style:normal;font-size:12.5px;color:var(--muted);line-height:1.4}
+.cm-total{border-bottom:0;border-top:1.5px solid var(--line);margin-top:4px;padding-top:12px}
+.cm-total .lbl{font-weight:650}
+.cm-total .val{color:var(--accent);font-size:16px}
+@media print{.city-day,.city-money{break-inside:avoid}}

@@ -876,6 +876,18 @@
     var app = document.getElementById('app');
     if (!c) { paintNotFound(app, 'Такого города нет'); return; }
 
+    // Данные маршрута нужны для блоков «день по часам» и «смета». Ждём их
+    // до отрисовки: если рисовать сразу, предрендер снимет страницу без
+    // этих блоков, и получится та же тонкая страница, от которой уходим.
+    var firstReady = c.routes.filter(function (r) { return r.status === 'ready'; })[0];
+    var wait = firstReady ? getJSON('data/routes/' + firstReady.slug + '.json')
+      .catch(function () { return null; }) : Promise.resolve(null);
+    wait.then(function (routeData) {
+      paintCity(app, data, c, slug, routeData);
+    });
+  }
+
+  function paintCity(app, data, c, slug, readied) {
     citySidebar(data, c.slug);
     var daysList = c.routes.filter(function (r) { return r.status === 'ready'; })
       .map(function (r) { return r.days; }).sort(function (a, b) { return a - b; });
@@ -905,6 +917,49 @@
         '<span class="dur-go">' + (isReady ? 'Открыть' : 'Что успеешь') + ICONS.arrow + '</span></a>';
     }).join('');
 
+    // Числа дня на странице города: расписание и смету раньше видел только
+    // тот, кто уходил в маршрут. Страница города из-за этого была тонкой —
+    // 2,5 тыс. знаков текста на весь город, и поиск считал её слабой.
+    // Данные уже есть в JSON маршрута, выдумывать нечего.
+    var dayData = null;
+    var dayBlock = '';
+    var moneyBlock = '';
+    if (ready.length && readied) {
+      dayData = readied;
+      if (dayData.summary && dayData.summary.length) {
+        dayBlock = '<section class="block"><h2>День по часам</h2>' +
+          '<p class="section-lead">Коротко: когда выходить, когда поезд и когда вы дома.</p>' +
+          '<div class="city-day">' + dayData.summary.map(function (s) {
+            // «08:05 выход из дома» — время первым, оно и есть главное.
+            // «поезд № 725Щ» — тут времени нет, значит жирным первое слово.
+            var m = s.match(/^(\d{1,2}:\d{2})\s+(.+)$/);
+            var head, tail;
+            if (m) { head = m[1]; tail = m[2]; }
+            else {
+              var i = s.indexOf(' ');
+              head = i > 0 ? s.slice(0, i) : s;
+              tail = i > 0 ? s.slice(i + 1) : '';
+            }
+            return '<div class="cd-row"><b>' + esc(head) + '</b><span>' + esc(tail) + '</span></div>';
+          }).join('') + '</div>' +
+          (dayData.transportNote ? '<p class="cd-note">' + esc(dayData.transportNote) + '</p>' : '') +
+          '</section>';
+      }
+      if (dayData.budget && dayData.budget.length) {
+        moneyBlock = '<section class="block"><h2>Из чего складывается сумма</h2>' +
+          '<p class="section-lead">Нижняя граница на человека: билеты, вход и еда. Проверено ' +
+          fmtDate(dayData.verified) + '.</p>' +
+          '<div class="city-money">' + dayData.budget.map(function (b) {
+            return '<div class="cm-row"><span class="lbl">' + esc(b.label) + '</span>' +
+              '<span class="dots"></span><span class="val">' + rub(b.value) + '</span>' +
+              (b.note ? '<em>' + esc(b.note) + '</em>' : '') + '</div>';
+          }).join('') +
+          (dayData.totalFrom ? '<div class="cm-row cm-total"><span class="lbl">Итого от</span>' +
+            '<span class="dots"></span><span class="val">' + rub(dayData.totalFrom) + '</span></div>' : '') +
+          '</div></section>';
+      }
+    }
+
     app.innerHTML =
       '<nav class="crumbs" aria-label="Хлебные крошки"><a href="' + homeUrl() + '">Главная</a>' + ICONS.arrow + '<span class="now">' + esc(c.name) + '</span></nav>' +
       '<header class="cp-hero">' +
@@ -929,6 +984,8 @@
       '<div class="spots">' + c.spots.map(function (s) {
         return '<div class="spot"><b>' + esc(s.name) + '</b><span>' + esc(s.note) + '</span></div>';
       }).join('') + '</div></section>' +
+      dayBlock +
+      moneyBlock +
 
       '<div class="btn-row"><a class="btn ghost" href="' + homeUrl() + '">Все города</a>' +
       '<a class="btn" href="' + routeUrl((ready[0] || {}).slug || slug) + '">' +
