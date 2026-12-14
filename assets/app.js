@@ -1591,8 +1591,14 @@
     if (!c || !c.length) return '';
     var tiles = c.map(function (p) {
       var credit = [p.artist, p.license].filter(Boolean).join(', ');
+      // width/height обязательны: без них браузер не знает пропорции, картинка
+      // встаёт после загрузки и сдвигает весь текст ниже (CLS в Lighthouse).
+      // Размеры берём из данных — фото с Викисклада бывают любых пропорций
+      // (400×169, 400×599), и одна константа на всех их бы сплющила.
+      // Пишет их scripts/build-walk-collages.mjs.
+      var dim = (p.w && p.h) ? ' width="' + p.w + '" height="' + p.h + '"' : '';
       return '<figure class="wg-item">' +
-        '<img src="assets/img/' + esc(p.file) + '" alt="' + esc(p.label || p.place) + '" loading="lazy" decoding="async">' +
+        '<img src="assets/img/' + esc(p.file) + '" alt="' + esc(p.label || p.place) + '"' + dim + ' loading="lazy" decoding="async">' +
         '<figcaption><span>' + esc(p.label || p.place) + '</span>' +
         (credit ? '<em>' + esc(credit) + '</em>' : '') +
         '</figcaption></figure>';
