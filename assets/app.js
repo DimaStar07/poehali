@@ -123,8 +123,11 @@
     // Превью ссылки: у каждой страницы своя обложка из мест этого маршрута.
     // Имя совпадает с ключами data/og-ключи (scripts/build-og-images.mjs).
     if (opts.ogKey) {
-      var root = siteRoot();
-      var imgUrl = location.origin + root + 'assets/og/' + opts.ogKey + '.jpg';
+      // Адрес обложки — публичный, а не location.origin. При предрендере
+      // страница открыта на localhost:8713, и location.origin туда и попадал:
+      // в готовом HTML оставался http://localhost:8713/assets/og/home.jpg.
+      // Соцсети JS не выполняют и видели именно localhost.
+      var imgUrl = PUBLIC_URL + '/assets/og/' + opts.ogKey + '.jpg';
       og('og:image', imgUrl);
       og('og:image:width', '1200');
       og('og:image:height', '630');
@@ -135,6 +138,27 @@
         document.head.appendChild(tw);
       }
       tw.setAttribute('content', imgUrl);
+      // twitter:card без него не показывает крупную картинку.
+      var tc = document.querySelector('meta[name="twitter:card"]');
+      if (!tc) {
+        tc = document.createElement('meta');
+        tc.setAttribute('name', 'twitter:card');
+        document.head.appendChild(tc);
+      }
+      tc.setAttribute('content', 'summary_large_image');
+      // X берёт заголовок и описание из twitter:*, а не из og:*.
+      function twMeta(name, val) {
+        if (!val) return;
+        var el = document.querySelector('meta[name="' + name + '"]');
+        if (!el) {
+          el = document.createElement('meta');
+          el.setAttribute('name', name);
+          document.head.appendChild(el);
+        }
+        el.setAttribute('content', val);
+      }
+      twMeta('twitter:title', opts.title);
+      twMeta('twitter:description', opts.description);
     }
   }
 
