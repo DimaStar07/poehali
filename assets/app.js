@@ -52,6 +52,15 @@
     return h ? (h + '\u00A0ч' + (min ? '\u00A0' + min + '\u00A0мин' : '')) : (min + '\u00A0мин');
   }
 
+  // ISO 8601 для timeRequired: «PT183M» валиден по букве стандарта, но
+  // минуты сверх часа читалки и поиск разбирают плохо. Нормализуем:
+  // 183 минуты → PT3H3M.
+  function isoDuration(m) {
+    var total = Math.max(0, Math.round(Number(m) || 0));
+    var h = Math.floor(total / 60), min = total % 60;
+    return 'PT' + (h ? h + 'H' : '') + (min ? min + 'M' : h ? '' : '0M');
+  }
+
   function plural(n, one, few, many) {
     var m10 = n % 10, m100 = n % 100;
     if (m10 === 1 && m100 !== 11) return one;
@@ -1066,9 +1075,21 @@
           };
         })
       },
-      offers: { '@type': 'Offer', price: r.totalFrom, priceCurrency: 'RUB' },
+      offers: {
+        '@type': 'Offer',
+        price: r.totalFrom,
+        priceCurrency: 'RUB',
+        // Без url offer неполный, и поиск не показывает цену в сниппете.
+        url: PUBLIC_URL + '/marshrut/' + r.slug + '/'
+      },
       provider: { '@type': 'Organization', name: 'Поехали' }
     };
+    // Сколько длится вся поездка — сумма шагов плюс дорога туда и обратно.
+    // Без этого поля страница маршрута «короче», чем она есть.
+    if (r.steps && r.steps.length) {
+      var stepMin = r.steps.reduce(function (sum, s) { return sum + (Number(s.duration) || 0); }, 0);
+      if (stepMin > 0) ld.timeRequired = isoDuration(stepMin);
+    }
     injectLD(ld);
     var crumbs = crumbLD([
       { name: 'Главная', url: PUBLIC_URL + '/' },
@@ -1109,7 +1130,7 @@
       provider: { '@type': 'Organization', name: 'Поехали' }
     };
     if (w.distanceKm) ld.distance = { '@type': 'QuantitativeValue', value: w.distanceKm, unitCode: 'KMT' };
-    if (w.durationMin) ld.timeRequired = 'PT' + Math.round(w.durationMin) + 'M';
+    if (w.durationMin) ld.timeRequired = isoDuration(w.durationMin);
     if (!(w.price > 0)) ld.isAccessibleForFree = true;
     injectLD(ld);
 
@@ -1147,8 +1168,10 @@
       }
     }
     if (c.routes && c.routes.length) {
+      // includesAttraction — список достопримечательностей, а не поездок.
+      // TouristTrip здесь неверный тип: поиск его не поймёт как «что посмотреть».
       ld.includesAttraction = c.routes.filter(function (r) { return r.status === 'ready'; }).map(function (r) {
-        return { '@type': 'TouristTrip', name: r.title || c.name, url: PUBLIC_URL + '/marshrut/' + r.slug + '/' };
+        return { '@type': 'TouristAttraction', name: r.title || c.name, url: PUBLIC_URL + '/marshrut/' + r.slug + '/' };
       });
     }
     injectLD(ld);

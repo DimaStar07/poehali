@@ -7,7 +7,7 @@
    - Картинки, CSS, JS: сначала кеш, сеть только при промахе.
    - Нет ни сети, ни кеша: offline.html. */
 
-var VERSION = 'poehali-v4';
+var VERSION = 'poehali-v5';
 var CORE = [
   './',
   './index.html',
