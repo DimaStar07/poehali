@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Страница не найдена | Поехали</title>
+<meta name="description" content="Такого адреса на сайте нет. Вот готовые маршруты по часам и прогулки — выберите из них.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="manifest" href="/poehali/manifest.json">
+<link rel="apple-touch-icon" href="/poehali/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Поехали">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E6E5C'/%3E%3Cpath d='M9 22L23 10M23 10h-8M23 10v8' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/poehali/assets/app.css">
+<link rel="stylesheet" href="/poehali/assets/theme.css">
+<style>
+.nf{max-width:760px;margin:0 auto;padding:26px 0 10px}
+.nf-kicker{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.nf h1{font-size:clamp(26px,4.6vw,40px);letter-spacing:-.03em;margin:0 0 12px;line-height:1.15}
+.nf p{color:var(--muted);max-width:56ch;margin:0 0 10px}
+.nf-groups{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0 8px}
+@media(max-width:720px){.nf-groups{grid-template-columns:1fr}}
+.nf h2{font-size:15px;letter-spacing:.01em;margin:0 0 10px;color:var(--ink)}
+.nr-card{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;margin-bottom:8px;background:var(--paper)}
+.nr-card b{display:block;font-size:15px;color:var(--ink);letter-spacing:-.01em}
+.nr-card span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.nr-card:hover{border-color:var(--accent);text-decoration:none}
+.nf-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+</style>
+</head>
+<body data-page="notfound">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/poehali/" aria-label="Поехали — на главную">
+      <span class="brand-mark"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4M16 4H8M16 4v8"/></svg></span>
+      <span>Поехали<span class="brand-sub">маршруты по часам</span></span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация">
+      <a href="/poehali/">Города</a>
+      <a href="/poehali/how.html">Как мы считали</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+  <main class="main" id="app" style="grid-column:1/-1">
+    <div class="nf">
+      <span class="nf-kicker">404</span>
+      <h1>Такого адреса нет</h1>
+      <p>Страница либо переехала, либо её никогда не было — адрес набрался с опечаткой или ссылка устарела.
+         Сайт маленький: всё, что есть, ниже, и открывается в один клик.</p>
+
+      <div class="nf-groups">
+        <div>
+          <h2>Дешёвые поездки на день</h2>
+          <a class="nr-card" href="/poehali/marshrut/spb-veliky-1d/"><b>Великий Новгород за один день из Петербурга</b><span>Великий Новгород · от 2 464 ₽</span></a>
+          <a class="nr-card" href="/poehali/marshrut/spb-tver-1d/"><b>Тверь за один день из Петербурга</b><span>Тверь · от 2 793 ₽</span></a>
+          <a class="nr-card" href="/poehali/marshrut/kaluga-1d/"><b>Калуга за один день</b><span>Калуга · от 3 409 ₽</span></a>
+          <a class="nr-card" href="/poehali/marshrut/tver-1d/"><b>Тверь за один день</b><span>Тверь · от 3 428 ₽</span></a>
+        </div>
+        <div>
+          <h2>Прогулки без вокзала</h2>
+          <a class="nr-card" href="/poehali/progulka/msk-arbat-patriki/"><b>Арбат и Патриаршие</b><span>Москва · 3.1 ч · бесплатно</span></a>
+          <a class="nr-card" href="/poehali/progulka/msk-bulvary/"><b>Бульварное кольцо</b><span>Москва · 5.2 ч · бесплатно</span></a>
+          <a class="nr-card" href="/poehali/progulka/msk-khram-muzeon/"><b>Храм и Музеон</b><span>Москва · 4.5 ч · бесплатно</span></a>
+          <a class="nr-card" href="/poehali/progulka/msk-kolomna/"><b>Коломенское</b><span>Москва · 3.7 ч · бесплатно</span></a>
+        </div>
+      </div>
+
+      <div class="nf-actions">
+        <a class="btn" href="/poehali/">Все маршруты</a>
+        <a class="btn ghost" href="/poehali/how.html">Как мы считали</a>
+      </div>
+
+      <p style="margin-top:24px;font-size:13px">
+        Ищете конкретный город? Адреса простые: <code>/poehali/gorod/tula/</code> — город,
+        <code>/poehali/marshrut/tula-1d/</code> — маршрут, <code>/poehali/progulka/msk-arbat-patriki/</code> — прогулка.
+      </p>
+    </div>
+  </main>
+</div>
+
+<footer class="footer no-print">
+  <div class="footer-in">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>Сделал Дмитрий, Москва.</span>
+      <span>Цены — информация, не оферта.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

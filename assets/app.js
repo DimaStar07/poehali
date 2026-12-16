@@ -1081,6 +1081,11 @@
       '<div class="btn-row"><a class="btn ghost" href="' + homeUrl() + '">Все города</a>' +
       '<a class="btn" href="' + routeUrl((ready[0] || {}).slug || slug) + '">' +
       (ready.length ? 'Открыть готовый маршрут' : 'Посмотреть заготовку') + ICONS.arrow + '</a></div>' +
+      // Прогулки по городу приезда. Их видят только те, кто уже на странице
+      // этого города в разделе «прогулки»; со страницы поездки в тот же город
+      // (Москва из Петербурга, Тверь из Петербурга) ссылки не было ни одной —
+      // 10 готовых прогулок по Москве были недостижимы оттуда.
+      walksNearCity(c.name) +
       nearSection('Ещё города ' + fromWhere,
         tripLinks(data, from, 6, c.slug), 'С тем же принципом: туда утром, обратно вечером.');
   }
@@ -1198,7 +1203,7 @@
           tripLinks(data, rFrom, 6, city.slug), 'Туда утром, обратно вечером — план на выходные.') +
         (rFrom === FROM_MSK
           ? nearSection('Остаться в Москве: прогулки пешком',
-            walksLinks(walksNear({ city: FROM_MSK, slug: '', durationMin: 180 }, 4)),
+            walksLinks(walksNear({ city: FROM_MSK, slug: '', durationMin: 180 }, 5)),
             'Если на поезд не хочется: два-три часа по городу.')
           : '');
       if (nearHost.innerHTML) app.appendChild(nearHost);
@@ -1732,16 +1737,41 @@
   // Похожие прогулки того же города: сначала близкие по длительности, а не
   // первые по алфавиту — иначе рядом с двухчасовой прогулкой встаёт
   // пятичасовая, и это выглядит случайным набором.
+  // Соседи по городу. Раньше брал 4 ближайших по длительности — и самая
+  // короткая прогулка (spb-neva-vecher, 2 ч 38 мин) не попадала ни к кому в
+  // список: для всех остальных она «самая далёкая». Страница с нулём входящих
+  // ссылок живёт на одном sitemap'е. Кладём пять, и первыми — самая короткая
+  // и самая длинная: так в графе нет тупиков, а не только «похожие по часам».
   function walksNear(w, limit) {
-    return WALKS.filter(function (x) { return x.city === w.city && x.slug !== w.slug; })
-      .sort(function (a, b) {
-        return Math.abs(a.durationMin - w.durationMin) - Math.abs(b.durationMin - w.durationMin);
-      })
-      .slice(0, limit || 4);
+    var others = WALKS.filter(function (x) { return x.city === w.city && x.slug !== w.slug; });
+    if (!others.length) return [];
+    var short = others.slice().sort(function (a, b) { return a.durationMin - b.durationMin; })[0];
+    var long = others.slice().sort(function (a, b) { return b.durationMin - a.durationMin; })[0];
+    var rest = others.slice().sort(function (a, b) {
+      return Math.abs(a.durationMin - w.durationMin) - Math.abs(b.durationMin - w.durationMin);
+    });
+    var out = [];
+    [short, long].concat(rest).forEach(function (x) {
+      if (out.length < (limit || 5) && out.indexOf(x) === -1) out.push(x);
+    });
+    return out;
   }
 
   function walksLinks(list) {
     return list.map(function (w) { return nearLink(walkUrl(w.slug), w.titleShort || w.title, walkMeta(w)); });
+  }
+
+  // Прогулки по городу приезда — со страницы поездки в этот город.
+  // c.name в данных — «Москва», «Тверь», а w.city — «Москва»/«Санкт-Петербург»,
+  // то есть сравниваем по названию, а не по slug: у поездки и прогулки
+  // слаг один и тот же только для Москвы.
+  function walksNearCity(cityName) {
+    var list = WALKS.filter(function (w) { return w.city === cityName; });
+    if (!list.length) return '';
+    return nearSection('Прогулки по ' + (cityName === 'Санкт-Петербург' ? 'Петербургу' : cityName) +
+      ' — без вокзала',
+      walksLinks(list.slice(0, 6)),
+      'Если остаётесь в городе или хотите второй день: ' + list.length + ' маршрутов на 2–6 часов без билетов.');
   }
 
   // Города того же отправления — с готовым маршрутом, иначе ссылка ведёт в
@@ -2001,7 +2031,7 @@
       '</div></div></aside>' +
       '</div>' +
       nearSection('Ещё прогулки по ' + (w.city === FROM_SPB ? 'Петербургу' : 'Москве'),
-        walksLinks(walksNear(w, 4)), 'Похожие по времени — чтобы не читать всё подряд.') +
+        walksLinks(walksNear(w, 5)), 'Похожие по времени — чтобы не читать всё подряд.') +
       wFaq +
       nearSection('А если на все выходные — за город',
         tripLinks(data, from, 6), 'Поездки на день из ' + whereFrom(from) + ' с расписанием по часам.');
