@@ -1854,6 +1854,59 @@
 
     var groups = dayGroups(w.steps || []);
     var dayLabels = w.dayLabels || {};
+
+    // FAQ прогулки — из своих же чисел. Вопросы, которые задают перед
+    // выходом из дома: сколько идти, где начать, нужно ли платить, во
+    // сколько лучше выйти. Все ответы есть в JSON прогулки.
+    var wq = [];
+    if (w.durationMin) {
+      wq.push(['Сколько идти и сколько километров?',
+        hm(w.durationMin) + (w.distanceKm ? ' и ' + String(w.distanceKm).replace('.', ',') + ' км' : '') +
+        ' в ' + (w.pace === 'active' ? 'активном темпе, с остановками на фото' :
+          w.pace === 'medium' ? 'среднем темпе' : 'спокойном темпе, без спешки') + '.']);
+    }
+    if (w.start && w.start.name) {
+      // howToGet начинается с «Начало на Смоленской площади» — повторять
+      // «старт — Смоленская площадь» перед ним значит сказать два раза.
+      wq.push(['Где начинать и где заканчивать?',
+        'Старт — ' + w.start.name + (w.finish ? ', финиш — ' + w.finish.name + '. ' : '. ') +
+        (w.howToGet || '')]);
+    }
+    if (w.budget && w.budget.length) {
+      var wsum = w.budget.reduce(function (a, b) { return a + (b.value || 0); }, 0);
+      wq.push(['Сколько денег нужно?',
+        w.price > 0
+          ? 'Вход от ' + rub(w.price) + ' на человека, плюс по смете ' + w.budget.map(function (b) {
+              return b.label.toLowerCase() + ' — ' + b.value + ' ₽';
+            }).join(', ') + '. Всего около ' + rub(wsum) + '.'
+          : 'Вход бесплатный. По смете — ' + w.budget.map(function (b) {
+              return b.label.toLowerCase() + ' — ' + b.value + ' ₽';
+            }).join(', ') + '. Можно пройти и за ноль, если не заходить в кафе.']);
+    }
+    if (w.bestTime) {
+      var when = { day: 'днём', evening: 'вечером', morning: 'утром' }[w.bestTime] || w.bestTime;
+      // tip начинается с заглавной («На Арбате много…»), а идёт после
+      // двоеточия — строчная буква читается нормально, заглавная режет глаз.
+      var tipText = (w.tip || '').replace(/^(\S)/, function (c) { return c.toLowerCase(); });
+      wq.push(['Когда лучше идти?', 'Лучше ' + when + ': ' + (tipText || 'так меньше людей и лучше свет для фото')]);
+    }
+    if (w.packing && w.packing.length) {
+      wq.push(['Что взять?', w.packing.join('. ') + '.']);
+    }
+    if (w.steps && w.steps.length) {
+      wq.push(['Сколько остановок в маршруте?',
+        w.steps.length + ' ' + plural(w.steps.length, 'точка', 'точки', 'точек') +
+        ' по порядку, с временем на каждую. Можно идти по часам, а можно переставлять места.']);
+    }
+    var wFaq = '';
+    if (wq.length >= 3) {
+      wFaq = '<section class="block near"><h2>Частые вопросы</h2><div class="faq">' +
+        wq.map(function (p) {
+          return '<details class="faq-item"><summary>' + esc(p[0]) + '</summary><p>' + esc(p[1]) + '</p></details>';
+        }).join('') + '</div></section>';
+      injectFaqLD(wq.map(function (p) { return { q: p[0], a: p[1] }; }));
+    }
+
     var days = groups.map(function (g) {
       return '<section class="day-block" aria-label="' + esc(dayLabels[g.day] || 'Прогулка') + '">' +
         '<div class="day-head"><h2>' + esc(dayLabels[g.day] || 'Прогулка') + '</h2>' +
@@ -1949,6 +2002,7 @@
       '</div>' +
       nearSection('Ещё прогулки по ' + (w.city === FROM_SPB ? 'Петербургу' : 'Москве'),
         walksLinks(walksNear(w, 4)), 'Похожие по времени — чтобы не читать всё подряд.') +
+      wFaq +
       nearSection('А если на все выходные — за город',
         tripLinks(data, from, 6), 'Поездки на день из ' + whereFrom(from) + ' с расписанием по часам.');
 
