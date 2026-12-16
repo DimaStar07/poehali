@@ -898,7 +898,16 @@
     var fromWhere = from === FROM_SPB ? 'из Петербурга' : 'из Москвы';
     paintDepartureBar(from);
     var cityTitle = c.name + ' — маршрут на ' + daysText + ' ' + plural(daysList[daysList.length - 1] || 1, 'день', 'дня', 'дней') + ' ' + fromWhere + ' | Поехали';
-    var cityDesc = 'Маршрут по ' + (c.nameDat || c.name) + ' ' + fromWhere + ': сколько ехать, во сколько выходить, что успеваете за ' + daysText + ' ' + plural(daysList[daysList.length - 1] || 1, 'день', 'дня', 'дней') + ' и сколько это стоит.';
+    // Description из шаблона «сколько ехать, что успеваете, сколько стоит» —
+    // это один и тот же текст у 16 городов, и поиск видел 16 почти одинаковых
+    // сниппетов. Собираем из фактов города: зацепка из intro + числа.
+    // Бюджет 170 знаков: хук до 66, остальное — факты. Длиннее обрезается
+    // в выдаче, и проверка audit-seo валит сборку.
+    var cityHook = String(c.intro || '').split('. ')[0].replace(/\s*—\s*$/, '');
+    if (cityHook.length > 66) cityHook = cityHook.slice(0, 64).replace(/[,\s]+\S*$/, '') + '…';
+    var cityDesc = (cityHook ? cityHook + ' ' : '') +
+      'Дорога ' + c.travelTime + ', билет от ' + c.priceFrom + ' ₽, день от ' + c.dayCost +
+      ' ₽: расписание по часам и смета.';
     document.title = cityTitle;
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', cityDesc);
@@ -944,8 +953,7 @@
           }).join('') + '</div>' +
           (dayData.transportNote ? '<p class="cd-note">' + esc(dayData.transportNote) + '</p>' : '') +
           '</section>';
-      }
-      if (dayData.budget && dayData.budget.length) {
+      }      if (dayData.budget && dayData.budget.length) {
         moneyBlock = '<section class="block"><h2>Из чего складывается сумма</h2>' +
           '<p class="section-lead">Нижняя граница на человека: билеты, вход и еда. Проверено ' +
           fmtDate(dayData.verified) + '.</p>' +
@@ -958,6 +966,87 @@
             '<span class="dots"></span><span class="val">' + rub(dayData.totalFrom) + '</span></div>' : '') +
           '</div></section>';
       }
+    }
+
+    // «Как добраться» — из полей station/travelTime/travelMinutes/priceFrom.
+    // Раньше эти числа были только в плашке справа мелким шрифтом, без
+    // объяснения: от какого вокзала, сколько это в часах и минутах, сколько
+    // стоит билет в одну сторону. Данные уже есть, выдумывать нечего.
+    var howBlock = '';
+    if (c.station && c.travelTime) {
+      var minLine = '';
+      if (c.travelMinutes) {
+        var hMin = Math.floor(c.travelMinutes / 60), mMin = c.travelMinutes % 60;
+        minLine = '<div class="hg-row"><b>' + hMin + ' ч' + (mMin ? ' ' + mMin + ' мин' : '') +
+          '</b><span>дорога в одну сторону</span></div>';
+      }
+      howBlock = '<section class="block"><h2>Как добраться</h2>' +
+        '<p class="section-lead">' + esc(fromWhere) + ' — прямой поезд, без пересадок.</p>' +
+        '<div class="how-go">' +
+        '<div class="hg-row"><b>' + esc(c.station) + '</b><span>вокзал и станция приезда</span></div>' +
+        minLine +
+        (c.priceFrom ? '<div class="hg-row"><b>от ' + rub(c.priceFrom) + '</b><span>билет в одну сторону, сидячий или плацкарт</span></div>' : '') +
+        '<div class="hg-row"><b>от ' + rub(c.dayCost) + '</b><span>весь день на человека: билеты туда-обратно, вход и еда</span></div>' +
+        '</div>' +
+        // Ссылка на маршрут не отдельной кнопкой, а в тексте: человек, который
+        // читает «как добраться», как раз ищет номера поездов и время.
+        '<p class="cd-note">Номера поездов и время по шагам — в ' +
+        (ready[0] ? '<a href="' + routeUrl(ready[0].slug) + '">маршруте «' + esc(ready[0].title) + '»</a>'
+          : 'маршруте') + '. Цены проверены ' +
+        fmtDate(data.updated) + ', перед поездкой сверьтесь.</p></section>';
+    }
+
+    // FAQ: вопросы, на которые у нас есть точный ответ в данных. Числа берём
+    // только из JSON. FAQPage-разметку кладём ровно на то, что видно на
+    // странице: скрытые вопросы — нарушение правил Google.
+    var faqPairs = [];
+    function faq(q, a) { if (q && a) faqPairs.push({ q: q, a: a }); }
+
+    if (c.station && c.travelTime) {
+      faq('Сколько ехать до ' + (c.nameGen || c.name) + ' ' + fromWhere + '?',
+        c.travelTime + ' на прямом поезде, ' + c.station + '. Туда и обратно получается около ' +
+        (c.travelMinutes ? Math.round(c.travelMinutes * 2 / 60) : '4') + ' часов в дороге, если ехать днём.');
+    }
+    if (c.priceFrom) {
+      faq('Сколько стоит поездка в ' + (c.nameAcc || c.name) + ' на один день?',
+        'Билет в одну сторону от ' + rub(c.priceFrom) + '. Весь день на человека — от ' + rub(c.dayCost) +
+        ': дорога туда-обратно, входные билеты и еда.');
+    }
+    if (dayData && dayData.summary && dayData.summary.length) {
+      var faqFirst = dayData.summary[0], faqLast = dayData.summary[dayData.summary.length - 1];
+      faq('Во сколько выходить из дома и когда вернётесь?',
+        'По готовому маршруту: «' + faqFirst + '», назад — «' + faqLast + '».');
+    }
+    if (dayData && dayData.transportNote) {
+      var faqBack = dayData.transportNote.match(/Обратно\s*—\s*([^.]*)\./);
+      if (faqBack) {
+        faq('Какой поезд обратно?',
+          'В маршруте заложен ' + faqBack[1].trim() + '. Номера и время сверяйте перед поездкой: график меняется по датам.');
+      }
+    }
+    if (dayData && dayData.packing) {
+      // packing в JSON — массив строк. Раньше он попадал в esc() целиком и
+      // склеивался запятыми в одну кашу. Собираем обычным перечислением.
+      var pack = (Array.isArray(dayData.packing) ? dayData.packing : [dayData.packing])
+        .filter(function (x) { return x; }).map(function (x) {
+          return String(x).trim().replace(/[.;]$/, "");
+        });
+      if (pack.length) faq('Что взять с собой?', pack.join('. ') + '.');
+    }
+    if (dayData && dayData.tip) faq('Что делать, если отстаю от графика?', dayData.tip);
+    if (c.oneDay) {
+      faq('Хватит ли одного дня?',
+        'Да, если не пытаться объять всё: ' + c.oneDay + '.');
+    }
+
+    var faqBlock = '';
+    if (faqPairs.length >= 3) {
+      faqBlock = '<section class="block"><h2>Частые вопросы</h2>' +
+        '<div class="faq">' + faqPairs.map(function (p) {
+          return '<details class="faq-item"><summary>' + esc(p.q) + '</summary>' +
+            '<p>' + esc(p.a) + '</p></details>';
+        }).join('') + '</div></section>';
+      injectFaqLD(faqPairs);
     }
 
     app.innerHTML =
@@ -973,6 +1062,7 @@
       '</aside></header>' +
       (c.photo ? '<figure class="cp-photo"><img src="assets/img/' + esc(c.photo) + '" alt="' + esc(c.name) + ' — ' + esc(c.oneDay) + '" width="960" height="600" loading="lazy">' +
         (c.photoCredit ? '<figcaption class="cp-credit">Фото: ' + esc(c.photoCredit) + '</figcaption>' : '') + '</figure>' : '') +
+      howBlock +
 
       '<section class="block" style="margin-top:32px">' +
       '<h2>Маршрут</h2>' +
@@ -986,6 +1076,7 @@
       }).join('') + '</div></section>' +
       dayBlock +
       moneyBlock +
+      faqBlock +
 
       '<div class="btn-row"><a class="btn ghost" href="' + homeUrl() + '">Все города</a>' +
       '<a class="btn" href="' + routeUrl((ready[0] || {}).slug || slug) + '">' +
@@ -1032,14 +1123,71 @@
         titleCity = titleCity.replace(' за один день', ' за день');
       }
       document.title = titleCity + titleTail;
-      var routeDesc = r.title + ' по часам: транспорт с номерами, смета от ' + r.totalFrom + ' ₽, карта и совет, что вычеркнуть, если отстаёте.';
+      // Описание маршрута — из конкретных рейсов, а не из шаблона.
+      // Раньше я брал первую фразу lead, но она часто обрывалась на середине
+      // («Суздаль — единственный город в списке, куда нельзя…  поезд № 713М»):
+      // обрезанный кусок плюс кусок расписания читались как мусор.
+      // Расписание в transportNote одно и то же по форме у всех маршрутов,
+      // поэтому разбираем его и собираем фразу целиком.
+      var dep = r.transportNote.match(/Туда\s*—\s*поезд\s*№\s*([^,]+),\s*(\d{1,2}:\d{2})\s*→\s*(\d{1,2}:\d{2})/);
+      var ret = r.transportNote.match(/Обратно\s*—\s*поезд\s*№\s*([^,]+),\s*(\d{1,2}:\d{2})\s*→\s*(\d{1,2}:\d{2})/);
+      var routeDesc;
+      if (dep && ret) {
+        routeDesc = r.title + ': поезд № ' + dep[1].trim() + ' ' + dep[2] + ' → ' + dep[3] +
+          ' туда, № ' + ret[1].trim() + ' ' + ret[2] + ' → ' + ret[3] + ' обратно. План по часам, карта и смета от ' +
+          r.totalFrom + ' ₽.';
+      } else {
+        routeDesc = r.title + ': план по часам, карта и смета от ' + r.totalFrom + ' ₽ на человека.';
+      }
       var md = document.querySelector('meta[name="description"]');
       if (md) md.setAttribute('content', routeDesc);
       setMeta({ title: r.title, description: routeDesc, ogKey: 'marshrut-' + r.slug });
       injectTripLD(r, city);
 
       citySidebar(data, city.slug);
-      app.innerHTML = routeHTML(r, city);
+      // FAQ маршрута — из его же цифр: во сколько поезд, сколько где стоим,
+      // сколько всего, что в смете. Вопросы такие, какие задают в чате перед
+      // поездкой, и ответ на каждый есть в JSON.
+      var rq = [];
+      var places = r.steps.filter(function (s) { return s.type === 'place'; }).length;
+      var feeding = r.steps.filter(function (s) { return s.type === 'food'; }).length;
+      if (dep && ret) {
+        rq.push(['Во сколько поезд туда и обратно?',
+          'Туда — № ' + dep[1].trim() + ' в ' + dep[2] + ', прибытие в ' + dep[3] + '. Обратно — № ' +
+          ret[1].trim() + ' в ' + ret[2] + ', дома в ' + ret[3] + '. Номера и время сверяйте перед поездкой.']);
+      }
+      if (r.summary && r.summary.length) {
+        // Время первой остановки-места: если её нет (маршрут из одних
+        // переездов), фразу не собираем — «c undefined до 20:33» нельзя.
+        var firstPlace = r.steps.filter(function (s) { return s.type === 'place'; })[0];
+        if (firstPlace) {
+          rq.push(['Сколько времени выходит на сам город?',
+            'Из дома в ' + r.summary[0].split(' ')[0] + ', обратно к ' + r.steps[r.steps.length - 1].time +
+            '. Первая точка — в ' + firstPlace.time + ', поезд домой в ' + (ret ? ret[2] : 'вечером') +
+            ': ' + places + ' ' + plural(places, 'остановка', 'остановки', 'остановок') +
+            ' и ' + feeding + ' ' + plural(feeding, 'перерыв', 'перерыва', 'перерывов') + ' на еду.']);
+        }
+      }
+      if (r.totalFrom) {
+        rq.push(['Из чего складывается ' + r.totalFrom + ' ₽?',
+          r.budget.map(function (b) { return b.label.charAt(0).toLowerCase() + b.label.slice(1) + ' — ' + b.value + ' ₽'; }).join(', ') +
+          '. Это нижняя граница: билеты по самому дешёвому классу, еда — столовая, а не ресторан.']);
+      }
+      if (r.tip) rq.push(['Что делать, если отстаю от плана?', r.tip]);
+      if (r.packing && r.packing.length) {
+        rq.push(['Что взять с собой?', r.packing.slice(0, 4).join('. ') + '.']);
+      }
+
+      var faqHtml = '';
+      if (rq.length >= 3) {
+        faqHtml = '<section class="block"><h2>Частые вопросы</h2><div class="faq">' +
+          rq.map(function (p) {
+            return '<details class="faq-item"><summary>' + esc(p[0]) + '</summary><p>' + esc(p[1]) + '</p></details>';
+          }).join('') + '</div></section>';
+        injectFaqLD(rq.map(function (p) { return { q: p[0], a: p[1] }; }));
+      }
+
+      app.innerHTML = routeHTML(r, city, faqHtml);
       bindRoute(app, r);
       // Перелинковка: с маршрута — соседние маршруты того же отправления и
       // прогулки по городу отправления. Без этого страница — лист в никуда.
@@ -1092,6 +1240,28 @@
     el.type = 'application/ld+json';
     el.setAttribute('data-ld', 'page');
     el.textContent = JSON.stringify(ld);
+    document.head.appendChild(el);
+  }
+
+  // FAQPage — отдельным блоком, потому что data-ld="page" занимает основная
+  // разметка страницы и второй injectLD её затирает.
+  function injectFaqLD(pairs) {
+    var old = document.querySelector('script[data-ld="faq"]');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.setAttribute('data-ld', 'faq');
+    el.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: pairs.map(function (p) {
+        return {
+          '@type': 'Question',
+          name: p.q,
+          acceptedAnswer: { '@type': 'Answer', text: p.a }
+        };
+      })
+    });
     document.head.appendChild(el);
   }
 
@@ -1347,7 +1517,7 @@
       '</tr></thead><tbody>' + rows + '</tbody></table></section>';
   }
 
-  function routeHTML(r, city) {
+  function routeHTML(r, city, faqHtml) {
     var groups = dayGroups(r.steps);
     var dayLabels = r.dayLabels || {};
     var days = groups.map(function (g, idx) {
@@ -1414,6 +1584,7 @@
       '<div class="rt-grid" data-days="' + r.days + '">' +
       '<div class="rt-main"><div class="rt-days">' + days + '</div>' +
       '<div class="print-days">' + daysPrint + '</div>' +
+      (faqHtml || '') +
       '<div class="rt-extra">' +
       '<section class="block"><h2>Как будем добираться</h2>' +
       '<div class="transport-note">' + esc(r.transportNote) + '</div></section>' +

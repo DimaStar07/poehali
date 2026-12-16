@@ -15,6 +15,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta name="theme-color" content="#FBFAF7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E6E5C'/%3E%3Cpath d='M9 22L23 10M23 10h-8M23 10v8' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://static-maps.yandex.ru" crossorigin="">
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="alternate" type="application/rss+xml" title="Поехали — новые прогулки и маршруты" href="rss.xml">
@@ -166,7 +167,7 @@
       </div>
     </section>
 
-    <div id="tripBuildSlot"><section class="block no-print" id="tripBuild"><h2>Собрать поездку на дату</h2><p class="section-lead">Выберите день и время выезда — соберу план по часам по настоящему расписанию: какой поезд, во сколько приезд, что успеете и когда обратный. Время работы музеев проверяйте на их сайтах: по датам оно меняется.</p><form id="tbForm" class="tb-form" autocomplete="off"><label class="tb-field"><span>Откуда</span><select id="tbFrom"><option value="msk" selected="">Москва</option><option value="spb">Санкт-Петербург</option></select></label><label class="tb-field"><span>Куда</span><select id="tbTo" data-default=""><option value="tula">Тула</option><option value="kaluga">Калуга</option><option value="tver">Тверь</option><option value="ryazan">Рязань</option><option value="vladimir">Владимир</option><option value="yaroslavl">Ярославль</option><option value="suzdal">Суздаль</option><option value="kostroma">Кострома</option><option value="nizhny">Нижний Новгород</option><option value="kazan">Казань</option><option value="moscow">Москва</option><option value="veliky">Великий Новгород</option><option value="pskov">Псков</option><option value="vyborg">Выборг</option><option value="petrozavodsk">Петрозаводск</option></select></label><label class="tb-field"><span>Дата поездки</span><input id="tbDate" type="date" min="2026-12-14" value="2026-12-14" required=""></label><label class="tb-field"><span>Выезд</span><select id="tbTime"><option value="morning">Утром, с ночёвкой обратно в тот же день</option><option value="any">Любое время, подберите сами</option></select></label><button class="btn" type="submit">Собрать план</button></form><div id="tbOut" class="tb-out" hidden="" aria-live="polite"></div><p class="tb-hint" id="tbHint">План строится по рейсам tutu.ru на выбранную дату. Это помощник, а не билетная касса: перед поездкой сверьтесь с расписанием на вокзале.</p></section></div>
+    <div id="tripBuildSlot"><section class="block no-print" id="tripBuild"><h2>Собрать поездку на дату</h2><p class="section-lead">Выберите день и время выезда — соберу план по часам по настоящему расписанию: какой поезд, во сколько приезд, что успеете и когда обратный. Время работы музеев проверяйте на их сайтах: по датам оно меняется.</p><form id="tbForm" class="tb-form" autocomplete="off"><label class="tb-field"><span>Откуда</span><select id="tbFrom"><option value="msk" selected="">Москва</option><option value="spb">Санкт-Петербург</option></select></label><label class="tb-field"><span>Куда</span><select id="tbTo" data-default=""><option value="tula">Тула</option><option value="kaluga">Калуга</option><option value="tver">Тверь</option><option value="ryazan">Рязань</option><option value="vladimir">Владимир</option><option value="yaroslavl">Ярославль</option><option value="suzdal">Суздаль</option><option value="kostroma">Кострома</option><option value="nizhny">Нижний Новгород</option><option value="kazan">Казань</option><option value="moscow">Москва</option><option value="veliky">Великий Новгород</option><option value="pskov">Псков</option><option value="vyborg">Выборг</option><option value="petrozavodsk">Петрозаводск</option></select></label><label class="tb-field"><span>Дата поездки</span><input id="tbDate" type="date" min="2026-12-16" value="2026-12-16" required=""></label><label class="tb-field"><span>Выезд</span><select id="tbTime"><option value="morning">Утром, с ночёвкой обратно в тот же день</option><option value="any">Любое время, подберите сами</option></select></label><button class="btn" type="submit">Собрать план</button></form><div id="tbOut" class="tb-out" hidden="" aria-live="polite"></div><p class="tb-hint" id="tbHint">План строится по рейсам tutu.ru на выбранную дату. Это помощник, а не билетная касса: перед поездкой сверьтесь с расписанием на вокзале.</p></section></div>
 
     <section style="margin-top:44px" class="reveal">
       <div class="callout green">
@@ -214,13 +215,13 @@
   </div>
 </footer>
 
-<script src="assets/llm-client.js"></script>
-<script src="assets/own-city.js"></script>
-<script src="assets/planner.js"></script>
-<script src="assets/trip-build.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/train-game.js"></script>
-<script src="assets/ui.js"></script>
+<script src="assets/llm-client.js" defer=""></script>
+<script src="assets/own-city.js" defer=""></script>
+<script src="assets/planner.js" defer=""></script>
+<script src="assets/trip-build.js" defer=""></script>
+<script src="assets/app.js" defer=""></script>
+<script src="assets/train-game.js" defer=""></script>
+<script src="assets/ui.js" defer=""></script>
 
 
 <div class="page-bar"></div></body></html>
