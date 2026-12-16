@@ -1,0 +1,46 @@
+{
+  "name": "Поехали — маршруты по часам",
+  "short_name": "Поехали",
+  "description": "Однодневные поездки из Москвы и Петербурга: расписание по часам, смета и карта.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBFAF7",
+  "theme_color": "#0E6E5C",
+  "categories": ["travel", "lifestyle", "navigation"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Все маршруты",
+      "short_name": "Маршруты",
+      "url": "./#cities"
+    },
+    {
+      "name": "Как мы считали",
+      "short_name": "Методика",
+      "url": "./how.html"
+    }
+  ]
+}

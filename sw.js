@@ -7,7 +7,7 @@
    - Картинки, CSS, JS: сначала кеш, сеть только при промахе.
    - Нет ни сети, ни кеша: offline.html. */
 
-var VERSION = 'poehali-v21';
+var VERSION = 'poehali-v22';
 var CORE = [
   './',
   './index.html',
@@ -25,6 +25,12 @@ var CORE = [
   './data/cities.json',
   './data/taxonomy.json',
   './data/walks.json',
+  // Иконки и manifest: без них «Добавить на главный экран» в офлайне не
+  // находит иконку и ставит серый квадрат.
+  './manifest.json',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './assets/icons/apple-touch-icon.png',
   // Без этого файла карточки прогулок в офлайне остались бы без фотографий:
   // сами снимки кешируются при первом показе, а список коллажей нужен сразу.
   './data/walk-collages.json'
