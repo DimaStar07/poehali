@@ -1,0 +1,68 @@
+/* ============================================================
+   Тёмная тема (redesign): поверх редакционной системы.
+   Только палитра, градиентные заголовки и hover-анимации.
+   Функциональность и вёрстка не затронуты.
+   ============================================================ */
+
+:root{
+  --paper:#0a0e1a;
+  --card:#141b2d;
+  --alt:#101627;
+  --ink:#e6ebf5;
+  --muted:#94a3b8;
+  --line:#1e293b;
+  --line-soft:#182136;
+  --accent:#3b82f6;
+  --accent-dark:#2563eb;
+  --accent-wash:rgba(59,130,246,.12);
+  --accent-2:#8b5cf6;
+  --accent-2-wash:rgba(139,92,246,.12);
+  --glow-1:#3b82f6;
+  --glow-2:#8b5cf6;
+  --radius:12px;
+}
+
+body{
+  color:var(--ink);
+  background:var(--paper);
+}
+
+/* Заголовки — градиент */
+h1,h2{
+  background:linear-gradient(90deg,#60a5fa,#a78bfa,#60a5fa);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  animation:gradShine 8s linear infinite;
+}
+@keyframes gradShine{to{background-position:200% center}}
+
+/* Карточки и блоки */
+.card,.city-card,.route-card,.panel,.box,.stat,.dep-btn,.mode-btn,.chipbar a{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.card:hover,.city-card:hover,.route-card:hover,.dep-btn:hover,.mode-btn:hover,.chipbar a:hover{
+  transform:translateY(-3px);
+  border-color:var(--accent);
+  box-shadow:0 12px 32px -12px rgba(59,130,246,.45);
+}
+
+/* Кнопки */
+.btn,.top-cta{border-radius:12px;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.btn:hover,.top-cta:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
+/* Шапка и сайдбар */
+.topbar{background:rgba(10,14,26,.85);border-bottom:1px solid var(--line)}
+.side-nav a:hover{color:#93c5fd}
+
+/* Поля ввода */
+input,select,textarea{
+  background:var(--card);color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+
+::selection{background:rgba(59,130,246,.35);color:var(--ink)}
